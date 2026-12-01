@@ -29,5 +29,12 @@ export function canonicalLocation(url) {
 export async function onRequest({ request, next }) {
   const to = (request.method === 'GET' || request.method === 'HEAD') && canonicalLocation(request.url);
   if (to) return new Response(null, { status: 301, headers: { location: to, 'cache-control': 'public, max-age=3600' } });
-  return next();
+  const res = await next();
+  const host = new URL(request.url).hostname.toLowerCase();
+  if (host.endsWith('.pages.dev')) {
+    const out = new Response(res.body, res);
+    out.headers.set('x-robots-tag', 'noindex');
+    return out;
+  }
+  return res;
 }

@@ -87,6 +87,7 @@ writeFileSync(`${DIST}/_headers`, [
   '/api/*',
   '  ! Cache-Control',
   '  Cache-Control: no-store',
+  '  X-Robots-Tag: noindex',
   // llms.txt carries Chinese as well as English: say it is UTF-8 text.
   '/llms.txt',
   '  Content-Type: text/plain; charset=utf-8',
