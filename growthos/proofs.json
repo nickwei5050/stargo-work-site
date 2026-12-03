@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "growthos.stage-proofs.v1",
+  "generatedAt": "2026-12-03T09:56:40.349Z",
+  "generator": "gos-round",
+  "controlCommit": "8761794c9068ed5ee58cd78656042bea4c89ed15",
+  "repoCommit": "e495a9618aa9fe6f9b76f6c5016ba74c0ef77790",
+  "proofs": {
+    "a.intake": {
+      "detail": "没有 growthos/intake.json（资料清单）",
+      "state": "missing"
+    },
+    "d.matrix": {
+      "detail": "没有 growthos/benchmark-matrix.json",
+      "state": "missing"
+    },
+    "e.design_md": {
+      "detail": "仓库根目录没有 DESIGN.md",
+      "state": "missing"
+    },
+    "f.design_round": {
+      "detail": "没有 docs/design-review/<日期>/round-N.json（设计自检还没跑）",
+      "state": "missing"
+    },
+    "f.design_verdict": {
+      "detail": "没有 docs/design-review/<日期>/ 下的设计自检结论",
+      "state": "missing"
+    },
+    "f.site_gates": {
+      "detail": "没有 site-gates 报告（gos-round proofs --site-gates FILE；β 包落地前不是必需）",
+      "state": "not_checkable"
+    },
+    "h.image_licenses": {
+      "detail": "没有 docs/design-review/<日期>/image-licenses.csv（图片授权登记）",
+      "state": "missing"
+    },
+    "i.claims": {
+      "detail": "没有 growthos/claims-register.json",
+      "state": "missing"
+    }
+  }
+}
