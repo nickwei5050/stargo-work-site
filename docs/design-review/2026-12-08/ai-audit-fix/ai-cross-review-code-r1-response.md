@@ -22,7 +22,7 @@
 | 12 | major | `tools/make-dist.mjs` 价格句 | 接受。改成条款原句：「本站不公开标价，价格以我们出具的正式报价单为准」/ "The site publishes no prices; prices are set in the formal quote we send."，注释写明出处。 |
 | 13 | minor | `tools/make-dist.mjs` WhatsApp 字段 | 接受。电话用 `CONTACT_INFO.phone`，WhatsApp 用 `CONTACT_INFO.whatsapp`，和条款、隐私页同字段。 |
 | 14 | nit | `tools/make-dist.mjs` 星启出海那句的去标签 | 接受。链接换成它指向的地址，其余标签换成空格再压空白，句末已有句号就不再加。 |
-| 15 | nit | `tools/copy.mjs` CRM 答案复制了一份 | 接受。提成 `NO_REPLACE_ANSWER` 一个常量，首页、能力页、文章三处共用；构建结果一字不变。 |
+| 15 | nit | `tools/copy.mjs` CRM 答案复制了一份 | 接受。抽成 `NO_REPLACE_ANSWER` 一个常量，首页、能力页、文章三处共用；构建结果一字不变。 |
 | 16 | nit | `tools/copy.mjs` 英文「for the moment」 | 接受。改成 "If delivery fails temporarily or cannot be confirmed, …"。 |
 | 17 | minor | `tools/verify-integrity.mjs` 价格只查 4 个键 | 接受。改成递归查：`@type` 是 Offer、AggregateOffer、PriceSpecification（含两个子类型），或出现 offers、price、lowPrice、highPrice、priceCurrency、priceSpecification、priceRange、minPrice、maxPrice 任一键，都报错并写出是哪个。不查文字里的金额：FAQPage 的文字本来就必须和页面可见文字一致，页面上写没写金额是文案的事，不是结构化数据的事。 |
 | 18 | minor | 空问答能通过 | 接受。问题和答案规整后为空就报错；`FAQPage` 没有问题也报错。 |
@@ -30,4 +30,4 @@
 | 20 | nit | 零宽字符的正则看不见 | 接受。改成按码位列出五个字符（U+200B、U+200C、U+200D、U+2060、U+FEFF），不用区间；原来的区间实际只覆盖 U+200B–U+200D，不会吃掉破折号和引号，但写成看不见的字符确实不该。新加的夹具测试里，破折号对短横线、弯引号对直引号都会报错。 |
 | 21 | nit | 只查第一个面包屑、取数组最后一项 | 接受。每个 `BreadcrumbList` 都查，取 position 最大的一项比对 canonical；首页和 404 不要求有，但有的话也要对。 |
 
-夹具测试：`verify-integrity` 新检查的函数原文拿出来，跑 12 个手写页面（好页面、破折号、弯引号、空问答、嵌套报价、坏 JSON、乱序 position、第二个面包屑指错、内页没有面包屑、首页没有、首页指错、顶层数组），结果见 PR 说明。
+夹具测试：`verify-integrity` 新检查的函数原文拿出来，跑 12 个手写页面（好页面、破折号、弯引号、空问答、嵌套报价、坏 JSON、乱序 position、第二个面包屑指错、内页没有面包屑、首页没有、首页指错、顶层数组），12 个都按预期。第 2 轮加到 22 个，逐条结果见 `ai-cross-review-code-r2-response.md` 末尾。
