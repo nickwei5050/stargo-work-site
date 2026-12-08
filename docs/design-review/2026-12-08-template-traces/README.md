@@ -61,3 +61,11 @@
 | `node tools/verify-motion.mjs` | 250 ok、0 failed、44 skipped（9 条警告：8 条手机端「画面静止约 1.5 秒」、1 条 1280 宽 en/enterprise 连接场景文字被裁；与标签无关，未比对改前） |
 
 验证脚本里要求「必须带示意/演示数据标签」的断言已改成「不得带」（`verify-integrity/editorial/motion/restore.mjs`；`verify-restore` 关于页 cinery 区块数 3→2）。`verify-restore`、`verify-visual-upgrade`、`verify-release` 未跑（耗时长或针对生产）。未运行任何部署、wrangler、IndexNow、推送或发消息脚本。
+
+## 第二轮（DEMO 型号标注）
+
+- 产品画面描述里的「DEMO C300」「DEMO B200」改为「C300」「B200」（中英）：源头 tools/real-screens/theatre.json、home-panels.json、tools/editorial-images.mjs。
+- 全站再查 DEMO，还有两处标注用法：tools/data/tour.json 里的「询盘 #DEMO-4471 … （演示）」「报价 #DEMO-Q-2210 … （演示）」，改为「#4471」「#Q-2210」并去掉「（演示）」。
+- 其余 DEMO 命中保留：tools/verify-site.mjs 的白名单正则、tools/blocks/ 里关于 BOOK A DEMO 的 CSS 注释（预约演示的正常用法，且不在页面上）；assets 里 svg 的 DEMO 只是文件名（只在路径里，没改）。
+- 重新生成：build:pages、build:dates、build:google-tag（build:pages 会清掉 Google tag，需补跑）、make-dist；变化的页面为 index、capabilities（中英）。
+- 检查：verify-site 通过（42 页，0 错误、0 失败请求、0 外链、0 死链）；check-slots 退出 0。verify-site 需本地 serve（tools/serve.mjs，4200）和 @playwright/test，在本机用临时路径提供，未改仓库。
