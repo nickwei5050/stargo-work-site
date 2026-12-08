@@ -1,0 +1,42 @@
+[
+  {
+    "index": 0,
+    "direction": "zh → en",
+    "source": "页面交互运行时（页面加载的 app 脚本及其分块），随网站所有者购买的设计素材从建站平台导出，按导出时附带的许可使用；jQuery 3.5.1（MIT）",
+    "target_lang": "en",
+    "cli_output": "Page interaction runtime (app scripts loaded by the page and their chunks), exported from the website-building platform together with the design assets purchased by the website owner, used under the license attached at the time of export; jQuery 3.5.1 (MIT)\n",
+    "cli": "cursor-agent",
+    "model": "grok-4.7-high",
+    "at": "2026-12-08T17:32:36.740Z"
+  },
+  {
+    "index": 1,
+    "direction": "zh → en (first sentence; the rest of the English paragraph is unchanged)",
+    "source": "首页中心视频是网站所有者购买的设计素材里的一段银色轨道动画，已压缩并自托管。",
+    "target_lang": "en",
+    "cli_output": "The homepage center video is a segment of silver track animation from the design assets purchased by the website owner, and it has been compressed and self-hosted.\n",
+    "cli": "cursor-agent",
+    "model": "grok-4.7-high",
+    "at": "2026-12-08T17:32:37.055Z"
+  },
+  {
+    "index": 2,
+    "direction": "zh → en",
+    "source": "本站使用的第三方授权设计素材、页面交互运行时、库与字体不属于上述所有权范围，其许可见“第三方声明”。",
+    "target_lang": "en",
+    "cli_output": "Third-party licensed design assets, page interaction runtime, libraries, and fonts used by this site do not fall within the above-mentioned scope of ownership; their licenses are set out in “Third-Party Statement”.\n",
+    "cli": "cursor-agent",
+    "model": "grok-4.7-high",
+    "at": "2026-12-08T17:33:49.816Z"
+  },
+  {
+    "index": 3,
+    "direction": "en → zh",
+    "source": "A Sales Desk conversation on the phone: Adventure Works asks for 8 units delivered to Houston, USA, CIF, with the model and quantity already picked out",
+    "target_lang": "zh-CN",
+    "cli_output": "一次销售台电话对话：Adventure Works 要求将 8 units 交付至休斯敦，美国，CIF，型号和数量已经选定\n",
+    "cli": "cursor-agent",
+    "model": "grok-4.7-high",
+    "at": "2026-12-08T17:33:56.343Z"
+  }
+]
