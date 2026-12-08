@@ -38,7 +38,7 @@
  * descriptions 50–80 characters (zh) / 120–160 (en); 3–5 takeaways; 3–8 FAQ
  * pairs. Slugs, dates and covers are URLs and never change.
  */
-import { B, WORKFORCE_ROLE_GROUPS } from './copy.mjs';
+import { B, WORKFORCE_ROLE_GROUPS, NO_REPLACE_ANSWER } from './copy.mjs';
 import { zhWbr } from './lib-html.mjs';
 import { PRODUCT_CAPTION } from './editorial-images.mjs';
 
@@ -459,9 +459,10 @@ const GUIDE_SECTIONS = [
       '<p>Sales Desk takes over approved prospects and inquiries from every channel. Email, website, WhatsApp and Alibaba.com messages arrive in one place, requirements are read from messages and attachments, and records, conversations, quotes and orders form a complete customer view. Replies are based on product specifications, pricing policy, MOQ and trade terms; follow-ups, reminders and human takeover prevent duplicate outreach.</p>'),
     fig: chartPipeline,
     value: B('换人接手，客户背景不丢；从沟通、报价到下单、复购，一条线跟到底。', 'anyone can pick up an account with full context, from conversation to quote, order and reorder.'),
-    /* 2026-12-08: worded as everywhere else on the site (the guide's own
-       note above, the Sales Desk article, llms.txt): channel messaging works
-       through the company's own connected accounts. */
+    /* 2026-12-08 (AI audit): it said every channel's messaging and handoff
+       were live, wider than the homepage. Now the same pair llms.txt's Sales
+       Desk fact uses (tools/make-dist.mjs): 「接上企业自己的账号就能用」 /
+       "work through the company's own accounts". */
     cond: B('现已可用。工作台已上线；各渠道收发和业务交接，连上你们自己的账号就能用。见<a href="capabilities.html#g04">询盘与多渠道沟通</a>。', 'available now. The workspace is live, and channel messaging and business handoffs work through your own accounts. See <a href="capabilities.html#g04">Inquiries and conversations</a>.'),
   },
   {
@@ -738,8 +739,7 @@ ${chartStart('en', 1)}
         '先选一条最重要的业务流程，准备产品、客户、知识和规则，连接授权账号，安排数字员工与审批，再用真实样本验证成果。跑通后再扩大范围，而不是第一天就改造全部部门。',
         'Choose one priority workflow. Prepare product, customer, knowledge and policy context, connect authorized accounts, assign roles and approvals, then validate real cases. Expand after that first workflow is proven useful.'),
       Q('现有 CRM、ERP、邮箱和网盘都要换掉吗？', 'Must we replace our current CRM, ERP, email and drives?',
-        '不用一上来全部换掉。STARGO WORK 把你们现有的业务账号和资料接到同一个工作台。哪些系统保留、接入或调整，按你们现在用的软件和权限逐项确认。',
-        'Not necessarily. STARGO WORK connects your existing accounts and information in one workspace. Which systems you keep, connect or adjust depends on your current software and access permissions.'),
+        NO_REPLACE_ANSWER.zh, NO_REPLACE_ANSWER.en),
       Q('第一条流程需要准备什么？', 'What does the first workflow need?',
         '这条流程用到的产品、客户、知识和业务规则，再加上你们授权的业务账号；还要定好哪些 AI 员工来做、谁审批、出了问题谁接手。',
         'The products, customers, knowledge and business rules that workflow touches, plus the business accounts the company authorizes. It also needs clear roles: which AI employees do the work, who approves and who takes over when something goes wrong.'),

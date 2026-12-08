@@ -317,6 +317,12 @@ export const PHONE_FX = {
    for and claims no demonstration. */
 export const HOME_THEATRE = B('一个工作台，管好每天的生意。', 'One workspace for everyday business.');
 
+/* One answer to 「现有 CRM、ERP、邮箱和网盘都要换掉吗？」, printed by the homepage
+   FAQ, the capabilities FAQ and the article start-with-one-workflow. It starts
+   with the answer (2026-12-08, AI audit: the article's old first sentence did
+   not); keep it in this one place so the three never drift apart again. */
+export const NO_REPLACE_ANSWER = B('不用一上来全部换掉。STARGO WORK 把你们现有的业务账号和资料接到同一个工作台。哪些系统保留、接入或调整，按你们现在用的软件和权限逐项确认。', 'Not necessarily. STARGO WORK connects your existing accounts and information in one workspace. Which systems you keep, connect or adjust depends on your current software and access permissions.');
+
 /** Mono homepage: [templateString, pair, opts]. Order matters. */
 export const HOME_MONO = [
   /* sticky cards → four illustrative application scenarios (V5 H11, V6 §4.10:
@@ -391,7 +397,7 @@ export const HOME_MONO = [
     B('它是一套面向制造业与外贸企业的网页桌面级 AI 企业操作系统。业务主线是主动获客和成交工作台，同时连着企业经营、内容生产、企业知识和数字员工；审批和最终决定，始终由人来做。', 'It is a browser-based desktop AI operating system for manufacturing and global trade enterprises. Lead Finder (prospecting) and Sales Desk (trade sales) form the core, connected to operations, creative work, enterprise knowledge and AI employees, while people keep approval and the final say.')],
   ['How do you determine the right strategy?', B('现有 CRM、ERP、邮箱和网盘都要换掉吗？', 'Do we have to replace our current CRM, ERP, email and cloud drives?')],
   ['Every project starts with a discovery phase where we analyze your goals, audience, and competitors. Based on this, we craft a custom strategy that aligns with your objectives and maximizes your digital',
-    B('不用一上来全部换掉。STARGO WORK 把你们现有的业务账号和资料接到同一个工作台。哪些系统保留、接入或调整，按你们现在用的软件和权限逐项确认。', 'Not necessarily. STARGO WORK connects your existing accounts and information in one workspace. Which systems you keep, connect or adjust depends on your current software and access permissions.')],
+    NO_REPLACE_ANSWER],
   ['How long does a typical project take?', B('288 个 AI 员工是什么意思？', 'What does “288 AI employees” mean?')],
   ['Project timelines vary depending on scope. A branding or website project typically takes 4–8 weeks, while marketing campaigns are ongoing with monthly optimization and reporting',
     B('指的是 288 个专业岗位，按任务挑选，覆盖十类职能，不只做外贸销售。每个岗位可配置职责、知识、技能和权限；多位员工可以组成团队，互相沟通、分工完成同一项任务。288 不等于替代 288 名真人，实际启用多少员工、协作规模多大、能做哪些操作，由配置、预算和权限决定。', 'It means 288 specialized roles, picked by task, across ten enterprise functions, not just trade sales. Each role can be configured with responsibilities, knowledge, skills and access, and several can form a team, message each other and complete one task together. The number is not a claim to replace 288 people; the employees enabled, the size of a collaboration and permitted actions depend on configuration, budget and access.')],
@@ -1277,10 +1283,11 @@ export const CAPABILITIES = {
      2026-12-08 (AI audit): the third answer said every channel and feature is
      live, while this page's own M16-03 says viral creative adaptation is not
      yet open to customers; it now names that exception. The second answer is
-     the homepage's answer to the same question, which starts with the answer. */
+     the homepage's answer to the same question (NO_REPLACE_ANSWER), which
+     starts with the answer. */
   faq: [
     [B('它和单独使用一个 AI 聊天窗口有什么区别？', 'How is this different from using a standalone AI chat?'), B('关键看任务有没有接上企业资料、客户历史和业务应用，有没有负责人、审批和结果，聊天只是形式。STARGO WORK 按完整业务流程把这些串起来，答完一段话不等于事情办完。', 'What matters is whether the work connects to enterprise information, customer history and business applications, with an owner, approvals and a result. STARGO WORK organizes all of this around the full business workflow; a text answer alone does not count as finished work.')],
-    [B('现有 CRM、ERP、邮箱和网盘都要换掉吗？', 'Must we replace our current CRM, ERP, email and drives?'), B('不用一上来全部换掉。STARGO WORK 把你们现有的业务账号和资料接到同一个工作台。哪些系统保留、接入或调整，按你们现在用的软件和权限逐项确认。', 'Not necessarily. STARGO WORK connects your existing accounts and information in one workspace. Which systems you keep, connect or adjust depends on your current software and access permissions.')],
+    [B('现有 CRM、ERP、邮箱和网盘都要换掉吗？', 'Must we replace our current CRM, ERP, email and drives?'), NO_REPLACE_ANSWER],
     [B('所有渠道和功能现在都能直接用吗？', 'Is every channel and feature immediately available?'), B('除爆款结构再创作暂未对客户开放，其余都已上线：按你们的需要开通，接入你们自己的账号和业务数据后，就能直接用。演示和交付时，我们按你的流程逐项验收，不拿“页面能打开”当作整条流程跑通。', 'All but one: viral creative adaptation is not yet open to customers. Everything else is live, enabled as you need it, and works as soon as your own accounts and business data are connected. In demos and at delivery we check each step against your workflow; a page that opens does not count as a working process.')],
     [B('企业应该从哪里开始？', 'Where should an enterprise start?'), B('先选一条最重要的业务流程，准备产品、客户、知识和规则，连接授权账号，安排数字员工与审批，再拿实际业务验证效果。跑通后再扩大范围，不必第一天就改造全部部门。', 'Choose one priority workflow. Prepare product, customer, knowledge and policy context, connect authorized accounts, assign roles and approvals, then validate it with real cases. Expand after that first workflow is proven useful.')],
   ],
@@ -1418,7 +1425,7 @@ export const LEGAL = {
 <li><strong>Cookie 与本地存储。</strong>本站加载 Google 代码（Google Tag Manager，容器 GTM-NJL2ZDR8），用于 Google Analytics 等访问统计：它会把你浏览的页面、来源、设备和大致位置发给 Google，并在你的浏览器里设置 Cookie。从欧洲经济区、英国或瑞士访问时，本站会先显示 Cookie 提示，你点“同意”后才设置这些 Cookie；其他地区在页面加载时设置。同意前，Google 只会收到不带 Cookie 和标识的统计信号；点“拒绝”会删除已设置的 Google Analytics Cookie。你的选择保存在浏览器本地存储的 gos-consent 里，可随时<a id="cookie-settings" href="#cookie-settings">更改 Cookie 选择</a>。本站不投放广告，广告相关的信号始终关闭。Google 按<a href="https://policies.google.com/privacy" rel="noopener">其隐私政策</a>在美国及其他国家处理这些数据；你可以在浏览器里屏蔽或清除这些 Cookie，或安装 <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics 停用插件</a>。本站不使用广告 Cookie；除上述 Google 代码外，字体、图片与脚本都从本站自身域名加载。另一个例外是在线咨询窗口：只有你点击打开时，才会从我们的客服系统 chat.stargogrowth.com（基于 Chatwoot）加载，并在你的浏览器里保存 Cookie 和本地数据以保持这段对话；不打开就不会加载，也不会设置。</li>
 </ul>
 <h4>如何使用与共享</h4>
-<p>提交时，表单内容先发到本站托管在 Cloudflare 上的接口校验，再通过 Resend 投递到 ${CONTACT_INFO.email}，用于处理你的请求。我们不出售你的信息；除完成托管、投递所需的服务商、上文所述用于访问统计的 Google 和法律要求外，不向第三方共享。联系表单的内容还会在我们的客服系统中创建一条会话，便于我们回复，订阅表单不会进入该系统；在线咨询的对话和这些会话保存在该系统中。你在在线咨询窗口里发送的内容会交给 AI 模型服务（DeepSeek）生成回复，需要时转给同事。除此之外，本接口不会把表单内容写入数据库。</p>
+<p>提交时，表单内容先发到本站托管在 Cloudflare 上的接口校验，再通过 Resend 投递到 ${CONTACT_INFO.email}，用于处理你的请求。我们不出售你的信息；除完成托管、投递所需的服务商、下文所述为在线咨询生成回复的 AI 模型服务、上文所述用于访问统计的 Google 和法律要求外，不向第三方共享。联系表单的内容还会在我们的客服系统中创建一条会话，便于我们回复，订阅表单不会进入该系统；在线咨询的对话和这些会话保存在该系统中。你在在线咨询窗口里发送的内容会交给 AI 模型服务（DeepSeek）生成回复，需要时转给同事。除此之外，本接口不会把表单内容写入数据库。</p>
 <p>若邮件暂时无法投递或无法确认投递，页面会保留你填写的内容并提示重试，同时提供邮件链接。只有你主动点击该链接，才会打开自己的邮件客户端；这不代表在线提交已经成功。</p>
 <h4>保存期限</h4>
 <p>咨询信息在处理完毕后最多保存 24 个月；订阅邮箱在你退订前保留。你可以随时要求删除。</p>
@@ -1437,8 +1444,8 @@ export const LEGAL = {
 <li><strong>Cookies and local storage.</strong> The site loads the Google tag (Google Tag Manager, container GTM-NJL2ZDR8) for Google Analytics and other visit measurement: it sends the pages you view, referrer, device and approximate location to Google and sets cookies in your browser. If you visit from the EEA, the UK or Switzerland, the site first shows a cookie notice and sets these cookies only after you choose “Accept”; elsewhere they are set when the page loads. Until you accept, Google receives only cookieless measurement signals without identifiers, and “Reject” removes any Google Analytics cookies already set. Your choice is kept in your browser’s local storage as gos-consent, and you can <a id="cookie-settings" href="#cookie-settings">change your cookie choice</a> at any time. The site runs no ads, and the advertising signals stay off. Google processes this data in the United States and other countries under <a href="https://policies.google.com/privacy" rel="noopener">its privacy policy</a>. You can block or clear these cookies in your browser, or install the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a>. The site sets no advertising cookies; apart from the Google tag, fonts, images and scripts are served from this site’s own domain. The other exception is the live chat window: only when you open it does it load from our customer-service system at chat.stargogrowth.com (built on Chatwoot), which stores a cookie and local data in your browser to keep the conversation going. If you do not open it, nothing is loaded or set.</li>
 </ul>
 <h4>How it is used and shared</h4>
-<p>When you submit a form, its contents first reach this site’s Cloudflare-hosted endpoint for validation, and Resend then delivers them to ${CONTACT_INFO.email} so we can handle your request. We do not sell your information. We share it only with the service providers needed for hosting and delivery, with Google for visit measurement as described above, or when the law requires it. A contact-form submission also opens a conversation in our customer-service system so we can reply; newsletter sign-ups do not. Chat messages and those conversations are kept in that system. What you send in the live chat window goes to an AI model service (DeepSeek) to draft a reply, and a colleague takes over when needed. Beyond that, this endpoint does not write form contents to a database.</p>
-<p>If the mail cannot be delivered for the moment or delivery cannot be confirmed, the page retains your entries, offers a retry and provides an email link. Your own mail client opens only when you choose that link; this does not mean the online submission succeeded.</p>
+<p>When you submit a form, its contents first reach this site’s Cloudflare-hosted endpoint for validation, and Resend then delivers them to ${CONTACT_INFO.email} so we can handle your request. We do not sell your information. We share it only with the service providers needed for hosting and delivery, with the AI model service that drafts live-chat replies as described below, with Google for visit measurement as described above, or when the law requires it. A contact-form submission also opens a conversation in our customer-service system so we can reply; newsletter sign-ups do not. Chat messages and those conversations are kept in that system. What you send in the live chat window goes to an AI model service (DeepSeek) to draft a reply, and a colleague takes over when needed. Beyond that, this endpoint does not write form contents to a database.</p>
+<p>If delivery fails temporarily or cannot be confirmed, the page retains your entries, offers a retry and provides an email link. Your own mail client opens only when you choose that link; this does not mean the online submission succeeded.</p>
 <h4>Retention</h4>
 <p>Inquiries are kept for at most 24 months after they are handled; a newsletter address is kept until you unsubscribe. You can ask for deletion at any time.</p>
 <h4>Your rights</h4>

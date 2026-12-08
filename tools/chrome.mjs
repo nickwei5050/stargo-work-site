@@ -240,16 +240,25 @@ const SITE_ID = `${SITE_URL}/#site`;
 
 /* Pages whose own questions and answers are printed on the page, as FAQPage
    structured data (2026-12-08, AI audit): the same pairs the build places, in
-   page order, nothing added. Homepage: the four FAQ slots of HOME_MONO (each
-   question entry is followed by its answer). Pricing: the ten that
-   tools/build-site.mjs places (it fails on any other count). Capabilities: its
-   four. tools/verify-integrity.mjs checks the text against the visible page. */
-const HOME_FAQ = (() => {
-  const i = HOME_MONO.findIndex(([k]) => k === 'What services does your agency offer?');
-  const pairs = i < 0 ? [] : [0, 1, 2, 3].map((n) => [HOME_MONO[i + 2 * n]?.[1], HOME_MONO[i + 2 * n + 1]?.[1]]);
-  if (pairs.length !== 4 || pairs.some(([q, a]) => !/[？?]$/.test(q?.zh ?? '') || !/[？?]$/.test(q?.en ?? '') || !a?.zh || !a?.en)) throw new Error('chrome: the homepage FAQ is not four question/answer pairs in HOME_MONO');
-  return pairs;
-})();
+   page order, nothing added. Homepage: the template's four FAQ questions, each
+   named below, with the HOME_MONO entry right after it as its answer (the
+   template prints each answer under its question). Pricing: the first ten of
+   PRICING.faq, the ten slots tools/build-site.mjs fills (it throws on any
+   other count; the eleventh entry is not printed). Capabilities: its four.
+   tools/verify-integrity.mjs checks every string against the visible page. */
+const HOME_FAQ_SLOTS = ['What services does your agency offer?', 'How do you determine the right strategy?', 'How long does a typical project take?', 'Do you work with businesses in any industry?'];
+const HOME_FAQ = HOME_FAQ_SLOTS.map((slot) => {
+  const at = HOME_MONO.flatMap(([k], i) => (k === slot ? [i] : []));
+  const q = HOME_MONO[at[0]]?.[1];
+  const [key, a] = HOME_MONO[at[0] + 1] ?? [];
+  const isQ = (s) => /[？?]$/.test(String(s ?? '').trim());
+  if (at.length !== 1 || !isQ(q?.zh) || !isQ(q?.en) || isQ(key) || isQ(a?.zh) || isQ(a?.en) || !a?.zh?.trim() || !a?.en?.trim()) {
+    throw new Error(`chrome: homepage FAQ slot "${slot}" is not one question followed by its answer in HOME_MONO`);
+  }
+  return [q, a];
+});
+if (PRICING.faq.length < 10) throw new Error(`chrome: pricing prints ten FAQ entries, PRICING.faq has ${PRICING.faq.length}`);
+if (CAPABILITIES.faq.length !== 4) throw new Error(`chrome: capabilities prints four FAQ entries, CAPABILITIES.faq has ${CAPABILITIES.faq.length}`);
 const PAGE_FAQ = { 'index.html': HOME_FAQ, 'pricing.html': PRICING.faq.slice(0, 10), 'capabilities.html': CAPABILITIES.faq };
 const plain = (s) => s.replace(/<[^>]+>/g, '');
 export const pageFaq = (current, lang) => (PAGE_FAQ[current] ?? []).map(([q, a]) => [plain(q[lang]), plain(a[lang])]);

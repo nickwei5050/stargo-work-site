@@ -158,6 +158,8 @@ writeFileSync(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\nS
   const pageLine = (lang, page) => `- [${pageName(lang, page)}](${cleanUrl(lang, page)}): ${META[page].description[lang]}`;
   const main = [...NAV, ...MORE].map((n) => n.href);
   const postLine = (lang, p) => `- [${p.title[lang]}](${cleanUrl(lang, postPath(p))}): ${p.description[lang]}`;
+  // The footer's 「由星启出海开发」 line as plain text: its link becomes the address it opens.
+  const parentLine = (lang) => PARENT_LINE[lang].replace(/<a\b[^>]*\bhref="([^"]+)"[^>]*>[^<]*<\/a>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().replace(/[.。]$/, '');
   const llms = [
     '# STARGO WORK',
     '',
@@ -200,18 +202,20 @@ writeFileSync(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\nS
     '',
     // Who runs the product and how to reach them (2026-12-08, AI audit: the
     // assistants could not say who stands behind it). Only what every page's
-    // footer and the contact page already print, from CONTACT_INFO; no price.
+    // footer, the contact page and the terms already print: CONTACT_INFO,
+    // LEGAL_ENTITY, PARENT_LINE (its link written out as the URL), and the
+    // terms' own sentence on prices.
     '## Company and contact',
     '',
-    `- Operator: ${LEGAL_ENTITY}, ${CONTACT_INFO.address.en}. ${PARENT_LINE.en.replace(/<[^>]+>/g, '')}.`,
-    `- Email ${CONTACT_INFO.email}; phone and WhatsApp ${CONTACT_INFO.phone}; WeChat ${CONTACT_INFO.wechat}. Contact page: ${cleanUrl('en', 'contact.html')}`,
-    `- Prices are quoted for each company's configuration and scope; the site publishes no price list (${cleanUrl('en', 'pricing.html')}).`,
+    `- Operator: ${LEGAL_ENTITY}, ${CONTACT_INFO.address.en}. ${parentLine('en')}.`,
+    `- Email ${CONTACT_INFO.email}; phone ${CONTACT_INFO.phone}; WhatsApp ${CONTACT_INFO.whatsapp}; WeChat ${CONTACT_INFO.wechat}. Contact page: ${cleanUrl('en', 'contact.html')}`,
+    `- The site publishes no prices; prices are set in the formal quote we send (${cleanUrl('en', 'pricing.html')}).`,
     '',
     '## 公司与联系方式',
     '',
-    `- 运营主体：${LEGAL_ENTITY}，${CONTACT_INFO.address.zh}。${PARENT_LINE.zh.replace(/<[^>]+>/g, '')}。`,
-    `- 邮箱 ${CONTACT_INFO.email}；电话和 WhatsApp ${CONTACT_INFO.phone}；微信 ${CONTACT_INFO.wechat}。联系页面：${cleanUrl('zh', 'contact.html')}`,
-    `- 价格按每家公司的配置和服务范围报价，本站不公开标价（${cleanUrl('zh', 'pricing.html')}）。`,
+    `- 运营主体：${LEGAL_ENTITY}，${CONTACT_INFO.address.zh}。${parentLine('zh')}。`,
+    `- 邮箱 ${CONTACT_INFO.email}；电话 ${CONTACT_INFO.phone}；WhatsApp ${CONTACT_INFO.whatsapp}；微信 ${CONTACT_INFO.wechat}。联系页面：${cleanUrl('zh', 'contact.html')}`,
+    `- 本站不公开标价，价格以我们出具的正式报价单为准（${cleanUrl('zh', 'pricing.html')}）。`,
     '',
     '## Pages',
     '',

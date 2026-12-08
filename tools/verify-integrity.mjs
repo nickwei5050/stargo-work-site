@@ -113,26 +113,56 @@ try {
   }
   /* Structured data says what the page says (2026-12-08, AI audit). Every FAQPage question and answer is
      printed on its page, word for word; no page offers a price (the site publishes none since 2026-11-05);
-     every page but the homepage and 404 names its place with a BreadcrumbList that ends at its canonical URL. */
+     every page but the homepage and 404 names its place with a BreadcrumbList that ends at its canonical URL.
+     A page whose structured data cannot be read is a failure of that page, and the other pages are still checked. */
   {
-    const ld = await p.evaluate(sources => sources.map(([file, h]) => {
-      const d = new DOMParser().parseFromString(h, 'text/html');
-      const nodes = [...d.querySelectorAll('script[type="application/ld+json"]')].flatMap(s => { const j = JSON.parse(s.textContent); return j['@graph'] ?? [j]; });
-      d.querySelectorAll('script,style,template,noscript').forEach(e => e.remove());
-      const norm = s => s.replace(/[​-‍⁠﻿]/g, '').replace(/\s+/g, ' ').trim();
-      const text = norm(d.body ? d.body.textContent : '');
-      const canonical = d.querySelector('link[rel="canonical"]')?.getAttribute('href');
-      const errors = [];
-      for (const n of nodes.filter(n => n['@type'] === 'FAQPage')) for (const q of n.mainEntity) {
-        if (!text.includes(norm(q.name))) errors.push('FAQPage question not on the page: ' + q.name);
-        if (!text.includes(norm(q.acceptedAnswer.text))) errors.push('FAQPage answer not on the page: ' + q.acceptedAnswer.text.slice(0, 40));
-      }
-      if (JSON.stringify(nodes).match(/"(offers|price|lowPrice|highPrice)"/)) errors.push('structured data names a price');
-      const crumbs = nodes.find(n => n['@type'] === 'BreadcrumbList');
-      const home = /^(en\/)?index\.html$/.test(file) || /^(en\/)?404\.html$/.test(file);
-      if (!home && (!crumbs || crumbs.itemListElement.at(-1).item !== canonical)) errors.push('BreadcrumbList missing or not ending at ' + canonical);
-      return { file, errors, faq: nodes.filter(n => n['@type'] === 'FAQPage').reduce((a, n) => a + n.mainEntity.length, 0) };
-    }), files.map(f => [f, readFileSync(f, 'utf8')]));
+    const ld = await p.evaluate(sources => {
+      // Zero-width space, non-joiner, joiner, word joiner, BOM: invisible marks the Chinese pages may carry.
+      const ZW = new RegExp('[' + [0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF].map(c => String.fromCharCode(c)).join('') + ']', 'g');
+      const norm = s => (typeof s === 'string' ? s : '').replace(ZW, '').replace(/\s+/g, ' ').trim();
+      const types = n => [].concat(n?.['@type'] ?? []);
+      const PRICE_TYPES = ['Offer', 'AggregateOffer', 'PriceSpecification', 'UnitPriceSpecification', 'CompoundPriceSpecification'];
+      const PRICE_KEYS = new Set(['offers', 'price', 'lowPrice', 'highPrice', 'priceCurrency', 'priceSpecification', 'priceRange', 'minPrice', 'maxPrice']);
+      const priceHits = (v, out = []) => {
+        if (Array.isArray(v)) v.forEach(x => priceHits(x, out));
+        else if (v && typeof v === 'object') {
+          for (const t of types(v)) if (PRICE_TYPES.includes(t)) out.push('@type ' + t);
+          for (const [k, x] of Object.entries(v)) { if (PRICE_KEYS.has(k)) out.push(k); priceHits(x, out); }
+        }
+        return out;
+      };
+      return sources.map(([file, h]) => {
+        const errors = []; let faq = 0;
+        try {
+          const d = new DOMParser().parseFromString(h, 'text/html');
+          const nodes = [...d.querySelectorAll('script[type="application/ld+json"]')].flatMap(s => [].concat(JSON.parse(s.textContent)).flatMap(j => j?.['@graph'] ?? [j]));
+          d.querySelectorAll('script,style,template,noscript').forEach(e => e.remove());
+          const text = norm(d.body ? d.body.textContent : '');
+          const canonical = d.querySelector('link[rel="canonical"]')?.getAttribute('href');
+          for (const n of nodes.filter(n => types(n).includes('FAQPage'))) {
+            const qs = Array.isArray(n.mainEntity) ? n.mainEntity : [];
+            if (!qs.length) errors.push('FAQPage without questions');
+            for (const q of qs) {
+              faq++;
+              const name = norm(q?.name), answer = norm(q?.acceptedAnswer?.text);
+              if (!name || !text.includes(name)) errors.push('FAQPage question empty or not on the page: ' + (name || '(empty)'));
+              if (!answer || !text.includes(answer)) errors.push('FAQPage answer empty or not on the page: ' + (answer.slice(0, 40) || '(empty)'));
+            }
+          }
+          const prices = [...new Set(priceHits(nodes))];
+          if (prices.length) errors.push('structured data names a price: ' + prices.join(', '));
+          const lists = nodes.filter(n => types(n).includes('BreadcrumbList'));
+          if (!/^(en\/)?(index|404)\.html$/.test(file) && !lists.length) errors.push('no BreadcrumbList');
+          for (const l of lists) {
+            const items = Array.isArray(l.itemListElement) ? l.itemListElement : [];
+            const last = items.reduce((m, it) => (!m || Number(it?.position) > Number(m.position) ? it : m), null);
+            const item = typeof last?.item === 'string' ? last.item : last?.item?.['@id'];
+            if (!item || item !== canonical) errors.push('BreadcrumbList does not end at ' + canonical);
+          }
+        } catch (e) { errors.push('structured data unreadable: ' + e.message); }
+        return { file, errors, faq };
+      });
+    }, files.map(f => [f, readFileSync(f, 'utf8')]));
     const errors = ld.flatMap(r => r.errors.map(e => r.file + ': ' + e));
     for (const f of ['index.html', 'en/index.html', 'pricing.html', 'en/pricing.html', 'capabilities.html', 'en/capabilities.html']) if (!ld.find(r => r.file === f)?.faq) errors.push(f + ': no FAQPage');
     results.push({ name: 'structured data matches the pages', pass: errors.length === 0, errors }); console.log(errors.length ? 'FAIL' : 'PASS', 'structured data matches the pages', errors.join('; '));
