@@ -47,13 +47,16 @@
  * the card's own two boxes with fewer, larger words, every word >= 12px on
  * screen at every width and clear of the tag (RING, ringSprite, ringHost).
  *
- * Honesty: every host is role="img" with a short sentence that starts
- * 「示意：」/ "", and carries the 示意 / Illustration pill. The
+ * Honesty: every host is role="img" with a short sentence that ends with
+ * FICTION_NOTE (画面中的名称和数字为虚构 / names and figures shown are
+ * fictitious); since 2026-12-08 (owner: no 示意-type labels) no tile carries
+ * a pill, and the site footer says the same in sight. The
  * pictures claim nothing the pages around them do not; the products are the
  * site's own (AI 创作, 视频制作, 客户会话) and no third-party name appears.
  */
 
 import { RING_STILLS } from './replaceables.mjs';
+import { FICTION_NOTE } from './motion-scenes.mjs';
 import { homeBlueSprite } from './code-art-vignettes-blue.mjs';   // 首页蓝: the homepage mosaic in the homepage palette
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1017,12 +1020,11 @@ const LABEL = {
   video: ['视频制作：产品片的播放器和四个分镜。', 'Video Studio: the product film’s player and its four storyboard shots.'],
   fulfil: ['订单 SO-2041 的履约节点：下单、备货、质检已完成，今天装柜。', 'Order SO-2041’s milestones: ordered, stocked and inspected, loading today.'],
   refs: ['三张产品参考图经 AI 创作生成一张主图，等你确认。', 'Three reference pictures become one main image in AI Creative, waiting for your call.'],
-  floor: ['工厂 2 号车间平面图：每台设备的运行状态，B3 待料。', 'The floor plan of workshop 2 at the the plant: each machine’s state, B3 waiting for stock.'],
+  floor: ['工厂 2 号车间平面图：每台设备的运行状态，B3 待料。', 'The floor plan of workshop 2 at the plant: each machine’s state, B3 waiting for stock.'],
 };
 
-/* The drawings show the demo cast's business, so the tag says so: in full where
-   the tile is wide, '演示数据 / Demo data' on small tiles (css/stargo-vignettes.css). */
-const PREFIX = { zh: '', en: '' };
+/* The drawings show the site's fictitious cast at work, so each sentence ends by saying so (2026-12-08). */
+const vLabel = (key, lang) => LABEL[key][lang === 'zh' ? 0 : 1] + FICTION_NOTE[lang];
 
 /** The shared paint every drawing refers to (ids are unique on the page). */
 const DEFS = '<pattern id="sgv-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,236,220,.045)" stroke-width="1"/></pattern>'
@@ -1066,7 +1068,7 @@ const ALT = {
 /** One tile: the host, its windows onto the drawing, its tag. */
 export function vignetteHost(key, lang, cls = '') {
   if (!LABEL[key]) throw new Error(`vignettes: no label for ${key}`);
-  const label = PREFIX[lang] + LABEL[key][lang === 'zh' ? 0 : 1];
+  const label = vLabel(key, lang);
   const win = (c, vb) => `<svg class="${c}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#sgv-${key}"/></svg>`;
   const alt = /\bphoto-hero\b/.test(cls);
   if (alt && !ALT[key]) throw new Error(`vignettes: no second-column window for ${key}`);
@@ -1089,7 +1091,7 @@ export function ringSprite(lang, keys) {
     one by the card's width), its tag. Same name and tag as a mosaic tile. */
 export function ringHost(key, lang) {
   if (!LABEL[key]) throw new Error(`vignettes: no label for ${key}`);
-  const label = PREFIX[lang] + LABEL[key][lang === 'zh' ? 0 : 1];
+  const label = vLabel(key, lang);
   const win = (c, id, [w, h]) => `<svg class="${c}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#${id}-${key}"/></svg>`;
   return `<div class="sgv sgv-${key} sgv-card" role="img" aria-label="${esc(label)}">${win('sgv-ring-l', 'sgvr', RW.L)}${win('sgv-ring-s', 'sgvs', RW.S)}</div>`;
 }

@@ -102,6 +102,8 @@ const NOTES = B(`
 <p>M1 及以后的 Mac 选「Apple 芯片」，2020 年以前的 Mac 一般选「Intel 芯片」（左上角苹果菜单 →「关于本机」可以查看）。打开 DMG，把 STARGO WORK 拖进「应用程序」。Apple 开发者公证正在办理中，首次打开如果提示无法验证开发者，到「系统设置 → 隐私与安全性」点「仍要打开」。</p>
 <h3>Android</h3>
 <p>用手机浏览器下载 APK 后点开安装；如果系统提示，允许这个浏览器「安装未知应用」。以后升级直接安装新版本即可，账号设置会保留。</p>
+<h3>iPhone、iPad 与其他手机</h3>
+<p>用 Safari 或微信打开你企业的工作台地址，在手机上也能处理询盘和审批。</p>
 <h3>核对安装包</h3>
 <p>每个安装包下面都列出了 SHA-256 校验值。只从本页下载；如果校验值对不上，请不要安装，并联系我们。</p>
 `, `
@@ -112,6 +114,8 @@ const NOTES = B(`
 <p>Choose Apple silicon for M1 or newer Macs and Intel for most Macs from before 2020 (Apple menu → About This Mac tells you which). Open the DMG and drag STARGO WORK into Applications. Apple notarization is still in progress, so if macOS says it cannot verify the developer, go to System Settings → Privacy &amp; Security and choose “Open Anyway”.</p>
 <h3>Android</h3>
 <p>Download the APK in your phone’s browser and open it; if asked, allow that browser to install unknown apps. To upgrade later, install the new version over the old one; your settings stay.</p>
+<h3>iPhone, iPad and other phones</h3>
+<p>Open your company’s workspace address in Safari or WeChat to handle inquiries and approvals on the phone.</p>
 <h3>Check what you downloaded</h3>
 <p>Every installer lists its SHA-256 checksum. Download only from this page; if a checksum does not match, do not install it and contact us.</p>
 `);

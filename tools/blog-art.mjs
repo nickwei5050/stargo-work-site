@@ -572,7 +572,9 @@ export function blogCover(post, lang, slot, { classes = '', attrs = '', no = 0, 
     const cls = `sgcv-art${variants.length > 1 ? ` sgcv-art--${v === 'hero' ? 'w' : 'n'}` : ''}${zh ? ' sgcv-zh' : ''}`;
     return `<svg class="${cls}" viewBox="0 0 ${V.W} ${V.H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${art}</svg>`;
   }).join('');
-  const a11y = slot === 'hero' ? `role="img" aria-label="${esc(c.label[lang])}"` : 'aria-hidden="true"';
+  /* 2026-12-08: the 示意图： / Illustration: lead-in is gone (owner: no 示意 labels); 封面图： / Cover: scopes the
+     sentence as a description of the cover, so a short line such as 看得见、管得住、查得清 is not read as a claim. */
+  const a11y = slot === 'hero' ? `role="img" aria-label="${esc((lang === 'zh' ? '封面图：' : 'Cover: ') + c.label[lang])}"` : 'aria-hidden="true"';
   const section = post.section?.[lang] ?? '';
   return `<div class="${classes ? `${classes} ` : ''}sgcv sgcv--${slot} sgcv-${c.key}"${attrs ? ` ${attrs}` : ''} ${a11y}>`
     + svgs

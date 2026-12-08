@@ -84,7 +84,7 @@ export function render(frag, ctx) {
      work with each other. */
   const [dir, , team] = T.cards.map((c) => t(c.text));
   if (ctx.lang === 'zh' ? !/岗位目录/.test(dir) : !/role directory/.test(dir)) throw new Error('qx-projects: the 288 card no longer says 288 is a role directory');
-  if (ctx.lang === 'zh' ? !/直接交流/.test(team) : !/message each other/.test(team)) throw new Error('qx-projects: the teamwork card lost its account of the employees working with each other');
+  if (ctx.lang === 'zh' ? !/画面不是实时运行的客户业务/.test(team) || !/直接交流/.test(team) : !/not a live customer workspace/.test(team) || !/message each other/.test(team)) throw new Error('qx-projects: the teamwork card lost its note that the picture is not a live customer workspace, or its account of the employees working with each other');
 
   /* ------------------------------------------------------------ split ---- */
   const OPEN = '<div role="listitem" class="qx-project-cl-item w-dyn-item">';
@@ -178,7 +178,7 @@ export function render(frag, ctx) {
        capability builder (tools/build-site.mjs) loads the scene's files. */
     /* `real` comes before `motion` (2026-10-24, the owner: 「你现在也全是代码了，我系统的画面都没有了！我需要真实
        系统截图放在特定的地方」): a crop of the system's own screen (tools/replaceables.mjs CAP_REAL) with the
-       真实界面 · 演示数据 tag, in the same frame and, like the scene, without the picture's class, whose hover
+       真实界面 tag, in the same frame and, like the scene, without the picture's class, whose hover
        zoom would push the tag out of the card; the hover pill beside it is untouched. */
     if (words.real) return card.replace(IMG, () => realSlot(words.real, ctx.lang, 'sg-real-crew', CAP_REAL_SIZES.crew));
     if (words.motion) return card.replace(IMG, () => motionHost(words.motion, ctx.lang, `sg-mo-${words.motion}-card`));

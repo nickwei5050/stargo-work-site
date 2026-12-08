@@ -4,6 +4,8 @@ import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from 
 import { createHash } from 'node:crypto';
 import { SITE, req } from './paths.mjs';
 import { REAL_ASSETS } from './real-screens.mjs';
+import { FICTION_NOTE } from './motion-scenes.mjs';
+import { CONCEPT_CAPTION } from './editorial-images.mjs';
 const { chromium } = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
@@ -150,8 +152,11 @@ for (const f of files) {
     /* Only the rotating gallery's tiles may be silent: they are 24 pictures in
        a decorative wheel, and the page says in words what they are. Every other
        product image must say it is a demonstration interface. */
-    assert(alt ? !/演示数据|demo data|示意|[Ii]llustrat/.test(alt) : /ro-home-header-img/.test(tag[0]),
-      `${f}: product image alt must describe the screen without a 示意 / demo-data label (2026-12-08) — "${alt}"`);
+    /* 2026-12-08 (owner): no 示意 / 演示数据 label; the alt describes the screen and ends, once, with
+       FICTION_NOTE (the names and figures shown are fictitious). */
+    const note = FICTION_NOTE[f.startsWith('en/') ? 'en' : 'zh'];
+    assert(alt ? !/演示数据|demo data|示意|[Ii]llustrat/.test(alt) && alt.endsWith(note) && alt.indexOf(note) === alt.length - note.length && alt.length > note.length + 8 : /ro-home-header-img/.test(tag[0]),
+      `${f}: product image alt must describe the screen and end with "${note}" once, without a 示意 / demo-data label — "${alt}"`);
   }
   /* The side menu's 预约企业演示 card sits inside its link, so its photograph
      must stay silent: an alt there would become part of the link's name. */
@@ -165,7 +170,9 @@ for (const f of files) {
       assert(/\baria-hidden="true"/.test(tag[0]), `${f}: a photograph with an empty alt must be a decorative backdrop (aria-hidden="true") — ${tag[0].slice(0, 120)}`);
       continue;
     }
-    assert(alt.length > 8 && !/概念图|concept illustration/i.test(alt), `${f}: an owner photograph's alt describes the picture, with no 概念图 caption (2026-12-08) — "${alt}"`);
+    /* 2026-12-08: the provenance caption stays, without 概念图 / concept illustration */
+    const cap = CONCEPT_CAPTION[f.startsWith('en/') ? 'en' : 'zh'];
+    assert(alt.endsWith(cap) && alt.indexOf(cap) === alt.length - cap.length && alt.length > cap.length + 8 && !/概念图|concept illustration/i.test(alt), `${f}: an owner photograph's alt describes the picture and ends with "${cap}" once, with no 概念图 caption — "${alt}"`);
     assert(!/演示数据|demo data/i.test(alt), `${f}: a photograph is not a product interface; no demo-data caption — "${alt}"`);
   }
   /* Share cover: an article shares its own cover, every other page the share
@@ -182,7 +189,8 @@ for (const f of files) {
       const alt = html.match(/<meta property="og:image:alt" content="([^"]*)"\/>/)?.[1] ?? '';
       /* The share card is one of the owner's AI-generated pictures, so its
          alt ends with the same caption as theirs, once, and is not demo data. */
-      assert(alt && html.includes(`<meta name="twitter:image:alt" content="${alt}"/>`) && alt.length > 8 && !/概念图|concept illustration|演示数据|demo data/i.test(alt), `${f}: the share card's alt must describe it, with no 概念图 caption — "${alt}"`);
+      const cap = CONCEPT_CAPTION[f.startsWith('en/') ? 'en' : 'zh'];
+      assert(alt && html.includes(`<meta name="twitter:image:alt" content="${alt}"/>`) && alt.endsWith(cap) && alt.indexOf(cap) === alt.length - cap.length && alt.length > cap.length + 8 && !/概念图|concept illustration|演示数据|demo data/i.test(alt), `${f}: the share card's alt must describe it and end with "${cap}" once, with no 概念图 caption — "${alt}"`);
     }
   }
   /* Runtime cache version: every local script and stylesheet the page loads

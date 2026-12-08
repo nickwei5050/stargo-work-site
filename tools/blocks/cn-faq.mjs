@@ -71,7 +71,7 @@ const MOTION = 'creative';
 /** Since 2026-10-24 the portrait is the system's own screen (the owner, 17:27 UTC: 「你现在也全是代码了，我系统的
     画面都没有了！我需要真实系统截图放在特定的地方」): 一键复刻爆款视频, the reference-video form of AI 创作, cut from
     the owner's capture (tools/replaceables.mjs CAP_REAL.creative; its left half on upright screens), with the
-    真实界面 · 演示数据 tag. It comes before MOTION; set CAP_REAL.creative to null and the scene plays again. The
+    真实界面 tag. It comes before MOTION; set CAP_REAL.creative to null and the scene plays again. The
     slot keeps cinery's class, so the card's frame, radius and height are as they were. */
 const REAL = CAP_REAL.creative;
 

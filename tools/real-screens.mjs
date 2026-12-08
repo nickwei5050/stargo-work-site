@@ -10,10 +10,13 @@
  *   REAL_ASSETS  registry rows in the shape of tools/imagegen/product-assets.json,
  *                which tools/editorial-images.mjs and tools/verify-editorial.mjs
  *                add to the product images;
- *   REAL_TEXT    each crop's [zh, en] sentence (the build adds 真实界面截图（演示数据）);
+ *   REAL_TEXT    each crop's [zh, en] sentence (tools/editorial-images.mjs adds
+ *                FICTION_NOTE: the names and figures shown are fictitious);
  *   realShot()   the markup of one slot: the picture (a second crop for upright
  *                screens when the slot changes shape there) and the small tag
- *                that says what it is, 真实界面 · 演示数据 / Real screen · demo data;
+ *                that says what it is, 真实界面 / Real screen (2026-12-08: the
+ *                second half, 演示数据 / demo data, is gone; the alt and the
+ *                site footer say the names and figures are fictitious);
  *   REAL_CSS     the sheet the slot needs (css/stargo-real.css), and withRealCss(),
  *                which links it once before </head>.
  *
@@ -41,7 +44,7 @@ for (const spec of specs) {
   for (const s of spec.shots) {
     if (!s.out) throw new Error(`real-screens/${spec.file}: ${s.id} is not cut yet (python3 tools/real-screens.py)`);
     if (REAL_TEXT[s.id]) throw new Error(`real-screens: ${s.id} is listed twice`);
-    if (!Array.isArray(s.alt) || s.alt.length !== 2 || /演示数据|demo data/i.test(s.alt.join(' '))) throw new Error(`real-screens/${spec.file}: ${s.id} needs [zh, en] alt text without the demo-data note (the build adds it)`);
+    if (!Array.isArray(s.alt) || s.alt.length !== 2 || /演示数据|demo data|虚构|fictitious/i.test(s.alt.join(' '))) throw new Error(`real-screens/${spec.file}: ${s.id} needs [zh, en] alt text without a demo-data or fiction note (the build adds FICTION_NOTE)`);
     const parent = s.src.startsWith('asset:') ? s.src.slice(6) : null;
     REAL_ASSETS.push({
       id: s.id,
@@ -77,8 +80,8 @@ export const realAsset = (id) => {
 };
 const srcset = (a) => [...a.variants, a].map((v) => `${v.src} ${v.width}w`).join(', ');
 
-/* The tag's two parts: a slot too narrow for both keeps the second (css/stargo-real.css). */
-export const REAL_TAG = { zh: ['真实界面', ''], en: ['Real screen', ''] };
+/* The tag's one word (css/stargo-real.css). */
+export const REAL_TAG = { zh: '真实界面', en: 'Real screen' };
 
 /**
  * One slot. `id` is the crop for landscape screens; `opts`:
@@ -100,7 +103,7 @@ export function realShot(id, lang, opts = {}) {
     source = `<source media="(orientation: portrait)" srcset="${srcset(u)}" sizes="${escapeHtml(opts.uprightSizes || opts.sizes)}" width="${u.width}" height="${u.height}"/>`;
   }
   const img = `<img src="${a.src}" loading="${opts.loading || 'lazy'}" data-sizes="${escapeHtml(opts.sizes)}" class="sg-real-img"/>`;
-  const tag = opts.tag === false ? '' : `<span class="sg-real-tag" aria-hidden="true"><b>${REAL_TAG[lang][0]}</b>${REAL_TAG[lang][1] ? `<i>${REAL_TAG[lang][1]}</i>` : ''}</span>`;
+  const tag = opts.tag === false ? '' : `<span class="sg-real-tag" aria-hidden="true"><b>${REAL_TAG[lang]}</b></span>`;
   return `<div class="sg-real${opts.cls ? ` ${opts.cls}` : ''}"${style ? ` style="${style}"` : ''} data-real="${id}"><picture>${source}${img}</picture>${tag}</div>`;
 }
 

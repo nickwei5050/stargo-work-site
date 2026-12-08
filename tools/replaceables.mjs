@@ -83,7 +83,7 @@ export const OG = {
  * Since 2026-10-24 (owner, 17:27 UTC: 「你现在也全是代码了，我系统的画面都没有了！
  * 我需要真实系统截图放在特定的地方」) each of the six shows a crop of the
  * owner's own captures (site-screens/raw and /mobile, 2026-10-21, demo data),
- * placed by tools/real-theatre.mjs with the 真实界面 · 演示数据 tag. `real[i]`
+ * placed by tools/real-theatre.mjs with the 真实界面 tag. `real[i]`
  * is cell i in DOM order (`at`: tr top right, tl top left, ml middle left, mr
  * middle right, br bottom right, bl bottom left): `id` is the crop for
  * landscape screens, `upright` the crop for portrait ones (null: the same crop,
@@ -235,7 +235,7 @@ export const CAP_PHOTOS = {
  * system's own screens, cut from the owner's captures of 2026-10-21 (site-screens/raw and
  * /mobile, already masked: demo customers, example.com mail, amounts × 0.87) in
  * tools/real-screens/capabilities.json, and placed by tools/real-capabilities.mjs with the
- * 真实界面 · 演示数据 tag. An entry: `id` the crop for landscape screens, `upright` the crop
+ * 真实界面 tag. An entry: `id` the crop for landscape screens, `upright` the crop
  * for portrait ones (left out: the one crop is cut tall enough for the tallest box it meets
  * and wider boxes show its top), `pos` / `uprightPos` its object-position.
  *   areas     四个板块，十四类能力 in card order (#g01, #g04, #g07, #g10): the Growth OS home

@@ -19,12 +19,9 @@
   box-shadow: 0 4px 14px rgba(10, 6, 30, .22);
 }
 .sg-real-tag::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 6px 1px 0; border-radius: 50%; background: #89d4ff; vertical-align: middle; }
-/* a slot too narrow for the whole tag (a phone's theatre cell) keeps 演示数据 / Demo data, as the
-   motion scenes' tag does on small layouts */
+/* the tag is one word, 真实界面 / Real screen (since 2026-12-08); a narrow slot (a phone's theatre cell)
+   only tightens its box */
 .sg-real-tag b { font-weight: inherit; }
-.sg-real-tag i { display: inline-block; font-style: normal; }
 @container (max-width: 210px) {
   .sg-real-tag { padding: 2px 7px; right: 6px; bottom: 6px; }
-  .sg-real-tag i::first-letter { text-transform: uppercase; }
 }
-/* 2026-12-08: the tag says 真实界面 / Real screen only; on a narrow slot it keeps that word */

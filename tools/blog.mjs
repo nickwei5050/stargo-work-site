@@ -219,7 +219,7 @@ export function chartRoles(lang, n, { note = true } = {}) {
 /* (4) AI teamwork — V4 guide p. 23; available since 2026-09-17 (owner). */
 const TEAM = {
   title: B('多个 AI 员工协作：不各聊各的，一起把事做完', 'AI teamwork: one job, finished together'),
-  briefLabel: B('老板交办', 'The owner’s brief'),
+  briefLabel: B('比如老板这样交办', 'Say the owner asks'),   // 2026-12-08: 场景示意 is gone; the wording keeps it a worked example
   brief: B('“开拓一个|新的目标市场”', '“Develop a new target market.”'),
   hub: B('同一个任务', 'Shared mission'),
   hubText: B('共同的目标、客户与产品信息', 'One goal, shared customer and product facts'),
@@ -262,7 +262,7 @@ export function chartTeam(lang, n) {
 /* (5) One-click AI video — V4 guide p. 17; available since 2026-09-17 (owner). */
 const VIDEO = {
   title: B('AI 一键生成视频：一句需求，直接出成片', 'One-click AI video: from one brief to a finished video'),
-  briefLabel: B('制作需求', 'The brief'),
+  briefLabel: B('比如这样提需求', 'Say the brief reads'),   // 2026-12-08: was 制作需求示例 / Illustrative brief
   brief: B('“为这款产品制作|一条竖版英文宣传短片”', '“Create a vertical English promo for this product.”'),
   steps: B(['制作需求', '脚本', '分镜', '画面', '配音', '字幕', '导出'], ['Brief', 'Script', 'Storyboard', 'Visuals', 'Voiceover', 'Captions', 'Export']),
   boardLabel: B('分镜', 'Storyboard beats'),
@@ -299,7 +299,7 @@ const PROACTIVE = {
     [B('总结经验', 'Learn'), B('留下有用的做法', 'Keep what worked')],
   ],
   back: B('回到第一步，持续关注下一次变化。', 'Back to the first step, watching for the next change.'),
-  exLabel: B('常见场景', 'Examples'),
+  exLabel: B('举几个例子', 'A few examples'),
   examples: [
     [B('机会来了', 'An opportunity appears'), B('某客户可能|进入补货窗口，建议复核采购信号。', 'A customer may be nearing a reorder window; review the evidence.')],
     [B('事情快到期了', 'A deadline is approaching'), B('订单交期临近，提醒核对|生产与运输安排。', 'A delivery date is close; check production and shipping.')],

@@ -39,7 +39,7 @@ const AREA_KEYS = ['699b6466d5f19893993a4d79_work-1.webp', '699b6466d5f19893993a
 /* 真实截图 (2026-10-24, the owner at 17:27 UTC: 「你现在也全是代码了，我系统的画面都没有了！我需要真实
    系统截图放在特定的地方」): a card whose entry in tools/replaceables.mjs CAP_REAL.areas is set shows that
    crop of the system's own screen in place of its scene — Growth OS home, the Sales Desk customer list, the
-   ERP item list, the digital employees' open marketplace — with the 真实界面 · 演示数据 tag
+   ERP item list, the digital employees' open marketplace — with the 真实界面 tag
    (tools/real-capabilities.mjs). The slot fills the same picture box (css/stargo-real-capabilities.css) and,
    like the scene, is not the template's `.paralax-image`, so IX2's scroll drift does not slide the screen
    under the glass caption; on phones its picture (never its tag) takes the settle-in zoom the scenes'

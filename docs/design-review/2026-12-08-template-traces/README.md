@@ -69,3 +69,75 @@
 - 其余 DEMO 命中保留：tools/verify-site.mjs 的白名单正则、tools/blocks/ 里关于 BOOK A DEMO 的 CSS 注释（预约演示的正常用法，且不在页面上）；assets 里 svg 的 DEMO 只是文件名（只在路径里，没改）。
 - 重新生成：build:pages、build:dates、build:google-tag（build:pages 会清掉 Google tag，需补跑）、make-dist；变化的页面为 index、capabilities（中英）。
 - 检查：verify-site 通过（42 页，0 错误、0 失败请求、0 外链、0 死链）；check-slots 退出 0。verify-site 需本地 serve（tools/serve.mjs，4200）和 @playwright/test，在本机用临时路径提供，未改仓库。
+
+## 第三轮（按 ai-cross-review-r1 改，2026-12-08）
+
+审核结论：去掉「演示数据」后，产品截图、动画和代码画面里的虚构客户（Müller Handel、Q-1042、A-200 等）读起来像真实客户和真实订单。业主那句话禁的是「示意 / 演示数据」这类标注，没有要求把虚构数据说成真的，所以这一轮的做法（业主决定卡上推荐的方案「留画面加一句虚构说明」，业主改选前先按它做）：
+
+- **页脚每页一句**（中英）：「本站产品截图和动画里的公司名、人名、单号和金额均为虚构，不是真实客户或订单。」（`tools/copy.mjs` FICTION_LINE，接在版权和运营主体后面）。
+- **每张画面的读屏文字末尾一句**：「画面中的名称和数字为虚构。」/「Names and figures shown are fictitious.」（`tools/motion-scenes.mjs` FICTION_NOTE / FICTION_SCENES，原来带「（演示数据）」的 46 个动态场景；企业页 5 张模块卡、数字员工角色卡、小插图、产品截图和真实截图的 alt 都加）。画面上不再贴角标。
+- **首页产品导览说明恢复**（中英）：「截图里的公司名、人名和数字为虚构，不是真实客户的记录。」
+- **AI 生成图恢复来源说明**：alt、og:image:alt、twitter:image:alt 末尾「（AI 生成）/ (AI-generated)」，只去掉「概念图」三个字（规则 4）。
+- **撤下两处模板演示内容**（上一轮漏掉）：首页模板自带的 8 张示例 logo 翻牌墙（acme、Ollio、Radius 等，原本连标题都没有）连同上方「2026©」标题行一起撤下；定价页价格卡上模板自带的 4 张「client」人像撤下（原来靠「人像为示意」说明，现在说明不能留，人像就撤）。
+- 使用条款、第三方声明按审核意见改并把日期改为 2026-12-08；运行时清单如实写回「页面交互运行时（随所购授权设计素材一同授权）」和 Lottie 的加载方，不写平台名。
+
+截图（本目录 `r1fix-*.jpg`，已逐张看过）：`r1fix-home-after-wall-1440/390`（导览说明和下一节之间不再有 logo 墙，多出的上边距一并去掉，1440 宽约 290px 间距）、`r1fix-pricing-card-1440/390`（价格卡只剩「288 个 AI 员工」和一句限定，没有空洞）、`r1fix-download-768`（768 宽两列，第三张换行）、`r1fix-footer-1440`（首页收尾卡）、`r1fix-footer-pricing-1440`、`r1fix-footer-390`（页脚）、`r1fix-tour-note-1440`。
+
+## ai-cross-review-r1 的处理
+
+| # | 级别 | 文件 | 处理 |
+|---|---|---|---|
+| 0 | blocker | js/stargo-motion-quote.js | 已修：quote 场景读屏文字末尾加 FICTION_NOTE；每页页脚写明产品动画里的公司名、单号、金额为虚构。画面上不贴角标（业主禁这类标注；业主决定卡待回复，改选再调整）。 |
+| 1 | blocker | README（截图角标、alt、首页说明） | 已修：所有产品截图 alt 以「画面中的名称和数字为虚构。」结尾（verify-editorial、verify-integrity 强制）；首页导览说明恢复为「截图里的公司名、人名和数字为虚构，不是真实客户的记录。」中英一致。角标「真实界面」保留，见 #33。 |
+| 2 | blocker | README（DEMO 型号、导览单号） | 已修：alt 不再引用型号（「已识别出型号和数量」），截图像素里的 DEMO 字样不再被改写；tools/data/tour.json 恢复原样（见 #24）。 |
+| 3 | major | README（AI 概念图） | 已修：CONCEPT_CAPTION 改为「（AI 生成）/ (AI-generated)」，og/twitter alt 同步。 |
+| 4 | major | README（审批流程标签） | 已修：「(审批流程 · 非真实客户事件)」/「(Approval workflow · not real customer events)」。 |
+| 5 | major | README（协作卡） | 已修：句末加「画面不是实时运行的客户业务。」/「The picture is not a live customer workspace.」；qx-projects.mjs 构建检查改为要求这句。 |
+| 6 | major | README（使用条款） | 已修：「页面中界面图和动画里的公司名、人名与数字均为虚构……不是真实客户的账户」。 |
+| 7 | major | js/stargo-motion-creative.js | 已修：同 #0（creative 场景读屏文字 + 页脚）。 |
+| 8 | major | js/stargo-motion-rolecard.js | 已修：同 #0（deskReport 场景读屏文字 + 页脚）。 |
+| 9 | major | tools/blocks/qx-orbit.mjs | 已修：删掉空替换和过时注释；九张缩略图的 aria-label 早已无「示意」（code-art-capareas.mjs，dist 扫描 0 命中）。 |
+| 10 | major | css/stargo-download.css | 已修：768–991px 两列；截图 r1fix-download-768.jpg。 |
+| 11 | minor | js/stargo-motion-atmos.js | 已修：标题「U 形产线 / U-shaped line」，读屏「一条 U 形产线的线描图」，不再叫车间平面。 |
+| 12 | minor | tools/blog-art.mjs | 已修：封面读屏文字前加「封面图：/ Cover: 」。 |
+| 13 | minor | README（verify-motion 1280 裁字） | 反驳：同一视口、同一取样点（near@0.92）对比改前 e495a96，改前同样裁掉「Connected 3/5、Connected×3、Set access」（另加角标本身）；不是这次引入的。 |
+| 14 | nit | css/stargo-real.css | 已修：注释改写，删掉不再用的 `<i>` 规则。 |
+| 15 | blocker | tools/code-art-enterprise.mjs | 已修：5 张卡读屏文字末尾加 FICTION_NOTE；页脚说明。没有恢复画面角标（同 #0）。 |
+| 16 | blocker | tools/code-art-homemore.mjs | 已修：stage-find…org 6 个场景在 FICTION_SCENES 里，读屏文字末尾加 FICTION_NOTE。 |
+| 17 | blocker | tools/code-art-atmos.mjs | 已修：night、board、plant 加 FICTION_NOTE；request 不含虚构客户，不加。 |
+| 18 | major | tools/code-art-people.mjs | 已修：角色卡读屏文字末尾加 FICTION_NOTE；注释改写。 |
+| 19 | major | tools/code-art-vignettes.mjs | 已修：每个小插图读屏文字末尾加 FICTION_NOTE；头部注释改写；「the the plant」修掉。 |
+| 20 | minor | tools/blog.mjs | 已修：「比如老板这样交办 / Say the owner asks」「比如这样提需求 / Say the brief reads」。 |
+| 21 | nit | tools/code-art-atmos.mjs | 已修：the the plant → the plant（另两处在 JS 注释和 vignettes）。 |
+| 22 | nit | tools/blog.mjs | 已修：「举几个例子 / A few examples」。 |
+| 23 | blocker | tools/editorial-images.mjs | 已修：同 #3。 |
+| 24 | blocker | tools/data/tour.json | 已修：恢复原样。这个文件是 tools/extract-data.mjs 从产品源码导出的数据，不在任何页面上（42 页搜 Moto Verde / 4471 / Q-2210 均 0 命中），不该手改。 |
+| 25 | major | tools/editorial-images.mjs | 已修：产品和导览截图 alt 末尾加 FICTION_NOTE；live52 alt 不再引用型号；过时注释改写。 |
+| 26 | major | tools/copy.mjs（定价人像） | 已修：4 张模板人像撤下（规则 2，图库人像不能靠删标注留下）。 |
+| 27 | major | tools/copy.mjs（协作句） | 已修：同 #5。 |
+| 28 | major | tools/copy.mjs（使用条款） | 已修：生效日 2026-12-08（与 page-dates.json 一致）；知识产权条款写「第三方授权设计素材、库与字体不属于上述所有权范围」。 |
+| 29 | major | tools/copy.mjs（第三方声明） | 已修：运行时清单写回页面交互运行时和 Lottie 的加载方（不写平台名），日期 2026-12-08；logo 墙已从首页撤下，声明不再需要提它。 |
+| 30 | minor | tools/downloads.mjs | 已修：安装说明加「iPhone、iPad 与其他手机：用 Safari 或微信打开你企业的工作台地址……」，不写上线时间。 |
+| 31 | blocker | tools/product-tour.mjs | 已修：同 #1，中英两句一致。 |
+| 32 | major | tools/motion-scenes.mjs | 已修：同 #16，46 个场景。 |
+| 33 | major | tools/real-screens.mjs | 部分修、部分反驳：已修注释、去掉空的 `<i>`；每张真实截图 alt 以 FICTION_NOTE 结尾（verify-integrity 强制）。角标仍只写「真实界面」：界面本身确实是产品真实截图；再贴第二段字就是业主要撤的那类逐图标注，所以改在页脚和 alt 说明。业主若在决定卡改选，再调整。 |
+| 34 | major | tools/real-screens/home-panels.json | 已修：alt 不再引用型号（像素仍是原图）。 |
+| 35 | major | tools/real-screens/theatre.json | 已修：同 #34。 |
+| 36 | major | tools/verify-editorial.mjs | 已修：业主照片 alt 和分享卡 alt 必须以「（AI 生成）」结尾一次；产品截图 alt 必须以 FICTION_NOTE 结尾一次。 |
+| 37 | minor | tools/verify-restore.mjs | 已修：注释改为「工作原则卡」，另断言区块标题是「四个工作原则」；首页 logo 墙断言改为「不存在」。 |
+
+另改：首页视频读屏「品牌概念动画」→「品牌动画」；第三方声明英文「illustrating」→「showing」。
+
+### 本轮检查
+
+| 检查 | 结果 |
+|---|---|
+| dist 扫描禁用词（示意、演示数据、概念图、效果图、仅供参考、占位、待补充、即将上线、样例、示例、illustrat、coming soon、demo data、mock-up、Logoipsum、Lorem、源铺） | 0 命中；剩 `placeholder`（表单输入框属性）和 `w-webflow-badge`（隐藏徽章的 CSS 选择器），按规则保留 |
+| `node tools/verify-editorial.mjs` | 60/60 PASS |
+| `node tools/verify-integrity.mjs` | 全部 PASS |
+| `node tools/check-slots.mjs` | 退出 0 |
+| `node tools/page-dates.mjs --check`、`node tools/google-tag.mjs --check` | 通过 |
+| `node tools/verify-site.mjs`（本地 4200） | PASS：42 页，0 错误、0 失败请求、0 外部请求、0 死链 |
+| verify-motion（1280×720，en/enterprise） | 8 ok、0 failed；裁字警告改前同样存在（#13） |
+
+仍需业主看：截图像素本身还有「DEMO C300 / DEMO B200」「unobtainium」这类测试字样（产品真实截图），要换就得从产品里重截，本轮不动。

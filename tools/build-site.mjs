@@ -569,7 +569,7 @@ PAGES['index.html'] = (lang) => {
       if (i === HERO.centreIndex) {
         const marker = `<img src="${theatre[i]}" alt="STARGO OS" loading="lazy" class="stargo-still"/>`;
         if (!h.includes(marker)) throw new Error('index: centre media marker missing');
-        h = h.replace(marker, `<video id="stargo-brand-film" data-stargo-video loop muted playsinline preload="none" poster="${HERO.poster}" aria-label="${lang === 'zh' ? '品牌概念动画：银色轨道同步运转' : 'Brand film: silver orbital forms moving together'}"><source src="${HERO.film}" type="video/mp4"/></video>`);
+        h = h.replace(marker, `<video id="stargo-brand-film" data-stargo-video loop muted playsinline preload="none" poster="${HERO.poster}" aria-label="${lang === 'zh' ? '品牌动画：银色轨道同步运转' : 'Brand film: silver orbital forms moving together'}"><source src="${HERO.film}" type="video/mp4"/></video>`);
       }
     });
     h = theatreTiles(h, lang);   // 真实截图: the six stills around the film → the owner's real screens (tools/real-theatre.mjs)
@@ -631,8 +631,18 @@ PAGES['index.html'] = (lang) => {
     h = h.slice(0, grid.start) + rebuilt + h.slice(grid.end);
     h = s(h, '(Partners)', t(C.HOME_BRAND_WALL.caption));
   } else {
-    // Template wall kept (flip animation and all), labelled as a sample.
-    h = s(h, '(Partners)', t(C.HOME_BRAND_WALL.captionSample));
+    /* 2026-12-08 (owner: no template demo content on the site): with no real logos in assets/brands/, the
+       template's sample wall (its own eight marks — acme, Radius …) and the header row above it are taken
+       down, not kept without a caption. */
+    h = h.slice(0, grid.start) + h.slice(grid.end);
+    const head = elementContaining(h, '(Partners)', 'div', { up: 1 });
+    if (!head.text.startsWith('<div><div class="bottom-grid _1 grd">') || !head.text.includes('2026©')) throw new Error('index: partner header row');
+    h = h.slice(0, head.start) + h.slice(head.end);
+    /* the section's top spacer sat above the wall's header row; without the wall it would leave ~430px of
+       blank page between the product tour and 「工具很多，靠人连接」 (measured at 1440), so it goes too */
+    const at = h.indexOf('<section class="section gr"><div class="spacer-xxl"></div><div class="container"><div class="margin-150">');
+    if (at === -1) throw new Error('index: the section that held the partner wall');
+    h = h.slice(0, at) + h.slice(at).replace('<section class="section gr"><div class="spacer-xxl"></div>', '<section class="section gr">');
   }
 
   // The "work" cards point at the loop table below.

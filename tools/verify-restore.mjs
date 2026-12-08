@@ -300,20 +300,11 @@ for (const width of WIDTHS.filter((w) => [390, 768, 1280, 1440].includes(w))) fo
     for (const r of orb.rects) { const overlap = Math.max(0, Math.min(r[2], orb.orb[2]) - Math.max(r[0], orb.orb[0])) * Math.max(0, Math.min(r[3], orb.orb[3]) - Math.max(r[1], orb.orb[1])); assert(overlap < 40, `ladder orb overlaps the title glyphs: ${JSON.stringify({ r, orb: orb.orb })}`); }
     assert(orb.lines <= (width < 768 ? 4 : 3), `ladder title wraps into ${orb.lines} lines`);
     await page.screenshot({ path: `${OUT}/${id}-ladder.png` });
-    // partner wall: eight sample cards, flip animation intact, and NO caption
-    assert.equal(await page.locator('.partner-grid .partner-card').count(), 8, 'eight partner cards');
-    assert.equal(await page.locator('.partner-grid .card-side.is-back img').count(), 8, 'flip backs');
-    /* The owner removed the wall's sample labels on 2026-09-10. The assertion
-       is inverted rather than deleted: with the template's own marks still in
-       the grid, the wall must make no claim about them at all, so the caption
-       has to stay empty — and it must never silently fall back to the
-       template's "(Partners)" or to 「我们服务过的品牌」, which would be a
-       statement about customers this site does not have. */
-    const caption = (await page.locator('.bottom-grid._1.grd .top-text').first().innerText()).trim();
-    assert.equal(caption, '', `partner wall must carry no caption while its logos are the template's: "${caption}"`);
-    await scrollTo(page, (await secTop(page, '.partner-grid')).top - 200); await page.waitForTimeout(1600);
-    await page.screenshot({ path: `${OUT}/${id}-partners.png` });
-    // scenario cards (sticky testimonials): the portrait picture on card 3, four cards, illustrative labels, mark, through the scroll
+    /* partner wall: the template's eight sample marks were taken down on 2026-12-08 (owner: no template
+       demo content), with the header row above them; it comes back only with real logos in assets/brands/. */
+    assert.equal(await page.locator('.partner-grid').count(), 0, 'no sample partner wall');
+    // principle cards (the template's sticky testimonials block; since 2026-12-08 four working principles in STARGO WORK's
+    // own voice, not people's quotes): the picture on card 3, four cards, the STARGO WORK byline and mark, through the scroll
     // (since 2026-10-21 the owner's photograph R2 as a still where the template's portrait film played)
     assert.equal(await page.locator('.testimonials-card').count(), 4);
     // (since 2026-10-24 a code-drawn scene, tools/code-art-atmos.mjs 'board', in place of R2)
@@ -323,6 +314,8 @@ for (const width of WIDTHS.filter((w) => [390, 768, 1280, 1440].includes(w))) fo
     assert.equal(await page.locator('.testimonials-card .stargo-card-mark').count(), 4, 'STARGO mark on the four cards');
     const labels = await page.locator('.testimonials-card .card-author .top-text:not(.sml)').allInnerTexts();
     assert(labels.every((l) => l.trim() === 'STARGO WORK'), `principle cards are STARGO WORK's own, not a person's: ${labels.join(' | ')}`);
+    const head = (await page.locator('.testimonials-section .top-text').first().innerText()).trim();
+    assert(/四个工作原则|Four working principles/.test(head), `the block is introduced as principles, not testimonials: "${head}"`);
     const testi = await secTop(page, '.testimonials-section');
     for (const f of [0.15, 0.4, 0.65, 0.9, 0.5]) {
       await scrollTo(page, testi.top + testi.height * f); await page.waitForTimeout(500);
@@ -537,7 +530,8 @@ if (ORIG_LX || ORIG_MONO) {
     if (ORIG_MONO) {
       await check(`compare mono ${width}`, async () => {
         await pair('mono-ladder', `${ORIG_MONO}/index.html`, `${BASE}/index.html`, width, heightFor(width), toSection('.section.drk', 0));
-        await pair('mono-partners', `${ORIG_MONO}/index.html`, `${BASE}/index.html`, width, heightFor(width), async (page) => { const t = await secTop(page, '.partner-grid'); await scrollTo(page, t.top - 200); await page.waitForTimeout(1800); });
+        /* mono-partners: the sample wall is gone since 2026-12-08, nothing to compare */
+        if (false) await pair('mono-partners', `${ORIG_MONO}/index.html`, `${BASE}/index.html`, width, heightFor(width), async (page) => { const t = await secTop(page, '.partner-grid'); await scrollTo(page, t.top - 200); await page.waitForTimeout(1800); });
         await pair('mono-blog', `${ORIG_MONO}/index.html`, `${BASE}/index.html`, width, heightFor(width), async (page) => { const t = await secTop(page, '.blog-grid'); await scrollTo(page, t.top - 160); await page.waitForTimeout(1000); });
         await pair('mono-contact', `${ORIG_MONO}/index.html`, `${BASE}/index.html`, width, heightFor(width), async (page) => { const t = await secTop(page, '.section.ctc'); await scrollTo(page, t.top + 80); await page.waitForTimeout(1200); });
         await pair('mono-scenarios', `${ORIG_MONO}/index.html`, `${BASE}/index.html`, width, heightFor(width), toSection('.testimonials-section', 0.45));

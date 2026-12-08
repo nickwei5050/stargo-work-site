@@ -80,6 +80,14 @@ export const PARENT_LINE = {
   zh: '由星启出海 Stargo Growth 开发，星启出海是外贸官网与 SEO/GEO 服务品牌（<a href="https://stargogrowth.com/" rel="noopener" style="color:inherit;text-decoration:underline">stargogrowth.com</a>）',
   en: 'Made by Stargo Growth 星启出海, an export website and SEO/GEO agency (<a href="https://stargogrowth.com/" rel="noopener" style="color:inherit;text-decoration:underline">stargogrowth.com</a>)',
 };
+/** 2026-12-08 (owner: no 示意 / 演示数据 labels on the site): the product screens, animations and code-drawn
+    pictures keep their fictitious cast (Müller Handel, Q-1042 …) without a tag on each picture, so the footer of
+    every page says once, in sight, what those tags said. Each picture's alt / aria-label ends with the same
+    statement (tools/motion-scenes.mjs FICTION_NOTE). */
+export const FICTION_LINE = {
+  zh: '本站产品截图和动画里的公司名、人名、单号和金额均为虚构，不是真实客户或订单。',
+  en: 'Company and person names, document numbers and amounts in the product screenshots and animations on this site are fictitious; they are not real customers or orders.',
+};
 
 /* The company's contact details, in ONE place. Everything the site prints or
    links — the footer, the side menu's and the about card's channel buttons,
@@ -174,11 +182,11 @@ export const CHROME = [
      homepage's line reads 「© 2026 STARGO WORK - 」 and neither donor key
      matches it any more. That entry catches it, and every other page passes
      through it unchanged. */
-  ['© 2026 Mōno™ Studio -', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}`)],
-  ['© 2026 Mōno™ Studio', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}`)],
-  ['© 2026 STARGO WORK -', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}`)],
+  ['© 2026 Mōno™ Studio -', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}<br/>${FICTION_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}<br/>${FICTION_LINE.en}`)],
+  ['© 2026 Mōno™ Studio', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}<br/>${FICTION_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}<br/>${FICTION_LINE.en}`)],
+  ['© 2026 STARGO WORK -', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}<br/>${FICTION_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}<br/>${FICTION_LINE.en}`)],
   /* Homepage hero copyright has no trailing hyphen, so the three keys above miss it. */
-  ['<p class="top-text big gray sm">© 2026 STARGO WORK</p>', B(`<p class="top-text big gray sm">© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}</p>`, `<p class="top-text big gray sm">© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}</p>`)],
+  ['<p class="top-text big gray sm">© 2026 STARGO WORK</p>', B(`<p class="top-text big gray sm">© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}<br/>${FICTION_LINE.zh}</p>`, `<p class="top-text big gray sm">© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}<br/>${FICTION_LINE.en}</p>`)],
   ['(Pages)', B('(页面)', '(Pages)')],
   ['(New Projects / Business)', B('(商务合作)', '(Business)')],
   ['(General Inquiries)', B('(运营主体)', '(Legal entity)')],
@@ -419,7 +427,7 @@ export const HOME_MONO = [
   ['Page speed +78%,', B('批准≠已发送；', 'Approved ≠ sent.')],
   ['Bounce rate -13%', B('提交≠已完成。', 'Submitted ≠ done.')],
   ['View pricing', B('认识数字员工', 'AI Workforce')],   // short: at 768 a longer English label covered the two statements beside it
-  ['(Live collaboration)', B('(审批流程)', '(Approval workflow)')],
+  ['(Live collaboration)', B('(审批流程 · 非真实客户事件)', '(Approval workflow · not real customer events)')],
   ['Today 17:01', B('步骤 1', 'Step 1')],
   ['Today 17:02', B('步骤 2', 'Step 2')],
   ['Hey hey!', B('报价草稿已整理', 'Quote draft prepared')],
@@ -534,13 +542,9 @@ export const HOME_DUP_DESC = {
 
     The owner asked for the wall's two sample labels to go (2026-09-10):
     「不要写下面logo示例(合作伙伴墙 · 示例) 示意 Logo · 非真实客户这些全部删掉」.
-    So `captionSample` is empty — the wall carries no caption at all until real
-    logos are dropped in, at which point `caption` takes over. Empty rather than
-    a neutral word on purpose: with the template's own eight marks still in the
-    grid, any caption at all would be a claim about them, and the claim would
-    not be true. The disclosure on the notices page (tools/copy.mjs, the
-    imagery paragraph) still names the sample logo wall and is left alone —
-    that page is where it belongs. */
+    Since 2026-12-08 (owner: no template demo content) the wall is not drawn at
+    all until real logos are dropped in, at which point `caption` takes over
+    (tools/build-site.mjs); `captionSample` is no longer used. */
 export const HOME_BRAND_WALL = {
   caption: B('(我们服务过的品牌)', '(Brands we have served)'),
   captionSample: B('', ''),
@@ -1335,14 +1339,14 @@ export const CONTACT = {
 /* ============================================================= notices === */
 
 export const NOTICES = {
-  date: B('2026 年 9 月 5 日更新', 'Updated 2026-09-05'),
+  date: B('2026 年 12 月 8 日更新', 'Updated 2026-12-08'),
   h1: B('第三方声明', 'Third-party notices'),
   body: B(`
 <h4>运行时库</h4>
 <ul>
-<li>jQuery 3.5.1（MIT）</li>
+<li>页面交互运行时（页面加载的 app 脚本及其分块），随网站所有者购买的已授权设计素材一同授权使用；jQuery 3.5.1（MIT）</li>
 <li>GSAP 3.15 · SplitText · ScrollTrigger — GreenSock 标准“免费”许可。该许可允许用于网站（含商业用途），但许可方保留全部知识产权并可修改条款</li>
-<li>Lenis（MIT）— 平滑滚动；Lottie（MIT）— 导航图标动画</li>
+<li>Lenis（MIT）— 平滑滚动；Lottie（MIT，由上述页面交互运行时加载）— 导航图标动画</li>
 </ul>
 <h4>字体</h4>
 <p>Inter、Inter Display、Inter Tight、Instrument Serif 与 42dot Sans，均按 SIL Open Font License 1.1 自托管，不向任何第三方字体服务发起请求。</p>
@@ -1356,15 +1360,15 @@ export const NOTICES = {
   `
 <h4>Runtime libraries</h4>
 <ul>
-<li>jQuery 3.5.1 (MIT)</li>
+<li>The page interaction runtime (the app script each page loads, and its chunks), licensed with the design assets the site owner purchased; jQuery 3.5.1 (MIT)</li>
 <li>GSAP 3.15 · SplitText · ScrollTrigger — GreenSock standard “no charge” license, which permits website implementation including commercial use while the licensor retains all intellectual property and may amend the terms</li>
-<li>Lenis (MIT) — smooth scrolling; Lottie (MIT) — navigation icon animation</li>
+<li>Lenis (MIT) — smooth scrolling; Lottie (MIT, loaded by that interaction runtime) — navigation icon animation</li>
 </ul>
 <h4>Fonts</h4>
 <p>Inter, Inter Display, Inter Tight, Instrument Serif and 42dot Sans, all self-hosted under the SIL Open Font License 1.1. No request goes to a third-party font service.</p>
 <h4>Imagery</h4>
 <p>The film at the center of the homepage is a licensed silver orbital animation, compressed and self-hosted as brand imagery. It is not footage of the STARGO product or a customer engagement.</p>
-<p>The pictures on this site fall into three kinds. First, product interfaces: screens of STARGO WORK supplied by the site owner, whose workspaces, tasks, company names and amounts show how the product works — they are not a real customer’s account and do not show completed business results. Second, conceptual visuals: the business scenes, brand sculptures and digital-role imagery are AI-generated, illustrating business relationships, collaboration and governance rather than product screens or employee portraits, and both languages share the same text-free set. Third, licensed design assets: the people, product and scene photographs and the decorative icons are commercially licensed design assets the site owner purchased, mirrored and self-hosted here; they do not depict real customers, employees, partners or customer reviews. The STARGO mark and wordmark are STARGO’s own work.</p>
+<p>The pictures on this site fall into three kinds. First, product interfaces: screens of STARGO WORK supplied by the site owner, whose workspaces, tasks, company names and amounts show how the product works — they are not a real customer’s account and do not show completed business results. Second, conceptual visuals: the business scenes, brand sculptures and digital-role imagery are AI-generated, showing business relationships, collaboration and governance rather than product screens or employee portraits, and both languages share the same text-free set. Third, licensed design assets: the people, product and scene photographs and the decorative icons are commercially licensed design assets the site owner purchased, mirrored and self-hosted here; they do not depict real customers, employees, partners or customer reviews. The STARGO mark and wordmark are STARGO’s own work.</p>
 <h4>Upstream software</h4>
 <p>Activepieces, Chatwoot, Twenty CRM, WeKnora, Windmill, Playwright, Yente / OpenSanctions, Univer, Puter, Medusa, ERPNext, PostHog, Microsoft SkillOpt, Notion, Google, Reddit, LinkedIn, Facebook, YouTube, Alibaba, WhatsApp and other names mentioned on this site are trademarks or project names of their respective owners. They are named so that each upstream source can be identified; naming them does not imply that any of them endorses STARGO.</p>
 <h4>Contact</h4>
@@ -1439,16 +1443,16 @@ export const LEGAL = {
 <p>When this policy changes, the effective date at the top of this page changes with it. Material changes are announced prominently on the site.</p>`),
   },
   terms: {
-    date: B('2026 年 10 月 23 日生效', 'Effective 2026-10-23'),
+    date: B('2026 年 12 月 8 日生效', 'Effective 2026-12-08'),
     h1: B('使用条款', 'Terms of use'),
     body: B(`
 <p>访问或使用 STARGO WORK 官方网站（以下简称“本站”），即表示你接受以下条款。本站由${LEGAL_ENTITY}（中国广西柳州）运营。</p>
 <h4>内容用途</h4>
-<p>本站内容用于介绍 STARGO WORK 产品与服务。页面中的界面图、公司名、人名与数字用于说明产品工作方式，不构成对任何真实客户或结果的陈述。</p>
+<p>本站内容用于介绍 STARGO WORK 产品与服务。页面中界面图和动画里的公司名、人名与数字均为虚构，用于说明产品工作方式，不是真实客户的账户，也不构成对任何真实客户或结果的陈述。</p>
 <h4>价格与方案</h4>
 <p>本站列出的方案与价格为公开参考价，以人民币计。实际服务范围、续费价格、模型与第三方服务用量，以双方签署的合同或订单为准。我们可能在不另行通知的情况下调整本站的方案与价格。</p>
 <h4>知识产权</h4>
-<p>STARGO 标识、字标、产品名称（含 STARGO WORK、STARGO OS、Growth OS 等）以及本站的文字、界面图与品牌视觉，均归${LEGAL_ENTITY}所有。未经书面许可，不得复制、改编或用于商业用途。本站使用的第三方库与字体，其许可见“第三方声明”。</p>
+<p>STARGO 标识、字标、产品名称（含 STARGO WORK、STARGO OS、Growth OS 等）以及本站的文字、界面图与品牌视觉，均归${LEGAL_ENTITY}所有。未经书面许可，不得复制、改编或用于商业用途。本站使用的第三方授权设计素材、库与字体不属于上述所有权范围，其许可见“第三方声明”。</p>
 <h4>第三方名称</h4>
 <p>站内提到的其他公司、产品与项目名称属于各自所有者，出现在本站是为了说明兼容性或来源，不表示相关方对 STARGO 的背书。</p>
 <h4>责任限制</h4>
@@ -1460,11 +1464,11 @@ export const LEGAL = {
     `
 <p>By accessing or using the STARGO WORK website (“this site”), you accept the terms below. The site is operated by ${LEGAL_ENTITY}, Liuzhou, Guangxi, China.</p>
 <h4>Purpose of the content</h4>
-<p>The site presents the STARGO WORK product and services. Interface images, company names, personal names and figures on these pages show how the product works; they make no statement about any real customer or result.</p>
+<p>The site presents the STARGO WORK product and services. Company names, personal names and figures in the interface images and animations on these pages are fictitious; they show how the product works, are not a real customer’s account, and make no statement about any real customer or result.</p>
 <h4>Plans and prices</h4>
 <p>Plans and prices listed here are public reference prices in Chinese yuan. The actual scope of service, renewal price and allowance for model and third-party usage are set by the contract or order signed by both parties. Plans and prices on this site may change without notice.</p>
 <h4>Intellectual property</h4>
-<p>The STARGO mark, wordmark and product names (including STARGO WORK, STARGO OS and Growth OS), together with the text, interface images and brand visuals on this site, belong to ${LEGAL_ENTITY}. They may not be copied, adapted or used commercially without written permission. Third-party libraries and fonts used by the site are licensed as described on the Notices page.</p>
+<p>The STARGO mark, wordmark and product names (including STARGO WORK, STARGO OS and Growth OS), together with the text, interface images and brand visuals on this site, belong to ${LEGAL_ENTITY}. They may not be copied, adapted or used commercially without written permission. Third-party licensed design assets, libraries and fonts used by the site are outside that ownership and are licensed as described on the Notices page.</p>
 <h4>Third-party names</h4>
 <p>Other company, product and project names mentioned on this site belong to their respective owners. They appear to explain compatibility or origin and imply no endorsement of STARGO.</p>
 <h4>Limitation of liability</h4>
@@ -2048,7 +2052,7 @@ export const CAP_V6A = {
         /* capareas: the 'crewBoard' scene where C10 was — tasks moving to 待你确认 and 已完成 with results attached. */
         href: '#g10', pill: B('员工能力组', 'AI workforce group'), motion: 'crewBoard' },
       { title: B(`团队分工、${ZW}交流、${ZW}并行与接力`, 'Roles, messaging, parallel work and handoffs'),
-        text: B('协作方式：市场研究员工找到目标客户，产品员工核对规格，销售员工制定开发计划，创意员工准备素材；员工之间直接交流、并行推进，统筹角色复核汇总后交负责人确认。', 'How it works: research finds target accounts, a product specialist checks specifications, sales plans outreach and creative prepares assets; the employees message each other and work in parallel, and a coordinator reviews and consolidates the package for the responsible person to confirm.'),
+        text: B('协作方式：市场研究员工找到目标客户，产品员工核对规格，销售员工制定开发计划，创意员工准备素材；员工之间直接交流、并行推进，统筹角色复核汇总后交负责人确认。画面不是实时运行的客户业务。', 'How it works: research finds target accounts, a product specialist checks specifications, sales plans outreach and creative prepares assets; the employees message each other and work in parallel, and a coordinator reviews and consolidates the package for the responsible person to confirm. The picture is not a live customer workspace.'),
         /* The picture is the code-drawn 'team' scene (owner, 2026-10-23: no
            more AI composites; it replaces the Expert Teams composite,
            sw006-expert-teams.webp). It plays this card's own sentence with
@@ -2056,7 +2060,7 @@ export const CAP_V6A = {
            product engineer, sales and creative, who work in parallel and hand
            off to each other; one question waits for a person, and the
            coordinator gathers the results and stops at a human approval.
-           「图为示意」 stays true of it, and the scene says so on itself.
+           Its note that the picture is not a live customer workspace stays true of it.
            `motion` names a scene in tools/motion-scenes.mjs; `image` would be
            an editorial id or an `assets/` path (tools/blocks/qx-projects.mjs). */
         href: 'workforce.html#lx-team', pill: B('看团队协作', 'See teamwork'), motion: 'team' },

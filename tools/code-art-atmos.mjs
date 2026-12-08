@@ -25,15 +25,15 @@ import { MOTION_LABEL, motionHost } from './motion-scenes.mjs';
 Object.assign(MOTION_LABEL, {
   night: {
     zh: '夜里的外贸生意是一张网——工厂、去港口的路、码头和一艘集装箱船，用细线连着海那边的买家。Müller Handel 的询盘沿着线到港口、再到工厂，工厂的窗一扇扇亮起，一只集装箱运到码头、吊上船，货沿着同一条线发往汉堡。',
-    en: 'The trade business at night as one network — the the plant, the road to the port, the quay and a container ship, joined by thin lines to buyers across the sea. Müller Handel’s inquiry comes down its line to the port and on to the plant, the plant’s windows light up, a container is driven to the quay and craned aboard, and the shipment goes back up the line to Hamburg.',
+    en: 'The trade business at night as one network — the plant, the road to the port, the quay and a container ship, joined by thin lines to buyers across the sea. Müller Handel’s inquiry comes down its line to the port and on to the plant, the plant’s windows light up, a container is driven to the quay and craned aboard, and the shipment goes back up the line to Hamburg.',
   },
   board: {
     zh: '今日优先事项由 AI 随时更新——PT Surya Niaga 到了补货周期，先核实采购信号，核实后排到第一，跟进建议等你确认，不会自动发送。',
     en: 'Today’s priorities, kept current by the AI — PT Surya Niaga reaches its restock cycle, its buying signal is checked first, it moves to the top, and the follow-up suggestion waits for your OK; nothing is sent automatically.',
   },
   plant: {
-    zh: '清晨的工厂车间平面图，产品沿 U 形产线依次经过来料检验、组装、功能测试、老化测试、质检、包装和装柜，第一个产品经过的工位一个个亮起来。',
-    en: 'A floor plan of the the plant at dawn; products move along a U-shaped line through incoming inspection, assembly, function test, ageing test, quality check, packing and loading, and each station lights up as the first pack reaches it.',
+    zh: '清晨，一条 U 形产线的线描图：产品沿产线依次经过来料检验、组装、功能测试、老化测试、质检、包装和装柜，第一个产品经过的工位一个个亮起来。',
+    en: 'A line drawing of a U-shaped production line at dawn; products move along it through incoming inspection, assembly, function test, ageing test, quality check, packing and loading, and each station lights up as the first pack reaches it.',
   },
   request: {
     zh: '提交表单之后——演示申请送达，我们先了解你的需求，再通过你留下的联系方式联系你，会议时间另行确认。',
@@ -67,10 +67,9 @@ export const boardHost = (lang) => motionHost('board', lang, 'sgk-host stargo-ro
 export const requestHost = (lang) => motionHost('request', lang, 'sgk-host stargo-contact-art');
 export const plantHost = (lang) => motionHost('plant', lang, 'sga-host');
 
-/* The side menu card's 示意 / Illustration tag. The card (avatar + two lines of text in a 71px pill) has no
-   free end to carry it, so tools/chrome.mjs places it right after the card's link, and css/stargo-fusion.css
-   hangs it under the card's right end without moving anything in the menu. Like the drawing, it is
-   decoration for the eye: aria-hidden. */
+/* The side menu card used to carry a 示意 / Illustration tag here (placed by tools/chrome.mjs right after the
+   card's link). Since 2026-12-08 (owner: no 示意-type labels) it returns nothing; the call stays so the tag
+   can't come back by accident in a second place. */
 export const menuTag = () => '';   // 2026-12-08: no 示意 / Illustration tag on the side-menu card
 
 /* The side menu card: a harbour at night in line art — the quay, two cranes, container stacks and one ship
