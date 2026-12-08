@@ -460,9 +460,10 @@ const GUIDE_SECTIONS = [
     fig: chartPipeline,
     value: B('换人接手，客户背景不丢；从沟通、报价到下单、复购，一条线跟到底。', 'anyone can pick up an account with full context, from conversation to quote, order and reorder.'),
     /* 2026-12-08 (AI audit): it said every channel's messaging and handoff
-       were live, wider than the homepage. Now the same pair llms.txt's Sales
-       Desk fact uses (tools/make-dist.mjs): 「接上企业自己的账号就能用」 /
-       "work through the company's own accounts". */
+       were live, wider than the homepage. Now the same fact as llms.txt's
+       Sales Desk line (tools/make-dist.mjs: 「工作台已上线；各渠道收发和业务交接，
+       接上企业自己的账号就能用」 / "work through the company's own accounts"),
+       addressed to the reader (你们 / your) as the rest of this article is. */
     cond: B('现已可用。工作台已上线；各渠道收发和业务交接，连上你们自己的账号就能用。见<a href="capabilities.html#g04">询盘与多渠道沟通</a>。', 'available now. The workspace is live, and channel messaging and business handoffs work through your own accounts. See <a href="capabilities.html#g04">Inquiries and conversations</a>.'),
   },
   {

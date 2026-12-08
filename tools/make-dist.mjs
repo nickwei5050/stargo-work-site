@@ -165,13 +165,18 @@ writeFileSync(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\nS
   const parentLine = (lang) => {
     const src = PARENT_LINE[lang];
     const hrefs = [...src.matchAll(/\bhref\s*=\s*["']([^"']+)["']/g)].map((m) => m[1]);
+    const written = [];
+    const addr = (s) => s.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+    let badText = false;
     const out = src
       .replace(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/g, (_, href, inner) => {
         const text = inner.replace(/<[^>]+>/g, '').trim();
-        return !text || href.replace(/^https?:\/\//, '').replace(/\/$/, '') === text ? href : `${text} (${href})`;
+        if (/[<>]|&[a-z0-9#]+;/i.test(text)) badText = true;
+        written.push(href);
+        return !text || addr(href) === addr(text) ? href : `${text} (${href})`;
       })
       .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().replace(/[.。]$/, '');
-    if (/[<>]|&[a-z0-9#]+;/i.test(out) || !hrefs.length || hrefs.some((h) => !out.includes(h))) {
+    if (badText || /[<>]|&[a-z0-9#]+;/i.test(out) || !hrefs.length || written.join('\n') !== hrefs.join('\n')) {
       throw new Error(`make-dist: PARENT_LINE.${lang} did not become plain text with its link: ${out}`);
     }
     return out;

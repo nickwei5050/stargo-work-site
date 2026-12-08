@@ -317,15 +317,16 @@ export const PHONE_FX = {
    for and claims no demonstration. */
 export const HOME_THEATRE = B('一个工作台，管好每天的生意。', 'One workspace for everyday business.');
 
+/* How prices are set, said once: the terms' 「方案与报价」 section prints it and
+   llms.txt repeats it (2026-12-08). No price on the site (owner, 2026-11-05);
+   the price is in the formal quote; once signed, the contract or order governs.
+   The two languages say the same thing, item for item. */
+export const PRICE_RULE = B('本站不公开标价，价格写在我们出具的正式报价单里；双方签署合同或订单后，服务范围、价格、续费价格、模型与第三方服务用量以合同或订单为准。', 'The site publishes no prices; prices are given in the formal quote we issue. Once both parties sign a contract or order, that contract or order governs the scope of service, price, renewal price, and usage of models and third-party services.');
+
 /* One answer to 「现有 CRM、ERP、邮箱和网盘都要换掉吗？」, printed by the homepage
    FAQ, the capabilities FAQ and the article start-with-one-workflow. It starts
    with the answer (2026-12-08, AI audit: the article's old first sentence did
    not); keep it in this one place so the three never drift apart again. */
-/* How prices are set, said once: the terms' 「方案与报价」 section prints it and
-   llms.txt repeats it (2026-12-08). No price on the site (owner, 2026-11-05);
-   the price is in the formal quote; once signed, the contract or order governs. */
-export const PRICE_RULE = B('本站不公开标价，价格写在我们出具的正式报价单里；双方签署合同或订单后，服务范围、价格、续费价格、模型与第三方服务用量以合同或订单为准。', 'The site publishes no prices; prices are given in the formal quote we send. Once both parties sign a contract or order, that contract or order sets the scope of service, price, renewal price and allowance for model and third-party usage.');
-
 export const NO_REPLACE_ANSWER = B('不用一上来全部换掉。STARGO WORK 把你们现有的业务账号和资料接到同一个工作台。哪些系统保留、接入或调整，按你们现在用的软件和权限逐项确认。', 'Not necessarily. STARGO WORK connects your existing accounts and information in one workspace. Which systems you keep, connect or adjust depends on your current software and access permissions.');
 
 /** Mono homepage: [templateString, pair, opts]. Order matters. */
@@ -1293,7 +1294,7 @@ export const CAPABILITIES = {
   faq: [
     [B('它和单独使用一个 AI 聊天窗口有什么区别？', 'How is this different from using a standalone AI chat?'), B('关键看任务有没有接上企业资料、客户历史和业务应用，有没有负责人、审批和结果，聊天只是形式。STARGO WORK 按完整业务流程把这些串起来，答完一段话不等于事情办完。', 'What matters is whether the work connects to enterprise information, customer history and business applications, with an owner, approvals and a result. STARGO WORK organizes all of this around the full business workflow; a text answer alone does not count as finished work.')],
     [B('现有 CRM、ERP、邮箱和网盘都要换掉吗？', 'Must we replace our current CRM, ERP, email and drives?'), NO_REPLACE_ANSWER],
-    [B('所有渠道和功能现在都能直接用吗？', 'Is every channel and feature immediately available?'), B('除爆款结构再创作暂未对客户开放，其余都已上线。先按你们的需要开通，再接入你们自己的账号和业务数据，就能用起来。演示和交付时，我们按你的流程逐项验收，不拿“页面能打开”当作整条流程跑通。', 'Viral creative adaptation is not yet open to customers; everything else is live. We first turn on what you need; once your own accounts and business data are connected, it is ready to use. In demos and at delivery we check each step against your workflow; a page that opens does not count as a working process.')],
+    [B('所有渠道和功能现在都能直接用吗？', 'Is every channel and feature immediately available?'), B('不是马上都能用。爆款结构再创作暂未对客户开放；其余功能都已上线，我们先按你们的需要开通，再接入你们自己的账号和业务数据，这些功能就能用起来。演示和交付时，我们按你的流程逐项验收，不拿“页面能打开”当作整条流程跑通。', 'Not straight away. Viral creative adaptation is not yet open to customers; every other feature is live, and once we turn on what you need and your own accounts and business data are connected, those features are ready to use. In demos and at delivery we check each step against your workflow; a page that opens does not count as a working process.')],
     [B('企业应该从哪里开始？', 'Where should an enterprise start?'), B('先选一条最重要的业务流程，准备产品、客户、知识和规则，连接授权账号，安排数字员工与审批，再拿实际业务验证效果。跑通后再扩大范围，不必第一天就改造全部部门。', 'Choose one priority workflow. Prepare product, customer, knowledge and policy context, connect authorized accounts, assign roles and approvals, then validate it with real cases. Expand after that first workflow is proven useful.')],
   ],
   moreLabel: B('(想看它跑起来？)', '(Want to see it running?)'),
