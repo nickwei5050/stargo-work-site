@@ -222,3 +222,60 @@ Scott 在本线程回复：「stargowork 产品画面里的假客户名和金额
 业主电脑上带术语表重译（Cursor CLI，`r2-translate-cli-v2.json`，每条一次调用，原样记录），4 条都没有上一次的错：Notices 页、silver orbital animation、手机端对话、「8 台」。原样替换 `tools/copy.mjs`（声明页第三方清单、首页视频说明的第一句、条款知识产权一句）和 `tools/real-screens/home-panels.json`（首页成交工作台画面说明），没有改字；英文里 CLI 用了美式 license，和站内其他地方的 licence 不一致，按译文原样不改，留给 Codex 复核时看。
 - 重建 `build-site` + `page-dates` + `google-tag`：42 页，首页、英文条款和声明页日期 2026-12-08。
 - `verify-site`：42 页 0 错误 0 死链；`verify-integrity`：通过。
+
+## ai-cross-review-r3 的处理
+
+第 3 轮（Cursor，文字，`ai-cross-review-r3.json`，范围 e495a96…f0ae706）：request_changes，46 条（3 blocker、30 major、10 minor、3 nit）。这是最后一轮：能修的修，其余用实测证据或业主决定反驳，不再开第 4 轮。大半条目仍是要求给产品截图、动画读屏文字、声明和条款加回「名称和数字不是真实客户 / 订单 / 规格」这类说明，或删掉假客户名和金额；业主 2026-12-08 13:59Z 已决定「stargowork 产品画面里的假客户名和金额什么都不加」，这些一律按业主决定反驳（下表写「业主决定」）。
+
+| # | 级别 | 文件 | 处理 |
+|---|---|---|---|
+| 1 | major | css/stargo-real.css | 反驳：「真实界面 / Real screen」说的是界面本身是 STARGO WORK 的真实界面，这是事实；画面里的名字和数字按业主决定不加说明。像素里的 DEMO C300 / B200、unobtainium 要从产品里重截，已列在「仍需业主看」。 |
+| 2 | minor | README（译文拼写 license） | 未改：这三句是 Cursor CLI 原样译文，翻译只用 CLI、不手改；拼写统一（licence）放进 Codex 恢复后的译文复核一起重跑。 |
+| 3 | nit | css/stargo-download.css | 已修：991px 注释改成「三张平台卡（各带校验值）平板上放不下三列：每行两张，第三张换行」。 |
+| 4 | major | ai-cross-review-r1.md | 反驳：第 1 轮原始审核记录，按规矩不改。两种修法（#4471 / #Q-2210 留着加说明，或删掉）都已被业主 13:59 决定取代：留着，不加说明。现行做法以本 README 为准。 |
+| 5 | major | ai-cross-review-r1.md | 反驳：同 #4。alt 现在不转写型号（不写错，只是不写），像素重截是业主决定项。 |
+| 6 | minor | ai-cross-review-r1.md | 反驳：同 #4。现行门禁 `tools/owner-labels.mjs` 禁「演示数据 / demo data」，不会再加回。 |
+| 7 | nit | ai-cross-review-r1.md | 反驳：原始记录不改；「阻断项」是审核脚本的口径，等于 blocker + major。 |
+| 8 | major | ai-cross-review-r2.json | 反驳：同 #4、#6。 |
+| 9 | blocker | r2-translate-segments-v2.json | 反驳：这是待译队列文件，不上线。线上中文是 `r2-translate-cli-v2.json` 第 3 条 CLI 原样输出（「要求将 8 台交付至美国休斯敦，CIF，型号和数量已选定」，和英文同义）；公司名和数量按业主决定保留，不加说明。 |
+| 10 | major | r2-translate-segments-v2.json | 反驳：线上已用 cli-v2 英文：`tools/copy.mjs` 第 1354 行（运行时，随购买的设计素材导出、按导出时附带的许可使用）和第 1361 行（首页视频是购买的设计素材里的一段银色轨道动画，已压缩并自托管）与 `r2-translate-cli-v2.json` 第 0、1 条一致，没有 "as brand imagery"。 |
+| 11 | minor | js/stargo-motion-areas.js | 反驳：空标签不显示也不占位：`css/stargo-motion.css` 第 544–545 行 `.sg-tag:empty, .sga-tag:empty, .sga-ptag:empty … { display: none !important; }`。不删节点，是为了不动场景里依赖这些节点的定位和适配逻辑（第 3 轮不做设计改动）。 |
+| 12 | nit | ai-cross-review-r2.md | 反驳：同 #7。 |
+| 13 | blocker | js/stargo-motion-quote.js | 反驳：业主决定（Q-1042、Müller Handel 不删、不加说明）；空 tagline 不显示，同 #11。 |
+| 14 | major | js/stargo-motion-creative.js | 反驳：业主决定（A-200）；空 tagline 同 #11。 |
+| 15 | major | js/stargo-motion-rolecard.js | 反驳：业主决定（周报数字）；空标签同 #11。 |
+| 16 | major | js/stargo-motion-atmos.js | 已修：厂区图标题「U 形产线 / U-shaped line」改成「车间平面 / Floor plan」（英文回到原来的 Floor plan，中文是原来的「车间平面示意」去掉「示意」），不再像在说一条真实产线。空标签同 #11。 |
+| 17 | major | tools/blocks/qx-projects.mjs | 反驳：业主决定（协作画面属于产品画面）；空标签同 #11。 |
+| 18 | major | tools/blocks/qx-orbit.mjs | 反驳：实测仓库里全部构建页面（`git ls-files '*.html'`）只有不上线的模板片段 `tools/fragments/index.fused.html` 还有「示意」；上线页面和 `dist/` 的 aria-label 里没有「示意」或 "Illustrat"，缩略图的标签已经不带。 |
+| 19 | major | tools/build-site.mjs | 反驳：五张卡是产品里的 AI 员工岗位（`tools/code-art-people.mjs` ROLES：统筹协调等），卡面是产品界面的画法；卡上的状态数字按业主决定不加说明。 |
+| 20 | major | js/stargo-motion-staff.js 等 | 反驳：业主决定；空标签同 #11。 |
+| 21 | minor | js/stargo-motion-cockpit.js | 反驳：`.sg-ck-foot` 那条底栏是驾驶舱画面原有的高度（36px / 迷你 21px），去掉会改场景排版；里面的空标签不显示，同 #11。 |
+| 22 | major | tools/code-art-homemore.mjs | 反驳：业主决定。 |
+| 23 | major | tools/code-art-enterprise.mjs | 反驳：业主决定（97%、Q-1042、Müller Handel、时间日志）。第 5 张卡「登录凭据集中保管、AI 员工看不到」是产品的真实功能，站上别处同样写着（`tools/copy.mjs` 第 1062、1874 行）。 |
+| 24 | major | tools/code-art-atmos.mjs | 反驳：业主决定。 |
+| 25 | major | tools/code-art-people.mjs | 反驳：业主决定。 |
+| 26 | major | tools/code-art-vignettes.mjs | 反驳：业主决定；第 1060 行提到 Q-1042 的是代码注释，不上线。 |
+| 27 | blocker | tools/editorial-images.mjs | 反驳：业主决定（截图 alt 不加说明）。`PRODUCT_CAPTION` 在用：`tools/blog.mjs` 第 1233 行、`tools/build-site.mjs` 第 1258、1274、2670 行拿它做产品封面的 alt；产品截图和导览截图用各自的描述，不另加。live52 的数量是截图里本来就有的内容。 |
+| 28 | major | tools/copy.mjs:1340 | 反驳：业主决定不再加说明。声明页现有的一句已写明产品界面里的工作区、公司名和金额用于展示产品功能，不是真实客户的账户，也不表示已完成的业务结果（英文第 1362 行 "do not show completed business results"）；业务场景图写明是 AI 生成。 |
+| 29 | major | tools/copy.mjs:1443 | 反驳：同 #28；条款生效日 2026-12-08 保留。 |
+| 30 | major | tools/copy.mjs:879 | 反驳：价格卡的 4 张模板人像 12-08 已撤（`tools/blocks/cn-price-card.mjs` 第 346–351 行；`pricing.html`、`en/pricing.html` 里 `client-avatar` 0 处），旁边只剩 288 这个数字。 |
+| 31 | major | tools/copy.mjs:2046 | 反驳：业主决定（「图为示意，不是实时运行画面」正是要撤的那类说明）。 |
+| 32 | major | tools/copy.mjs:648 | 反驳：这个模板图位已换成真实产品截图（live05、live09、live23 等，各用自己的描述做 alt）；全部构建页面里没有一处 `alt="产品界面"` 或 `alt="Product interface"`，这一条只留在对照表里，不上线。 |
+| 33 | minor | tools/copy.mjs:421 | 反驳：「非真实客户事件」是业主 13:59 决定撤掉的那类说明。 |
+| 34 | major | tools/product-tour.mjs | 反驳：业主决定。「下面每一张都是 STARGO WORK 的真实截图」是事实（都是产品本身的截图）。 |
+| 35 | major | tools/real-screens.mjs | 反驳：同 #1。门禁里的「虚构 / fictitious」是为了不让这类标注回到页面，这正是业主决定。 |
+| 36 | major | tools/real-screens/home-panels.json | 反驳：业主决定（Adventure Works、8 台、休斯敦、CIF 保留，不加说明）；alt 不转写 DEMO B200（不写错，只是不写），重截是业主决定项。 |
+| 37 | major | tools/real-screens/theatre.json | 反驳：同 #36（Alex Morgan、4 台、斯德哥尔摩；DEMO C300）。 |
+| 38 | major | tools/motion-scenes.mjs | 反驳：业主决定。 |
+| 39 | major | tools/owner-labels.mjs | 已修：「参考图」只在单独当图注时算标注（整句就是「参考图」或「（参考图）」）；「产品参考图」是 AI 创作的输入，属于产品功能，不算。加了「待补充」和单独成词的 TBD。上线页面里没有「待补充」或 TBD。 |
+| 40 | minor | tools/verify-editorial.mjs | 反驳：业主决定不在 alt 里写说明；门禁只管标注词不回来。 |
+| 41 | major | tools/verify-integrity.mjs | 反驳：同 #1、#35。 |
+| 42 | major | tools/verify-restore.mjs:316 | 反驳：业主决定；aria-label 说画面里是什么，不写「示意」类说明。 |
+| 43 | minor | tools/verify-restore.mjs:322 | 未改（minor）：四句原则固定在 `tools/copy.mjs`，构建断言查标题；第 3 轮不再扩门禁。 |
+| 44 | minor | tools/verify-restore.mjs:308 | 未改（minor）：`.partner-grid` 整块不存在的断言已在；标题文字是附加检查。 |
+| 45 | minor | tools/verify-restore.mjs:338 | 未改（minor）：封面是 `aria-hidden` 的线描，标签要求为空就是业主的「不加标注」。 |
+| 46 | minor | tools/verify-interactions.mjs | 反驳：这是第 2 轮 CI 修复的做法：CPU 节流 4 倍时，每次按键前多一次往返就超过 2.2 秒的按住时间；首帧时图片请求被拦住，按钮布局已定。 |
+
+已修 3 条（#3、#16、#39），其余反驳或未改（minor）。
+
+检查：`build:pages → build:dates → build:google-tag`（42 页）后 `npm run dist`；`verify:site` 通过，`verify:integrity` 通过，`verify:editorial` 60/60 通过，`check:google-tag`、`check:dates` 通过。新扫描（public-copy-hygiene.md §5）在 `dist/` 命中 30 条，都是产品用词：「草稿」22（回复草稿等功能）、「参考图」6（产品参考图作为 AI 创作输入）、「待确认」2（产品界面里的「贸易术语 待确认」）。`verify:motion`、`verify:restore` 在自托管 CI 上跑（云端的 Google 标签请求被代理拦住，结果不作数）。

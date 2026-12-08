@@ -136,7 +136,7 @@
 
 @media (max-width: 991px) {
   .sg-dl-top { grid-template-columns: 1fr; gap: 40px; align-items: start; }
-  .sg-dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* three checksums do not fit three across a tablet */
+  .sg-dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* the three platform cards (each with its checksum) do not fit three across a tablet: two per row, the third on the next */
 }
 @media (max-width: 767px) {
   .sg-dl-qr { display: none; }   /* already on the phone */
