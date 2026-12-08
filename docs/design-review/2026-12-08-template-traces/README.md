@@ -212,3 +212,7 @@ Scott 在本线程回复：「stargowork 产品画面里的假客户名和金额
 - `verify-motion`（1280×720，首页中英 + 能力页）：22 ok、0 failed。第一次跑时词表里还有「待确认」，首页 loop 场景里产品界面本身显示的「贸易术语 待确认」被判失败；这是产品画面里的字段状态，属于正常用法，所以词表只收给画面打折扣的词（示意、示例、仅供参考、参考图、效果图、演示数据、占位、虚构、illustrat、placeholder、coming soon、demo data 等），不收「待确认」这类状态词。
 - `verify-restore` 改动的几条（四张原则卡、合作方标题、cinery 三个区块）单独在浏览器里跑过：中英首页 4 个署名都是 STARGO WORK、4 句都不是引语、标题按语言对；页面上没有合作方标题；关于页 `.cn-about-reviews` 0、`.cn-about` 1、`.cn-about-projects` 1。整套 `verify-restore` 在云端会被外部请求（Google 标签经代理被拒，`ERR_TUNNEL_CONNECTION_FAILED`）打成 console 错误，结果不作数，以自托管 CI 的结果为准。
 - 截图 `r2fix-download-640.jpg`：640px 宽时三张下载卡单列，卡头横排。
+
+## 第 2 轮待译句子：第一次 CLI 译文没有采用
+
+业主电脑上第一次用 Cursor CLI 翻译的结果（`r2-translate-cli.json`，原样保留）没有套用：调用时没带术语表，把「第三方声明」页译成 “Third-Party Statement”（站内英文叫 Notices），把银色「轨道」动画译成 “track animation”，把首页「成交工作台手机端」的画面说明理解成打电话（“销售台电话对话”），还留了英文 “8 units”。重排成 `r2-translate-segments-v2.json`：每条写明方向、原文、现有文字和术语表，下次在电脑上重译后再套用；在那之前页面上仍是现有文字。
