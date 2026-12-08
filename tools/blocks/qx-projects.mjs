@@ -84,7 +84,7 @@ export function render(frag, ctx) {
      work with each other. */
   const [dir, , team] = T.cards.map((c) => t(c.text));
   if (ctx.lang === 'zh' ? !/岗位目录/.test(dir) : !/role directory/.test(dir)) throw new Error('qx-projects: the 288 card no longer says 288 is a role directory');
-  if (ctx.lang === 'zh' ? !/示意/.test(team) || !/直接交流/.test(team) : !/Illustrative/.test(team) || !/message each other/.test(team)) throw new Error('qx-projects: the teamwork card lost its illustration note or its account of the employees working with each other');
+  if (ctx.lang === 'zh' ? !/直接交流/.test(team) : !/message each other/.test(team)) throw new Error('qx-projects: the teamwork card lost its account of the employees working with each other');
 
   /* ------------------------------------------------------------ split ---- */
   const OPEN = '<div role="listitem" class="qx-project-cl-item w-dyn-item">';

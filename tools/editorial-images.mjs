@@ -126,17 +126,17 @@ const productText = {
   'live51-mobile-board-screen': ['手机上的成交看板：待回复、待审批和成交信号一目了然，等你批的报价单随时处理', 'The deal board on a phone: replies due, approvals waiting and buying signals at a glance, with the quote awaiting your approval one tap away'],
   /* The owner's own alts from site-images/mobile/manifest.json, word for word:
      they already end with their demo-data note, so none is added below. */
-  'm01-mobile-quotes-screen': ['手机上的报价列表：一份报价等你审批，金额和有效期一目了然，另外两条还缺信息不能报价。产品界面示意（演示数据）', 'Quotes on mobile: one quote waiting for your approval with its amount and expiry, two more still missing details. Product UI (demo data)'],
-  'm04-mobile-followups-screen': ['手机上的跟进提醒：每条都写明到期时间、过了几天和下一步该做什么。产品界面示意（演示数据）', 'Follow-ups on mobile: each item shows when it was due, how overdue it is and the next step. Product UI (demo data)'],
+  'm01-mobile-quotes-screen': ['手机上的报价列表：一份报价等你审批，金额和有效期一目了然，另外两条还缺信息不能报价。', 'Quotes on mobile: one quote waiting for your approval with its amount and expiry, two more still missing details.'],
+  'm04-mobile-followups-screen': ['手机上的跟进提醒：每条都写明到期时间、过了几天和下一步该做什么。', 'Follow-ups on mobile: each item shows when it was due, how overdue it is and the next step.'],
   'live18-quote-approval-16x9': ['销售工作台的报价审批：从邮件接入到 PI 单据每一步的状态，待审批的报价单独列出，只能由人批准', 'Quote approval in the sales workbench: the status of every step from incoming email to PI, with the quote awaiting approval listed on its own and approvable only by a person'],
 };
 Object.assign(productText, REAL_TEXT);
-export const PRODUCT_CAPTION = { zh: '产品界面示意（演示数据）', en: 'Illustrative product interface · demo data' };
+export const PRODUCT_CAPTION = { zh: 'STARGO WORK 产品界面', en: 'STARGO WORK product interface' };
 /* The caption every AI-generated picture on this site ends its alt with: the
    generated editorial set below and the owner's photographs. The notices page
    (tools/copy.mjs) says the business scenes are AI-generated; this is how a
    reader who hears the alt learns it too. */
-export const CONCEPT_CAPTION = { zh: '（AI 概念图）', en: ' (AI concept illustration)' };
+export const CONCEPT_CAPTION = { zh: '', en: '' };
 /* The owner's photographs (tools/imagegen/photo-assets.json, site-images/
    batch-1 to batch-8 of 2026-10-21), keyed by registry id. "Photograph" is
    the registry's name for them, not a claim about how they were made: they
@@ -472,12 +472,8 @@ export function editorialImages(html, lang) {
     /* The homepage product tour (tools/product-tour.mjs) shows captures of the
        running system and says so; only their data is demo data. */
     const tour = /sg-tour-img|sg-real-img/.test(tag);
-    const suffix = product && /演示数据|demo data/.test(text)
-      ? ''
-      : tour
-      ? (lang === 'zh' ? '。真实界面截图（演示数据）' : ' — product screenshot · demo data')
-      : product
-      ? (lang === 'zh' ? `。${PRODUCT_CAPTION.zh}` : ` — ${PRODUCT_CAPTION.en}`)
+    const suffix = tour || product
+      ? (lang === 'zh' && text && !/[。！？]$/.test(text) ? '。' : '')
       : CONCEPT_CAPTION[lang === 'zh' ? 'zh' : 'en'];
     const alt = decorative || !text ? '' : `${text}${suffix}`;
     /* a real-screen slot names its own width (tools/real-screens.mjs realShot) */

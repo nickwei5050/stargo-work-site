@@ -479,7 +479,7 @@
           return v;
         });
       }
-      var tag = el('div', 'sg-tag', stage, T('动态示意 · 演示数据', 'Illustrative motion · demo data'));
+      var tag = el('div', 'sg-tag', stage, '');
       tag.style.left = L.tag.x + 'px'; tag.style.top = L.tag.y + 'px';
       // what view() keeps whole while the band's window grows: every box with words in it, and the tag
       R.winEls = R.inp.map(function (o) { return o.c; }).concat(R.out.map(function (o) { return o.c; }), [lab, R.gate], R.tick ? [R.tick[0].parentNode.parentNode] : []);
@@ -831,7 +831,7 @@
         el('span', '', nt, T('数量和花费会先请你确认', 'you confirm quantity and cost'));
       }
       var inBar = mode === 'compact' || mode === 'mid';
-      var tg = el('div', 'sg-tag', inBar ? null : stage, mode === 'mini' ? T('演示数据', 'Demo data') : T('动态示意 · 演示数据', 'Illustrative motion · demo data'));
+      var tg = el('div', 'sg-tag', inBar ? null : stage, mode === 'mini' ? '' : '');
       if (inBar) bar.insertBefore(tg, live);
     }
 
@@ -1180,7 +1180,7 @@
         }
       }
       var inBar = mode === 'compact' || mode === 'mid';
-      var tg = el('div', 'sg-tag', inBar ? null : stage, mode === 'mini' ? T('演示数据', 'Demo data') : T('动态示意 · 演示数据', 'Illustrative motion · demo data'));
+      var tg = el('div', 'sg-tag', inBar ? null : stage, mode === 'mini' ? '' : '');
       if (inBar) bar.insertBefore(tg, live);
     }
 

@@ -48,7 +48,7 @@
  * screen at every width and clear of the tag (RING, ringSprite, ringHost).
  *
  * Honesty: every host is role="img" with a short sentence that starts
- * 「示意：」/ "Illustration: ", and carries the 示意 / Illustration pill. The
+ * 「示意：」/ "", and carries the 示意 / Illustration pill. The
  * pictures claim nothing the pages around them do not; the products are the
  * site's own (AI 创作, 视频制作, 客户会话) and no third-party name appears.
  */
@@ -1022,8 +1022,7 @@ const LABEL = {
 
 /* The drawings show the demo cast's business, so the tag says so: in full where
    the tile is wide, '演示数据 / Demo data' on small tiles (css/stargo-vignettes.css). */
-const TAG = { zh: ['示意 · 演示数据', '演示数据'], en: ['Illustration · demo data', 'Demo data'] };
-const PREFIX = { zh: '示意（演示数据）：', en: 'Illustration (demo data): ' };
+const PREFIX = { zh: '', en: '' };
 
 /** The shared paint every drawing refers to (ids are unique on the page). */
 const DEFS = '<pattern id="sgv-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,236,220,.045)" stroke-width="1"/></pattern>'
@@ -1071,7 +1070,7 @@ export function vignetteHost(key, lang, cls = '') {
   const win = (c, vb) => `<svg class="${c}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#sgv-${key}"/></svg>`;
   const alt = /\bphoto-hero\b/.test(cls);
   if (alt && !ALT[key]) throw new Error(`vignettes: no second-column window for ${key}`);
-  return `<div class="sgv sgv-${key}${cls ? ` ${cls}` : ''}" role="img" aria-label="${esc(label)}">${win('sgv-far', '0 0 800 500')}${win('sgv-near', '190 60 420 380')}${alt ? win('sgv-alt', ALT[key]) : ''}<span class="sgv-tag" aria-hidden="true"><span class="sgv-tag-l">${TAG[lang][0]}</span><span class="sgv-tag-s">${TAG[lang][1]}</span></span></div>`;
+  return `<div class="sgv sgv-${key}${cls ? ` ${cls}` : ''}" role="img" aria-label="${esc(label)}">${win('sgv-far', '0 0 800 500')}${win('sgv-near', '190 60 420 380')}${alt ? win('sgv-alt', ALT[key]) : ''}</div>`;
 }
 /** For a preview page. */
 export const VIGNETTE_ALT = ALT;
@@ -1092,7 +1091,7 @@ export function ringHost(key, lang) {
   if (!LABEL[key]) throw new Error(`vignettes: no label for ${key}`);
   const label = PREFIX[lang] + LABEL[key][lang === 'zh' ? 0 : 1];
   const win = (c, id, [w, h]) => `<svg class="${c}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#${id}-${key}"/></svg>`;
-  return `<div class="sgv sgv-${key} sgv-card" role="img" aria-label="${esc(label)}">${win('sgv-ring-l', 'sgvr', RW.L)}${win('sgv-ring-s', 'sgvs', RW.S)}<span class="sgv-tag" aria-hidden="true"><span class="sgv-tag-l">${TAG[lang][0]}</span><span class="sgv-tag-s">${TAG[lang][1]}</span></span></div>`;
+  return `<div class="sgv sgv-${key} sgv-card" role="img" aria-label="${esc(label)}">${win('sgv-ring-l', 'sgvr', RW.L)}${win('sgv-ring-s', 'sgvs', RW.S)}</div>`;
 }
 
 /* ---------------------------------------------------- placing them -- */

@@ -26,7 +26,7 @@
 (window.STARGO_SCENES = window.STARGO_SCENES || []).push(function (K) {
   'use strict';
   var T = K.T, el = K.el, put = K.put, css = K.css, cl = K.cl, c01 = K.c01, seg = K.seg, ease = K.ease, mod = K.mod;
-  var MINI = T('演示数据', 'Demo data');
+  var MINI = '';
   function op(e, v) { css(e, 'opacity', c01(v).toFixed(3)); }
   function head(stage, L, icon, text, extra) {
     var h = el('div', 'sgk-head', stage);

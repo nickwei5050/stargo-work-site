@@ -60,8 +60,8 @@ const CARDS = [
   {
     ratio: '480 / 320',
     // usage: the same 97% (7,760 of 8,000) the 老板驾驶舱 budget view on this page reaches (js/stargo-motion-cockpit.js)
-    label: B('示意（演示数据）：应用开通管理——六个应用里四个已开通，视频制作还需配置，流程编排未开通；本月用量已到预算上限的 97%。',
-      'Illustration (demo data): application access — four of six apps are enabled, Video Studio still needs setup and Workflows is off; usage this month has reached 97% of the budget limit.'),
+    label: B('应用开通管理——六个应用里四个已开通，视频制作还需配置，流程编排未开通；本月用量已到预算上限的 97%。',
+      'Application access — four of six apps are enabled, Video Studio still needs setup and Workflows is off; usage this month has reached 97% of the budget limit.'),
     draw: (t) => {
       /* the tiles carry launcher-style short English names (the full ones are in the label): a card is at most
          338px wide, and 「Knowledge Base」 does not fit a third of it at 12px */
@@ -74,8 +74,8 @@ const CARDS = [
   },
   {
     ratio: '480 / 270',
-    label: B('示意（演示数据）：账号与岗位权限——销售经理可以查看和修改客户资料，销售 AI 可以查看、修改要审批，跟单只能查看。',
-      'Illustration (demo data): account and role permissions — the sales manager may read and change customer records, the sales AI may read and needs approval to change, and the orders desk may only read.'),
+    label: B('账号与岗位权限——销售经理可以查看和修改客户资料，销售 AI 可以查看、修改要审批，跟单只能查看。',
+      'Account and role permissions — the sales manager may read and change customer records, the sales AI may read and needs approval to change, and the orders desk may only read.'),
     draw: (t) => {
       const Y = `<span class="sg-em-c is-y">${ico('check')}</span>`;
       // a noun on phones too (「Approve」 read as the AI approving): its edits need approval
@@ -87,8 +87,8 @@ const CARDS = [
   },
   {
     ratio: '480 / 320',
-    label: B('示意（演示数据）：关键操作审批——报价 Q-1042 低于底价，销售 AI 提交、销售经理已批，还在等你批准，批准前不会发出。',
-      'Illustration (demo data): approval of key actions — quote Q-1042 is below the floor price; the sales AI submitted it, the sales manager signed off, and it waits for you: nothing goes out before you approve.'),
+    label: B('关键操作审批——报价 Q-1042 低于底价，销售 AI 提交、销售经理已批，还在等你批准，批准前不会发出。',
+      'Approval of key actions — quote Q-1042 is below the floor price; the sales AI submitted it, the sales manager signed off, and it waits for you: nothing goes out before you approve.'),
     draw: (t) => `<div class="sg-em-ap-item"><b>${two(t, B('报价 Q-1042', 'Quote Q-1042'), B('Q-1042', 'Q-1042'))}</b><span>${t(B('低于底价', 'Below floor'))}</span></div>
 <div class="sg-em-chain"><span class="sg-em-step is-ok">${ico('bot')}<em>${two(t, B('销售 AI 提交', 'Sales AI'), B('AI', 'AI'))}</em></span><i></i><span class="sg-em-step is-ok">${ico('person')}<em>${two(t, B('经理已批', 'Manager'), B('经理', 'Manager'))}</em></span><i></i><span class="sg-em-step is-wait">${ico('person')}<em>${two(t, B('等你批准', 'You'), B('你', 'You'))}</em></span></div>
 <div class="sg-em-ap-btns"><span class="sg-em-btn">${t(B('驳回', 'Reject'))}</span><span class="sg-em-btn is-primary"><span class="sg-em-btn-a">${t(B('批准', 'Approve'))}</span><span class="sg-em-btn-b">${ico('check')}${t(B('已批准', 'Approved'))}</span></span></div>`,
@@ -96,8 +96,8 @@ const CARDS = [
   {
     ratio: '480 / 480',
     // the Müller Handel quote is Q-1042 everywhere on the site: below the floor price, so it ends waiting for you (card 3)
-    label: B('示意（演示数据）：工作与结果记录——Müller Handel 的报价，每一步记下时间、谁做的和结果：交期核对不符时出错即停，转给跟单，修正后复核通过；单价低于底价，交你审批，批准前不会发出。',
-      'Illustration (demo data): work and result records — the Müller Handel quote, each step logged with the time, who did it and the result: the lead-time check fails, so the work stops and passes to the orders desk; once fixed it passes the re-check, and as it is below the floor price it goes to you: nothing goes out before you approve.'),
+    label: B('工作与结果记录——Müller Handel 的报价，每一步记下时间、谁做的和结果：交期核对不符时出错即停，转给跟单，修正后复核通过；单价低于底价，交你审批，批准前不会发出。',
+      'Work and result records — the Müller Handel quote, each step logged with the time, who did it and the result: the lead-time check fails, so the work stops and passes to the orders desk; once fixed it passes the re-check, and as it is below the floor price it goes to you: nothing goes out before you approve.'),
     draw: (t) => {
       const rows = [
         ['09:12', 'bot', B('销售 AI · 起草报价', 'Sales AI · drafts the quote'), B('AI 起草', 'AI drafts'), 'ok'],
@@ -111,8 +111,8 @@ const CARDS = [
   },
   {
     ratio: '480 / 480',
-    label: B('示意（演示数据）：账号连接与保护——企业邮箱、ERP 和网盘经授权接入，登录凭据集中保管、不显示，AI 员工看不到；每个账号只开给用得到的岗位，其他岗位没有访问权限。',
-      'Illustration (demo data): linked accounts and protection — company email, the ERP and the shared drive are connected with authorization; their logins are held centrally and never shown, so AI employees never see them; each account is open only to the roles that need it, and other roles have no access.'),
+    label: B('账号连接与保护——企业邮箱、ERP 和网盘经授权接入，登录凭据集中保管、不显示，AI 员工看不到；每个账号只开给用得到的岗位，其他岗位没有访问权限。',
+      'Linked accounts and protection — company email, the ERP and the shared drive are connected with authorization; their logins are held centrally and never shown, so AI employees never see them; each account is open only to the roles that need it, and other roles have no access.'),
     draw: (t) => {
       const rows = [['mail', B('企业邮箱', 'Company email'), B('销售', 'Sales')], ['box', B('ERP', 'ERP'), B('跟单', 'Orders')], ['folder', B('网盘', 'Shared drive'), B('产品', 'Product')]];
       return `<div class="sg-em-vault-h"><span class="sg-em-shield">${ico('shield')}<i class="sg-em-lockbody">${ico('lock')}</i></span><span><b>${two(t, B('已授权的账号', 'Authorized accounts'), B('授权账号', 'Accounts'))}</b><em>${t(B('凭据集中保管 · AI 员工看不到', 'Logins never shown to AI'))}</em></span></div>
@@ -125,7 +125,7 @@ const CARDS = [
 function moduleCard(i, lang) {
   const t = (p) => (typeof p === 'string' ? p : p[lang]);
   const c = CARDS[i];
-  return `<div class="sg-em sg-em-${i + 1}" style="aspect-ratio:${c.ratio}" role="img" aria-label="${escapeHtml(t(c.label))}"><div class="sg-em-in" aria-hidden="true">${c.draw(t)}<span class="sg-em-tag">${two(t, B('示意 · 演示数据', 'Illustration · demo data'), B('演示数据', 'Demo data'))}</span></div></div>`;
+  return `<div class="sg-em sg-em-${i + 1}" style="aspect-ratio:${c.ratio}" role="img" aria-label="${escapeHtml(t(c.label))}"><div class="sg-em-in" aria-hidden="true">${c.draw(t)}</div></div>`;
 }
 
 /* ---------------------------------------------------------------- page */

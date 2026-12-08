@@ -78,7 +78,7 @@ export const realAsset = (id) => {
 const srcset = (a) => [...a.variants, a].map((v) => `${v.src} ${v.width}w`).join(', ');
 
 /* The tag's two parts: a slot too narrow for both keeps the second (css/stargo-real.css). */
-export const REAL_TAG = { zh: ['真实界面 · ', '演示数据'], en: ['Real screen · ', 'demo data'] };
+export const REAL_TAG = { zh: ['真实界面', ''], en: ['Real screen', ''] };
 
 /**
  * One slot. `id` is the crop for landscape screens; `opts`:
@@ -100,7 +100,7 @@ export function realShot(id, lang, opts = {}) {
     source = `<source media="(orientation: portrait)" srcset="${srcset(u)}" sizes="${escapeHtml(opts.uprightSizes || opts.sizes)}" width="${u.width}" height="${u.height}"/>`;
   }
   const img = `<img src="${a.src}" loading="${opts.loading || 'lazy'}" data-sizes="${escapeHtml(opts.sizes)}" class="sg-real-img"/>`;
-  const tag = opts.tag === false ? '' : `<span class="sg-real-tag" aria-hidden="true"><b>${REAL_TAG[lang][0]}</b><i>${REAL_TAG[lang][1]}</i></span>`;
+  const tag = opts.tag === false ? '' : `<span class="sg-real-tag" aria-hidden="true"><b>${REAL_TAG[lang][0]}</b>${REAL_TAG[lang][1] ? `<i>${REAL_TAG[lang][1]}</i>` : ''}</span>`;
   return `<div class="sg-real${opts.cls ? ` ${opts.cls}` : ''}"${style ? ` style="${style}"` : ''} data-real="${id}"><picture>${source}${img}</picture>${tag}</div>`;
 }
 

@@ -1379,7 +1379,7 @@ PAGES['workforce.html'] = (lang) => {
   for (const r of W.roles) {
     if (t(r.dept) !== t(W.roles[0].dept)) throw new Error(`workforce: role "${t(r.name)}" is labelled "${t(r.dept)}", the others "${t(W.roles[0].dept)}"`);
   }
-  if (lang === 'zh' && t(W.roles[0].dept) !== '岗位示例') throw new Error('workforce: the role cards must be labelled 岗位示例 (V6 §6.1)');
+  if (lang === 'zh' && t(W.roles[0].dept) !== '岗位') throw new Error('workforce: the role cards must be labelled 岗位 (V6 §6.1)');
   {
     const card = findByClass(b, 'a', 'lx-organized-mind-card');
     if (!card) throw new Error('workforce: the collage role card (.lx-organized-mind-card) is gone');
@@ -1667,7 +1667,8 @@ PAGES['about.html'] = (lang) => {
     // A01 → code (2026-10-24): the plant at dawn under the introduction card (tools/code-art-atmos.mjs 'plant')
     renderBlock('cn-about', lang).replace('<div class="cn-about">', '<div class="cn-about" id="intro">').replace('<div class="cn-intro-background">', () => `<div class="cn-intro-background">${plantHost(lang)}`),
     renderBlock('cn-about-projects', lang),
-    renderBlock('cn-about-reviews', lang),
+    /* cn-about-reviews (stock-portrait scenario slider) withdrawn 2026-12-08:
+       without its scenario labels it would read as customer reviews. */
   ].join('\n');
 
   const aboutSheets = [...new Set(Object.values(DONORS).map((d) => d.sheet))]
@@ -1995,7 +1996,7 @@ PAGES['pricing.html'] = (lang) => {
     renderBlock('rk-price-tiers', lang),
     renderBlock('rk-price-compare', lang),
     renderBlock('cn-price-card', lang),
-    renderBlock('cn-reviews', lang),
+    /* cn-reviews (stock-portrait scenario slider) withdrawn 2026-12-08, as on about.html */
     scPart,
   ].join('\n');
 

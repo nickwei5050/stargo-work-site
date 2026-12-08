@@ -13,7 +13,7 @@
  *       over a screen-sized picture: while it grows its tag may be hidden but, if
  *       shown, must sit whole inside the window, and once it covers the screen
  *       the tag is judged as on any host);
- *   (c) its 动态示意 / 演示数据 tag is there, opaque and not clipped (on the
+ *   (c) [since 2026-12-08: it carries NO 示意 / 演示数据 tag] (formerly: its tag is there, opaque and not clipped, on the
  *       homepage doors, by either half).
  *
  * A host the page does not show at that screen (a hidden twin, a parked tab, the
@@ -266,11 +266,8 @@ for (const v of VIEWPORTS) {
         if (!RM && (m.clock === null ? m.mut < 1 : m.clock < 0.2)) why.push(`does not tick (clock +${m.clock} s, ${m.mut} changes in ${m.ms} ms)`);
         if (RM && (m.mut > 2 || m.clock > 0)) why.push(`ticks under reduced motion (clock +${m.clock} s, ${m.mut} changes)`);
         if (Math.max(...m.stageOut) > 2) why.push(`stage outside its host by ${m.stageOut.join('/')} px (l/t/r/b), scale ${m.scale}`);
-        if (!m.tag) why.push('no 动态示意 / 演示数据 tag');
-        else if (!(m.tag.growing && m.tag.hidden) && (m.tag.op < 0.3 || !m.tag.inHost || m.tag.cut || (m.fit === 'viewport' && !m.tag.inScreen))) {
-          if (await page.evaluate((i) => window.__vm.twinTag(i), i)) row.tagViaTwin = true;
-          else why.push(`tag not visible (${JSON.stringify(m.tag)})`);
-        }
+        // 2026-12-08 (owner): no 示意 / 演示数据 label on the site, so a scene must carry none
+        if (m.tag && m.tag.op >= 0.05) why.push(`carries a 示意 / demo-data label (${JSON.stringify(m.tag)})`);
         if (!m.label && !m.hidden) why.push('host has no aria-label');
       }
       const warn = [];

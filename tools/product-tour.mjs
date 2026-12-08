@@ -22,13 +22,13 @@ const P = 'assets/stargo-product/';
 const srcset = (base) => [480, 768, 1024].map((w) => `${P}${base}-${w}.webp ${w}w`).concat(`${P}${base}.webp 1600w`).join(', ');
 
 export const TOUR = {
-  eyebrow: { zh: '(真实界面 · 不是效果图)', en: '(The real product · not a render)' },
+  eyebrow: { zh: '(真实界面)', en: '(The real product)' },
   title: { zh: '先看真系统，再决定。', en: 'See the real system first.' },
   lead: {
     zh: '下面每一张都是 STARGO WORK 的真实截图。跟着一单生意走一遍：找客户、接询盘、报价审批、产品资料，再到手机上处理。',
     en: 'Every picture below is a screenshot of STARGO WORK itself. Follow one deal through it: finding buyers, answering the inquiry, approving the quote, the product catalogue, and handling it on the phone.',
   },
-  note: { zh: '截图中的客户名称和数字为演示数据。点截图可放大看。', en: 'The screens show the Chinese interface; customer names and figures are demo data. Click a screenshot to enlarge it.' },
+  note: { zh: '点截图可放大看。', en: 'The screens show the Chinese interface. Click a screenshot to enlarge it.' },
   cta: { zh: '预约真机演示', en: 'Book a live demo' },
   more: { zh: '看全部能力', en: 'See all capabilities' },
   tabsLabel: { zh: '真实界面导览', en: 'Product tour' },

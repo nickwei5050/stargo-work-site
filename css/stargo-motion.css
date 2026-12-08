@@ -537,3 +537,9 @@ html[data-stargo-home] .sg-q.is-approving { border-color: rgba(183, 224, 249, .6
 html[data-stargo-home] .sg-q-state.is-ok + .sg-q-bar i { background: rgba(183, 224, 249, .6); }
 html[data-stargo-home] .sg-q-state.is-review + .sg-q-bar i { background: rgba(255, 255, 255, .7); }
 html[data-stargo-home] .sg-swatches i { box-shadow: inset 0 0 0 1px var(--sgb-glass-edge); }
+
+/* 2026-12-08: the scenes no longer carry a corner tag (owner: no 示意 / demo
+   labels on the site). The scripts still create the tag box with no text, so
+   their layout maths is unchanged; an empty tag takes no room. */
+.sg-tag:empty, .sga-tag:empty, .sga-ptag:empty, .sgk-tag:empty, .sg-stg-tag:empty, .sgs-tagline:empty,
+.sgc-tagline:empty, .sg-org-tag:empty, .sg-crew-tag:empty, .sgi-tag:empty, .sgg-tag:empty { display: none !important; }

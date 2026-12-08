@@ -319,10 +319,10 @@ for (const width of WIDTHS.filter((w) => [390, 768, 1280, 1440].includes(w))) fo
     // (since 2026-10-24 a code-drawn scene, tools/code-art-atmos.mjs 'board', in place of R2)
     const film = await page.evaluate(() => { const v = document.querySelector('.testimonials-card._03 .w-background-video > [data-sg-scene="board"]'); return v ? { role: v.getAttribute('role'), alt: v.getAttribute('aria-label') || '' } : { role: '', alt: '' }; });
     assert.equal(film.role, 'img', 'code-drawn priorities scene on card 3');
-    assert(film.alt.length > 20 && /演示数据|demo data/i.test(film.alt), `the scene on card 3 says what it is: "${film.alt}"`);
+    assert(film.alt.length > 20 && !/演示数据|demo data|示意|illustrat/i.test(film.alt), `the scene on card 3 says what it shows, with no 示意 / demo-data label: "${film.alt}"`);
     assert.equal(await page.locator('.testimonials-card .stargo-card-mark').count(), 4, 'STARGO mark on the four cards');
     const labels = await page.locator('.testimonials-card .card-author .top-text:not(.sml)').allInnerTexts();
-    assert(labels.every((l) => /示例|illustrative/i.test(l)), `scenario cards labelled: ${labels.join(' | ')}`);
+    assert(labels.every((l) => l.trim() === 'STARGO WORK'), `principle cards are STARGO WORK's own, not a person's: ${labels.join(' | ')}`);
     const testi = await secTop(page, '.testimonials-section');
     for (const f of [0.15, 0.4, 0.65, 0.9, 0.5]) {
       await scrollTo(page, testi.top + testi.height * f); await page.waitForTimeout(500);
@@ -336,7 +336,7 @@ for (const width of WIDTHS.filter((w) => [390, 768, 1280, 1440].includes(w))) fo
     // photographs B01–B04 were: a decorative cover that fills the card's width and says it is an illustration
     const cards = await page.locator('.blog-grid .w-dyn-item a').evaluateAll((as) => as.map((a) => { const c = a.querySelector('.testimonials-photo'); const r = c.getBoundingClientRect(); return { href: a.getAttribute('href'), cover: c.tagName === 'DIV' && c.classList.contains('sgcv') && c.getAttribute('aria-hidden') === 'true' && !!c.querySelector('svg.sgcv-art'), tag: (c.querySelector('.sgcv-tag')?.textContent || '').trim(), img: a.querySelector('img') ? a.querySelector('img').getAttribute('src') : '', ratio: r.width / r.height, full: r.width / a.getBoundingClientRect().width, title: a.querySelector('.blog-txt').textContent, date: a.querySelector('time')?.getAttribute('datetime') }; }));
     assert.equal(cards.length, 4);
-    for (const c of cards) { assert(/^(?:\/(?:en\/)?)?blog\//.test(c.href), c.href); assert(c.cover, `card draws its cover: ${c.href}`); assert(/^(?:示意|Illustration)$/.test(c.tag), `cover says it is an illustration: ${c.tag}`); assert.equal(c.img, '', `no photograph left on the card: ${c.img}`); assert(c.title.length > 8); assert(/^\d{4}-\d{2}-\d{2}$/.test(c.date || ''), 'dated'); assert(c.ratio > 1.15 && c.ratio < 1.5, `card image ratio ${c.ratio}`); assert(c.full > 0.8, `cover fills the card's width: ${c.full}`); }
+    for (const c of cards) { assert(/^(?:\/(?:en\/)?)?blog\//.test(c.href), c.href); assert(c.cover, `card draws its cover: ${c.href}`); assert.equal(c.tag, '', `cover carries no 示意 / Illustration tag: ${c.tag}`); assert.equal(c.img, '', `no photograph left on the card: ${c.img}`); assert(c.title.length > 8); assert(/^\d{4}-\d{2}-\d{2}$/.test(c.date || ''), 'dated'); assert(c.ratio > 1.15 && c.ratio < 1.5, `card image ratio ${c.ratio}`); assert(c.full > 0.8, `cover fills the card's width: ${c.full}`); }
     await scrollTo(page, (await secTop(page, '.blog-grid')).top - 160); await page.waitForTimeout(900);
     await page.screenshot({ path: `${OUT}/${id}-blog-cards.png` });
     // contact band: a photograph behind a glass card (since 2026-10-21 the
@@ -386,7 +386,7 @@ for (const lang of ['', 'en/']) {
        rebuild (the first was the four role names, held in English against a
        Chinese page). Both now read from ABOUT, so a rename cannot break the
        gate for a page that is correct. */
-    assert.equal(await page.locator('.cn-about, .cn-about-projects, .cn-about-reviews').count(), 3, 'the three cinery bands');
+    assert.equal(await page.locator('.cn-about, .cn-about-projects, .cn-about-reviews').count(), 2, 'the two cinery bands (the scenario slider was withdrawn 2026-12-08)');
     /* textContent, not innerText: innerText returns only what is RENDERED, and
        these labels are hidden until their scroll reveal fires, so innerText
        reads '' on a page that is perfectly correct. */

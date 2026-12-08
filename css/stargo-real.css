@@ -25,6 +25,6 @@
 .sg-real-tag i { display: inline-block; font-style: normal; }
 @container (max-width: 210px) {
   .sg-real-tag { padding: 2px 7px; right: 6px; bottom: 6px; }
-  .sg-real-tag b { display: none; }
   .sg-real-tag i::first-letter { text-transform: uppercase; }
 }
+/* 2026-12-08: the tag says 真实界面 / Real screen only; on a narrow slot it keeps that word */

@@ -221,7 +221,6 @@ const TEAM = {
   title: B('多个 AI 员工协作：不各聊各的，一起把事做完', 'AI teamwork: one job, finished together'),
   briefLabel: B('老板交办', 'The owner’s brief'),
   brief: B('“开拓一个|新的目标市场”', '“Develop a new target market.”'),
-  scenario: B('场景示意', 'Illustrative scenario'),
   hub: B('同一个任务', 'Shared mission'),
   hubText: B('共同的目标、客户与产品信息', 'One goal, shared customer and product facts'),
   roles: [
@@ -250,7 +249,7 @@ export function chartTeam(lang, n) {
   const roles = T.roles.map(([r, t], i) => `<li class="sgc-role${i === T.roles.length - 1 ? ' sgc-role-lead' : ''}"><strong class="sgc-role-name">${esc(tx(r, lang))}</strong><span class="sgc-role-task">${esc(tx(t, lang))}</span></li>`).join('');
   const msgs = T.msgs.map(([who, what]) => `<li class="sgc-msg"><span class="sgc-msg-who">${esc(tx(who, lang))}</span><span class="sgc-msg-text">${esc(tx(what, lang))}</span></li>`).join('');
   const inner = '<div class="sgc-team">'
-    + `<div class="sgc-team-brief">${label(T.briefLabel, lang)}<p class="sgc-quote">${inline(tx(T.brief, lang))}</p><p class="sgc-aside">${esc(tx(T.scenario, lang))}</p></div>`
+    + `<div class="sgc-team-brief">${label(T.briefLabel, lang)}<p class="sgc-quote">${inline(tx(T.brief, lang))}</p></div>`
     + `<div class="sgc-team-core"><p class="sgc-hub"><strong>${esc(tx(T.hub, lang))}</strong><span>${esc(tx(T.hubText, lang))}</span></p>`
     + `<ol class="sgc-roles">${roles}</ol>`
     + label(T.msgLabel, lang) + `<ul class="sgc-msgs">${msgs}</ul></div>`
@@ -263,10 +262,10 @@ export function chartTeam(lang, n) {
 /* (5) One-click AI video — V4 guide p. 17; available since 2026-09-17 (owner). */
 const VIDEO = {
   title: B('AI 一键生成视频：一句需求，直接出成片', 'One-click AI video: from one brief to a finished video'),
-  briefLabel: B('制作需求示例', 'Illustrative brief'),
+  briefLabel: B('制作需求', 'The brief'),
   brief: B('“为这款产品制作|一条竖版英文宣传短片”', '“Create a vertical English promo for this product.”'),
   steps: B(['制作需求', '脚本', '分镜', '画面', '配音', '字幕', '导出'], ['Brief', 'Script', 'Storyboard', 'Visuals', 'Voiceover', 'Captions', 'Export']),
-  boardLabel: B('分镜示意', 'Storyboard beats'),
+  boardLabel: B('分镜', 'Storyboard beats'),
   board: B(['吸引注意', '展示产品', '说明价值', '引导咨询'], ['The hook', 'The product', 'The benefits', 'The next step']),
   formatLabel: B('输出画幅', 'Formats'),
   formats: [[B('竖版', 'Portrait'), '9:16', 'portrait'], [B('横版', 'Landscape'), '16:9', 'landscape'], [B('方版', 'Square'), '1:1', 'square']],
@@ -300,7 +299,7 @@ const PROACTIVE = {
     [B('总结经验', 'Learn'), B('留下有用的做法', 'Keep what worked')],
   ],
   back: B('回到第一步，持续关注下一次变化。', 'Back to the first step, watching for the next change.'),
-  exLabel: B('场景示意', 'Examples'),
+  exLabel: B('常见场景', 'Examples'),
   examples: [
     [B('机会来了', 'An opportunity appears'), B('某客户可能|进入补货窗口，建议复核采购信号。', 'A customer may be nearing a reorder window; review the evidence.')],
     [B('事情快到期了', 'A deadline is approaching'), B('订单交期临近，提醒核对|生产与运输安排。', 'A delivery date is close; check production and shipping.')],

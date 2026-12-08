@@ -89,10 +89,9 @@ try {
     const errors = [];
     if (doc.slots.map(s=>s.id).join() !== capIds.join()) errors.push('real slots: '+doc.slots.map(s=>s.id).join(','));
     for (const s of doc.slots) {
-      if (!/^(真实界面 · 演示数据|Real screen · demo data)$/.test(s.tag)) errors.push(s.id+' tag: '+s.tag);
-      const cap = file.startsWith('en/') ? ' — product screenshot · demo data' : '。真实界面截图（演示数据）';   // the editorial pass adds it
-      const said = s.alt.endsWith(cap) ? s.alt.slice(0, -cap.length) : null;
-      if (said === null || said.length < 8 || /演示数据|demo data/i.test(said)) errors.push(s.id+' alt: '+s.alt);
+      if (!/^(真实界面|Real screen)$/.test(s.tag)) errors.push(s.id+' tag: '+s.tag);
+      // 2026-12-08 (owner): no 示意 / 演示数据 label in the alt; it describes the screen
+      if (s.alt.length < 8 || /演示数据|demo data|示意|[Ii]llustrat/.test(s.alt)) errors.push(s.id+' alt: '+s.alt);
       if (!s.w || !s.h || !s.srcset) errors.push(s.id+' img lacks width/height/srcset');
       for (const u of [s.src, ...s.sources]) if (!u || !existsSync(u.replace(/^(\.\.\/)+/,'').split('?')[0])) errors.push(s.id+' missing file: '+u);
       if (s.inScene) errors.push(s.id+' sits inside a scene host');

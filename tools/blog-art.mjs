@@ -540,13 +540,13 @@ function coverMap(ctx) {
 }
 
 const COVERS = {
-  'stargo-work-visual-guide': { key: 'guide', draw: coverGuide, label: { zh: '示意图：这篇图文详解的九张图，从获客到经营排成一张索引。', en: 'Illustration: the nine figures of this guide, from acquisition to operations, laid out as an index.' } },
-  'start-with-one-workflow': { key: 'start', draw: coverStart, label: { zh: '示意图：许多流程里先点亮一条，依次经过选流程、备资料、连账号、定审批、验效果五步。', en: 'Illustration: one workflow lit among many, through five steps: choose, prepare, connect, assign, validate.' } },
-  'from-inquiry-to-quote': { key: 'quote', draw: coverQuote, label: { zh: '示意图：询盘、报价、批准、PI 依次推进，发送前另有一道关：批准不等于发送。', en: 'Illustration: inquiry, quote, approval and PI in sequence, with a separate gate before sending: approved is not sent.' } },
-  'approval-gates-for-ai-in-trade': { key: 'trio', draw: coverTrio, label: { zh: '示意图：看得见、管得住、查得清。', en: 'Illustration: visible, controllable, traceable.' } },
-  'ai-operating-system-for-global-trade': { key: 'loop', draw: coverLoop, label: { zh: '示意图：一个网页桌面窗口里，获客、成交、履约、协同、复购连成一个业务循环。', en: 'Illustration: one browser-desktop window holding the business loop of acquisition, sales, delivery, coordination and reorders.' } },
-  '288-ai-employees-not-288-chatbots': { key: 'roles', draw: coverRoles, label: { zh: '示意图：288 个圆点代表 288 个专业岗位，按十类职能排列，其中五个连成一支团队。', en: 'Illustration: 288 dots for 288 specialized roles in ten functions, five of them joined as one team.' } },
-  'enterprise-ontology-explained': { key: 'map', draw: coverMap, label: { zh: '示意图：客户、商机、报价、订单和它们关联的信息，回答“价格该用哪一版？”', en: 'Illustration: customer, opportunity, quote and order with the information linked to them, answering “which approved price?”' } },
+  'stargo-work-visual-guide': { key: 'guide', draw: coverGuide, label: { zh: '这篇图文详解的九张图，从获客到经营排成一张索引。', en: 'The nine figures of this guide, from acquisition to operations, laid out as an index.' } },
+  'start-with-one-workflow': { key: 'start', draw: coverStart, label: { zh: '许多流程里先点亮一条，依次经过选流程、备资料、连账号、定审批、验效果五步。', en: 'One workflow lit among many, through five steps: choose, prepare, connect, assign, validate.' } },
+  'from-inquiry-to-quote': { key: 'quote', draw: coverQuote, label: { zh: '询盘、报价、批准、PI 依次推进，发送前另有一道关：批准不等于发送。', en: 'Inquiry, quote, approval and PI in sequence, with a separate gate before sending: approved is not sent.' } },
+  'approval-gates-for-ai-in-trade': { key: 'trio', draw: coverTrio, label: { zh: '看得见、管得住、查得清。', en: 'Visible, controllable, traceable.' } },
+  'ai-operating-system-for-global-trade': { key: 'loop', draw: coverLoop, label: { zh: '一个网页桌面窗口里，获客、成交、履约、协同、复购连成一个业务循环。', en: 'One browser-desktop window holding the business loop of acquisition, sales, delivery, coordination and reorders.' } },
+  '288-ai-employees-not-288-chatbots': { key: 'roles', draw: coverRoles, label: { zh: '288 个圆点代表 288 个专业岗位，按十类职能排列，其中五个连成一支团队。', en: '288 dots for 288 specialized roles in ten functions, five of them joined as one team.' } },
+  'enterprise-ontology-explained': { key: 'map', draw: coverMap, label: { zh: '客户、商机、报价、订单和它们关联的信息，回答“价格该用哪一版？”', en: 'Customer, opportunity, quote and order with the information linked to them, answering “which approved price?”' } },
 };
 export const BLOG_ART_SLUGS = Object.keys(COVERS);
 
@@ -576,7 +576,7 @@ export function blogCover(post, lang, slot, { classes = '', attrs = '', no = 0, 
   const section = post.section?.[lang] ?? '';
   return `<div class="${classes ? `${classes} ` : ''}sgcv sgcv--${slot} sgcv-${c.key}"${attrs ? ` ${attrs}` : ''} ${a11y}>`
     + svgs
-    + `<span class="sgcv-meta" aria-hidden="true"><b>${String(no).padStart(2, '0')}</b><span class="sgcv-sec">${esc(section)}</span><span class="sgcv-tag">${zh ? '示意' : 'Illustration'}</span></span>`
+    + `<span class="sgcv-meta" aria-hidden="true"><b>${String(no).padStart(2, '0')}</b><span class="sgcv-sec">${esc(section)}</span></span>`
     + '</div>';
 }
 

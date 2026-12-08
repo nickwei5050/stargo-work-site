@@ -21,7 +21,7 @@
 (window.STARGO_SCENES = window.STARGO_SCENES || []).push(function (K) {
   'use strict';
   var T = K.T, el = K.el, sv = K.sv, put = K.put, css = K.css, cl = K.cl, c01 = K.c01, seg = K.seg, ease = K.ease, mod = K.mod, hash = K.hash, bez = K.bez, bezD = K.bezD, curve = K.curve;
-  var TAG = T('动态示意 · 演示数据', 'Illustrative motion · demo data');
+  var TAG = '';
   function f1(n) { return n.toFixed(1); }
   function at(e, x, y, s) { css(e, 'transform', 'translate(' + f1(x) + 'px,' + f1(y) + 'px)' + (s ? ' scale(' + s.toFixed(3) + ')' : '')); }
   function op(e, v) { css(e, 'opacity', c01(v).toFixed(3)); }
@@ -345,7 +345,7 @@
         });
         R.st.push({ s: along(W / 2, uy1), lit: machine(svg, W / 2, uy1, 132, bh), lb: name(stage, 3, W / 2 + 66 + 12, uy1 - 6, 'is-n') });
         var tl = el('div', 'sga-plan-title', stage);
-        el('b', '', tl, T('工厂', 'the plant')); el('span', '', tl, T('车间平面示意', 'Floor plan'));
+        el('b', '', tl, T('工厂', 'the plant')); el('span', '', tl, T('车间平面', 'Floor plan'));
         tl.style.left = (ux0 + 14) + 'px'; tl.style.top = (y0 + 30) + 'px';
         // .sg-tag is placed by its bottom-right corner: here just above the south run, inside the east column
         var tag = el('div', 'sg-tag sga-tag', stage, TAG);
@@ -362,7 +362,7 @@
         var fy = uy1 + MH / 2 + u, mx2 = Math.max(16, ux0 + 10);
         if (W >= 340) {
           var tl2 = el('div', 'sga-plan-title is-row', stage);
-          el('b', '', tl2, T('工厂', 'the plant')); if (W >= 560) el('span', '', tl2, T('车间平面示意', 'Floor plan'));
+          el('b', '', tl2, T('工厂', 'the plant')); if (W >= 560) el('span', '', tl2, T('车间平面', 'Floor plan'));
           tl2.style.left = mx2 + 'px'; tl2.style.top = fy + 'px';
         }
         var tag2 = el('div', 'sg-tag sga-tag', stage, TAG);

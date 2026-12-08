@@ -111,9 +111,8 @@ export function orbitArt(file, lang, names) {
   const name = names?.[n];
   if (!name) throw new Error(`orbit art: step ${n} has no name in the step list`);
   const zh = lang === 'zh';
-  const label = zh ? `示意：第 ${n} 步「${name}」，${what[0]}。` : `Illustration: step ${n}, ${name}: ${what[1]}.`;
+  const label = zh ? `第 ${n} 步「${name}」，${what[0]}。` : `Step ${n}, ${name}: ${what[1]}.`;
   return `<div class="sg-ob" role="img" aria-label="${escapeHtml(label)}"><svg class="sg-ob-art" viewBox="0 0 148 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g transform="translate(0 7)">${svg}</g></svg>`
-    + `<span class="sg-ob-tag" aria-hidden="true">${zh ? '示意' : 'Illustration'}</span>`
     + `<span class="sg-ob-cap" aria-hidden="true"><b>${n}</b><em>${escapeHtml(name)}</em></span></div>`;
 }
 export const ORBIT_FILES = ORBIT.map((o) => o[0]);

@@ -122,7 +122,7 @@
         // the glass title's band: whatever passes under it is dimmed
         var hush = el('div', 'sg-pain-hush', stage);
         hush.style.cssText = 'top:' + R.calm[0] + 'px;height:' + (R.calm[1] - R.calm[0]) + 'px';
-        var tag = el('div', 'sg-tag', stage, R.phone ? T('演示数据', 'Demo data') : T('动态示意 · 演示数据', 'Illustrative motion · demo data'));
+        var tag = el('div', 'sg-tag', stage, R.phone ? '' : '');
         tag.style.left = (L.w - (R.phone ? 10 : 24)) + 'px';
         tag.style.top = (R.phone ? 19 : 36) + 'px';
         // on desktop the cards stack: a card the next one has slid over stops drawing until it shows again

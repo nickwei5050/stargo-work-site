@@ -149,7 +149,7 @@ export function render(frag, ctx) {
      still says it to a screen reader, so this line is aria-hidden. */
   const TWO = `class="qx-hero-rotated-info-text-two">${escapeHtml(words[1])}</div>`;
   if (html.split(TWO).length !== 2) throw new Error('qx-orbit: expected one second brand line in the ring');
-  html = html.replace(TWO, `${TWO}<div class="sg-ob-ring-tag" aria-hidden="true">${ctx.lang === 'zh' ? '示意' : 'Illustration'}</div>`);
+  html = html.replace(TWO, `${TWO}`);
 
   /* ---------------------------------------------------- the tags ---- */
   const codes = stageCodes(C, ctx.lang);

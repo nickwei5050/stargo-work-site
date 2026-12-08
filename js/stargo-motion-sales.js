@@ -37,7 +37,7 @@
   // the stage takes the host's own pixels (clientWidth/Height are whole numbers), so it is drawn at scale 1
   function fitWH(w, h, w0, w1, h0, h1) { var W = clamp(Math.floor(w), w0, w1); return [W, clamp(Math.floor(W * h / w), h0, h1)]; }
   function lay(layouts, kind, w, h) { var k = kind + '-' + w + 'x' + h; if (!layouts[k]) layouts[k] = { w: w, h: h, kind: kind }; return k; }
-  var TAG_MINI = T('演示数据', 'Demo data');
+  var TAG_MINI = '';
   // the app bar of every Sales Desk screen: mark, product, place, and what the picture is
   function bar(stage, crumb) {
     var b = el('div', 'sgs-bar', stage);
