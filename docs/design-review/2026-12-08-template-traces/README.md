@@ -216,3 +216,9 @@ Scott 在本线程回复：「stargowork 产品画面里的假客户名和金额
 ## 第 2 轮待译句子：第一次 CLI 译文没有采用
 
 业主电脑上第一次用 Cursor CLI 翻译的结果（`r2-translate-cli.json`，原样保留）没有套用：调用时没带术语表，把「第三方声明」页译成 “Third-Party Statement”（站内英文叫 Notices），把银色「轨道」动画译成 “track animation”，把首页「成交工作台手机端」的画面说明理解成打电话（“销售台电话对话”），还留了英文 “8 units”。重排成 `r2-translate-segments-v2.json`：每条写明方向、原文、现有文字和术语表，下次在电脑上重译后再套用；在那之前页面上仍是现有文字。
+
+## 第 2 轮待译句子：带术语表的 CLI 译文已用上
+
+业主电脑上带术语表重译（Cursor CLI，`r2-translate-cli-v2.json`，每条一次调用，原样记录），4 条都没有上一次的错：Notices 页、silver orbital animation、手机端对话、「8 台」。原样替换 `tools/copy.mjs`（声明页第三方清单、首页视频说明的第一句、条款知识产权一句）和 `tools/real-screens/home-panels.json`（首页成交工作台画面说明），没有改字；英文里 CLI 用了美式 license，和站内其他地方的 licence 不一致，按译文原样不改，留给 Codex 复核时看。
+- 重建 `build-site` + `page-dates` + `google-tag`：42 页，首页、英文条款和声明页日期 2026-12-08。
+- `verify-site`：42 页 0 错误 0 死链；`verify-integrity`：通过。

@@ -105,7 +105,7 @@
    "max": 1050,
    "what": "stage 002 外贸销售: a customer conversation under the app bar, the header with the stage, the model and quantity picked out, and the buyer's message; the bottom stops before the next message",
    "alt": [
-    "成交工作台手机端的客户会话：Adventure Works 询价 8 台，运到美国休斯敦，CIF，型号和数量已识别出来",
+    "一段成交工作台的手机端对话：Adventure Works 要求将 8 台交付至美国休斯敦，CIF，型号和数量已选定",
     "A Sales Desk conversation on the phone: Adventure Works asks for 8 units delivered to Houston, USA, CIF, with the model and quantity already picked out"
    ],
    "out": {

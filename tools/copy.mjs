@@ -1351,14 +1351,14 @@ export const NOTICES = {
   `
 <h4>Runtime libraries</h4>
 <ul>
-<li>The page interaction runtime (the app script each page loads, and its chunks), exported from the site-building platform with the design assets the site owner purchased and used under the licence that came with that export; jQuery 3.5.1 (MIT)</li>
+<li>Page interaction runtime (the app script loaded by the page and its chunks), exported from the site-building platform together with the design assets purchased by the site owner, used under the license included at the time of export; jQuery 3.5.1 (MIT)</li>
 <li>GSAP 3.15 · SplitText · ScrollTrigger — GreenSock standard “no charge” license, which permits website implementation including commercial use while the licensor retains all intellectual property and may amend the terms</li>
 <li>Lenis (MIT) — smooth scrolling; Lottie (MIT, loaded by that interaction runtime) — navigation icon animation</li>
 </ul>
 <h4>Fonts</h4>
 <p>Inter, Inter Display, Inter Tight, Instrument Serif and 42dot Sans, all self-hosted under the SIL Open Font License 1.1. No request goes to a third-party font service.</p>
 <h4>Imagery</h4>
-<p>The film at the center of the homepage is a silver orbital animation from the design assets the site owner purchased, compressed and self-hosted as brand imagery. It is not footage of the STARGO product or a customer engagement.</p>
+<p>The center video on the homepage is a silver orbital animation from design assets purchased by the site owner, compressed and self-hosted. It is not footage of the STARGO product or a customer engagement.</p>
 <p>The pictures on this site fall into three kinds. First, product interfaces: screens of STARGO WORK supplied by the site owner, whose workspaces, tasks, company names and amounts show how the product works — they are not a real customer’s account and do not show completed business results. Second, conceptual visuals: the business scenes, brand sculptures and digital-role imagery are AI-generated, showing business relationships, collaboration and governance rather than product screens or employee portraits, and both languages share the same text-free set. Third, licensed design assets: the people, product and scene photographs and the decorative icons are commercially licensed design assets the site owner purchased, mirrored and self-hosted here; they do not depict real customers, employees, partners or customer reviews. The STARGO mark and wordmark are STARGO’s own work.</p>
 <h4>Upstream software</h4>
 <p>Activepieces, Chatwoot, Twenty CRM, WeKnora, Windmill, Playwright, Yente / OpenSanctions, Univer, Puter, Medusa, ERPNext, PostHog, Microsoft SkillOpt, Notion, Google, Reddit, LinkedIn, Facebook, YouTube, Alibaba, WhatsApp and other names mentioned on this site are trademarks or project names of their respective owners. They are named so that each upstream source can be identified; naming them does not imply that any of them endorses STARGO.</p>
@@ -1459,7 +1459,7 @@ export const LEGAL = {
 <h4>Plans and prices</h4>
 <p>Plans and prices listed here are public reference prices in Chinese yuan. The actual scope of service, renewal price and allowance for model and third-party usage are set by the contract or order signed by both parties. Plans and prices on this site may change without notice.</p>
 <h4>Intellectual property</h4>
-<p>The STARGO mark, wordmark and product names (including STARGO WORK, STARGO OS and Growth OS), together with the text, interface images and brand visuals on this site, belong to ${LEGAL_ENTITY}. They may not be copied, adapted or used commercially without written permission. Third-party licensed design assets, the page interaction runtime, libraries and fonts used by the site are outside that ownership and are licensed as described on the Notices page.</p>
+<p>The STARGO mark, wordmark and product names (including STARGO WORK, STARGO OS and Growth OS), together with the text, interface images and brand visuals on this site, belong to ${LEGAL_ENTITY}. They may not be copied, adapted or used commercially without written permission. Third-party licensed design assets, the page interaction runtime, libraries, and fonts used on this site do not fall within the ownership scope described above. For their licenses, see the Notices page.</p>
 <h4>Third-party names</h4>
 <p>Other company, product and project names mentioned on this site belong to their respective owners. They appear to explain compatibility or origin and imply no endorsement of STARGO.</p>
 <h4>Limitation of liability</h4>
