@@ -19,7 +19,7 @@
  */
 import { mkdirSync, copyFileSync, readdirSync, readFileSync, writeFileSync, unlinkSync, rmdirSync, chmodSync, existsSync } from 'node:fs';
 import { versionCss } from './asset-version.mjs';
-import { SITE_URL, META, NAV, MORE, SECONDARY, WORKFORCE_ROLE_GROUPS } from './copy.mjs';
+import { SITE_URL, META, NAV, MORE, SECONDARY, WORKFORCE_ROLE_GROUPS, CONTACT_INFO, LEGAL_ENTITY, PARENT_LINE } from './copy.mjs';
 import { SITE_PAGES, cleanUrl } from './chrome.mjs';
 import { POSTS, postPath } from './blog.mjs';
 import { readPageDates, pageDateFor } from './page-dates.mjs';
@@ -197,6 +197,21 @@ writeFileSync(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\nS
     '- 企业知识和业务关系图已经上线，企业资料模板也已备好，接入的资料越多，关联越丰富。主动工作、统一长期记忆和高级改进也都已上线；主动工作不是人的意识，也不是无限制的自主决定。',
     '- 以网页桌面为主，打开浏览器就能用；语音、自动化、对外操作也都已支持，手机浏览器上也能处理询盘和审批。老板驾驶舱的指标只来自已接入的数据。',
     '- 决定权在人：报价、联系客户、重要承诺、正式申报和付款，都由有审批权的人批准。已批准不等于已发送，已发送不等于已收到或已办完。',
+    '',
+    // Who runs the product and how to reach them (2026-12-08, AI audit: the
+    // assistants could not say who stands behind it). Only what every page's
+    // footer and the contact page already print, from CONTACT_INFO; no price.
+    '## Company and contact',
+    '',
+    `- Operator: ${LEGAL_ENTITY}, ${CONTACT_INFO.address.en}. ${PARENT_LINE.en.replace(/<[^>]+>/g, '')}.`,
+    `- Email ${CONTACT_INFO.email}; phone and WhatsApp ${CONTACT_INFO.phone}; WeChat ${CONTACT_INFO.wechat}. Contact page: ${cleanUrl('en', 'contact.html')}`,
+    `- Prices are quoted for each company's configuration and scope; the site publishes no price list (${cleanUrl('en', 'pricing.html')}).`,
+    '',
+    '## 公司与联系方式',
+    '',
+    `- 运营主体：${LEGAL_ENTITY}，${CONTACT_INFO.address.zh}。${PARENT_LINE.zh.replace(/<[^>]+>/g, '')}。`,
+    `- 邮箱 ${CONTACT_INFO.email}；电话和 WhatsApp ${CONTACT_INFO.phone}；微信 ${CONTACT_INFO.wechat}。联系页面：${cleanUrl('zh', 'contact.html')}`,
+    `- 价格按每家公司的配置和服务范围报价，本站不公开标价（${cleanUrl('zh', 'pricing.html')}）。`,
     '',
     '## Pages',
     '',
