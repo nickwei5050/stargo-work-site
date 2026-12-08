@@ -62,21 +62,30 @@ try {
   await ctx.addInitScript(()=>addEventListener('pointerdown',(e)=>console.debug('__og '+JSON.stringify([e.timeStamp,performance.now(),!!document.querySelector('[data-og-intro]')])),{capture:true,passive:true}));
   p.on('console',(m)=>{if(m.text().startsWith('__og '))downs.push(JSON.parse(m.text().slice(5)));});
   const held=[];await p.route(/\.(webp|jpe?g|png|avif|gif|svg)(\?|$)/,(r)=>held.push(r));
+  /* Opened before the page, so that no round trip is left between the opening's first frame and the first press. */
+  const cdp=await ctx.newCDPSession(p);
   try{
-   await p.goto(home,{waitUntil:'domcontentloaded'});
-   const o=await p.waitForFunction(()=>{const a=document.querySelector('[data-og-intro] .og-is-hero')?.getAnimations()[0];return a&&a.startTime!=null&&{origin:performance.timeOrigin,start:a.startTime};},null,{timeout:3000,polling:10}).then((h)=>h.jsonValue());
-   const box=await p.evaluate(()=>{const a=[...document.querySelectorAll('a.contact-info.for-button')].find(a=>!a.closest('[data-og-intro]'));const r=a.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2};});
-   const cdp=await ctx.newCDPSession(p);await cdp.send('Input.dispatchMouseEvent',{type:'mouseMoved',x:box.x,y:box.y});
-   /* Last, so that nothing above waits behind it: busy from `from` (or now, if later) to from+ms. */
-   await p.evaluate(([from,ms,start])=>{setTimeout(()=>{while(performance.now()<start+from+ms);},start+from-performance.now());},[from,ms,o.start]);
-   const sent=[];
+   /* Set up from the moment the page commits, in one round trip: the page itself waits for the opening's first
+      frame, reads the button's place, sets the busy stretch (from `from` to from+ms) and answers in the same task,
+      before the stretch can hold the answer back; the pointer is then moved there without waiting for the page.
+      Before 2026-12-08 the set-up waited for DOMContentLoaded, which comes after the opening has started, and then
+      made five round trips; on a loaded machine it could end after the first press was due (CI 2026-12-08: the
+      2.2s skip went out at 2.76-2.86s and was handled at once, so "a click after a late skip" failed its own
+      premise). With the page's CPU slowed 4x, main e495a96 was set up after 2.2s in 7 of 12 runs; this way, in
+      0.3-0.9s in 6 of 6. */
+   await p.goto(home,{waitUntil:'commit'});
+   const o=await p.evaluate(([from,ms])=>new Promise((resolve,reject)=>{const t0=performance.now();const look=()=>{const a=document.querySelector('[data-og-intro] .og-is-hero')?.getAnimations()[0];const b=[...document.querySelectorAll('a.contact-info.for-button')].find(a=>!a.closest('[data-og-intro]'));if(!a||a.startTime==null||!b){if(performance.now()-t0>3000)reject(new Error('the opening did not start within 3s'));else setTimeout(look,10);return;}const start=a.startTime,r=b.getBoundingClientRect();setTimeout(()=>{while(performance.now()<start+from+ms);},start+from-performance.now());resolve({origin:performance.timeOrigin,start,x:r.left+r.width/2,y:r.top+r.height/2});};look();}),[from,ms]);
+   const box={x:o.x,y:o.y};
+   const sent=[cdp.send('Input.dispatchMouseEvent',{type:'mouseMoved',x:box.x,y:box.y})];
+   /* when the run was ready to press, in ms from the opening's first frame: a failure shows whether a press went out late */
+   const ready=Math.round(Date.now()-(o.origin+o.start));
    for(const t of at){
     while(Date.now()<o.origin+o.start+t)await new Promise((r)=>setTimeout(r,2));
     for(const type of ['mousePressed','mouseReleased'])sent.push(cdp.send('Input.dispatchMouseEvent',{type,x:box.x,y:box.y,button:'left',clickCount:1}));
    }
    await Promise.all(sent);for(const r of held.splice(0))r.abort().catch(()=>{});await p.unroute(/\.(webp|jpe?g|png|avif|gif|svg)(\?|$)/);
    const followed=await p.waitForURL(/\/contact(?:\.html)?$/,{timeout:2500,waitUntil:'commit'}).then(()=>true,()=>false);
-   const res={followed,downs:downs.map(([stamp,handled,inDom])=>({stamp:Math.round(stamp-o.start),handled:Math.round(handled-o.start),inDom}))};
+   const res={ready,followed,downs:downs.map(([stamp,handled,inDom])=>({stamp:Math.round(stamp-o.start),handled:Math.round(handled-o.start),inDom}))};
    if(again&&!followed){await p.waitForTimeout(1000);await p.mouse.click(box.x,box.y);res.again=await p.waitForURL(/\/contact(?:\.html)?$/,{timeout:2500,waitUntil:'commit'}).then(()=>true,()=>false);}
    return res;
   }finally{await p.unrouteAll({behavior:'ignoreErrors'});await ctx.close();}
