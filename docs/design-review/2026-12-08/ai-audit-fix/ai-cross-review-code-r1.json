@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "growthos.ai-cross-review.v1",
+  "reviewedAt": "2026-12-08T14:32:29.940Z",
+  "reviewer": "cursor",
+  "family": "xai",
+  "author": "claude",
+  "model": "grok-4.7-xhigh",
+  "range": "origin/main...refs/review/ai-audit-fix-src",
+  "images": [],
+  "verdict": "request_changes",
+  "summary": "[1/4] The English launcher change in js/stargo-chat.js sets the accessible name to the same string as the visible control, \"Chat with us\", which is the WCAG 2.5.3 edit described in this slice. The new verification record is not safe to use as the approval basis for an auto-deploy: it marks a specific USD transaction figure as true on model citations alone, describes the privacy-policy rewrite as current production use from weaker evidence, and contradicts itself on GTM coverage, external requests, advertising-law hit counts, and live-site sampling.\n[2/4] Homepage SoftwareApplication no longer emits the CNY 10000–40000 AggregateOffer, and the new FAQPage and two-level BreadcrumbList are limited to the pages named in the change. The homepage FAQ walker and pricing slice do not enforce the pairing and counts their comments describe, and the guide comment misstates the paragraph above the new channel-account claim.\n[3/4] The privacy-policy rewrite now states, unconditionally, that live-chat content is sent to DeepSeek, but the same paragraph still limits third-party sharing to hosting, delivery, and Google. The new llms.txt block also adds a per-company configuration-and-scope pricing basis that the revised terms do not state and that is not taken from the footer constants.\n[4/4] The new gate in tools/verify-integrity.mjs records a per-file failure for the cases it actually implements (FAQ text searched in body text after script/style/template/noscript removal, a non-zero FAQPage on the six known URLs, last breadcrumb item compared to the canonical href, and the keys offers/price/lowPrice/highPrice). Blank FAQ strings still pass, other schema.org price shapes still pass, and a slightly off JSON-LD node throws out of page.evaluate so the rest of the report is dropped.",
+  "findings": [
+    {
+      "severity": "major",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "66",
+      "issue": "Row 40 keeps a Brazil deal figure of USD 47,282 in the finding text and marks the row 真. The evidence cell only says ChatGPT and Gemini cited a stargomoto.com news URL. Lines 4 and 7 require model output to be treated as a lead and unverified items to stay 无法核实. A cited URL is not a fetched page, so neither the article nor that amount is established, and line 104 then puts this row on the list of case-study decisions for the owner.",
+      "fix": "Change row 40 to 无法核实. Remove 47,282 from the verified table until the article is fetched and the figure is copied from that page. Leave any use on this site dependent on that primary copy.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "17, 27",
+      "issue": "Row 1's evidence says the form-to-chat handoff and AI replies were a drill that passed on 2026-11-24. Line 17 says mail delivery, chat, and the AI assistant are all already in use, and the treatment says the privacy policy was rewritten as a present-tense description, including that consult text is sent to DeepSeek to generate replies. No config, code citation, or vendor record is given for DeepSeek.",
+      "fix": "Cite the production source for Resend, the chat handoff, and the model separately. Keep the privacy wording and this row aligned with that source. Name DeepSeek only with the existing record that identifies that processor.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "77, 94",
+      "issue": "Row 51 says the deep audit left the other 40 advertising-law occurrences unlisted. Line 94 says the same audit reported 7 occurrences and gives 万能画布 as the example. Both places also say an application name does not count as self-praise, which this record does not show, while the row still defers the strings to legal review.",
+      "fix": "Reconcile 7 and 40 against the audit list, or mark the count unverified. Delete the conclusion that a product name containing 万能 sits outside advertising review, and list every absolute phrase the report actually quoted for legal review.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "76, 151",
+      "issue": "Row 50 gives \"40 pages include GTM-NJL2ZDR8\" as the evidence that every page loads googletagmanager.com. Line 151 says check:google-tag passed with the tag once on all 42 pages.",
+      "fix": "Use one page count. Name any of the 42 files that do not load the tag; if all 42 do, change 40 to 42.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "153",
+      "issue": "The Playwright note says verify:site recorded 0 external requests across 42 pages. Row 50 says those pages load googletagmanager.com. The record does not say the runner blocks, skips, or refuses to execute that host.",
+      "fix": "State how GTM requests are treated in verify:site. If a real load requests googletagmanager.com, correct the external-request count.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "4",
+      "issue": "Line 4 says curl retrieved 30 pages and that, aside from Cloudflare email obfuscation and the challenge script, live HTML matches the main build, so build evidence equals production. Line 153 says the build is 42 pages, so 12 HTML pages have no live fetch recorded. This draft merges to main and auto-deploys.",
+      "fix": "Fetch the remaining built URLs, or limit the live-equals-build sentence to the 30 URLs that were actually retrieved.",
+      "slice": 1
+    },
+    {
+      "severity": "nit",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "131, 134",
+      "issue": "Line 131 records a Gemini probe that self-reported no network. Line 134 counts that run among four probes as evidence that STARGO WORK is absent from category-6 recommendations. An offline answer cannot show what a browsing model recommends.",
+      "fix": "Keep the offline run out of the recommendation tally and base that conclusion on the networked probes only.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "tools/chrome.mjs",
+      "line": "248-250",
+      "issue": "Homepage FAQPage pairs are recovered by searching HOME_MONO for the key \"What services does your agency offer?\" and then taking eight neighboring slots as four question/answer pairs. Once that key is found, `[0,1,2,3].map(...)` always returns four entries, so `pairs.length !== 4` never fails. The predicate only checks that the question side ends in ? or ？ and that the answer side is non-empty, so a shifted list still emits a FAQPage whose strings merely occur somewhere on the page.",
+      "fix": "Build the homepage FAQ from the same ordered pairs the homepage template prints, and throw unless that collection is exactly four question/answer pairs. Do not recover it with a string search and a fixed stride.",
+      "slice": 2
+    },
+    {
+      "severity": "nit",
+      "file": "tools/chrome.mjs",
+      "line": "253",
+      "issue": "`PRICING.faq.slice(0, 10)` drops every item after the tenth and still emits a FAQPage when fewer than ten exist. The new comment says the build fails unless the page has exactly those ten; this line does not check the length. `CAPABILITIES.faq` is emitted in full with no check that it is the four items the comment describes.",
+      "fix": "Throw if `PRICING.faq.length !== 10` or `CAPABILITIES.faq.length !== 4`, and pass both arrays through without slicing.",
+      "slice": 2
+    },
+    {
+      "severity": "nit",
+      "file": "tools/blog.mjs",
+      "line": "458-465",
+      "issue": "The new comment says the guide paragraph above already states that channel messaging works through the customer's own accounts. That paragraph still says email, website, WhatsApp and Alibaba.com messages are gathered in one place and does not mention connecting accounts. Only `cond` carries the new condition. The Chinese status line says connecting accounts is enough to use 各渠道收发 and 业务交接 (\"就能用\"); the English line only says those features work through your own accounts.",
+      "fix": "Put the same account-connection condition in the paragraph in both languages, and make the Chinese status line match the English. If connecting an account is only how messaging and handoffs run, remove the sufficiency claim in \"就能用\". If connecting an account is enough for both to be usable, say that in the English sentence as well.",
+      "slice": 2
+    },
+    {
+      "severity": "major",
+      "file": "tools/copy.mjs",
+      "line": "1421",
+      "issue": "The rewritten “如何使用与共享” / “How it is used and shared” paragraph (Chinese ~1421, English ~1440) states two incompatible rules at once. It says chat content is given to the third-party model service DeepSeek, and it says information is shared only with hosting and delivery providers, Google for measurement, or when the law requires it. DeepSeek is not in that list. Removing “配置完成后 / 启用后 / 接入后” makes both statements current facts under the new 2026-12-08 effective date. A privacy policy is the text users and answer engines will quote; the “only share with” sentence is inaccurate for the processing this edit describes. PIPL expects the recipient and purpose to sit in the sharing rule itself.",
+      "fix": "In both languages, extend the sharing sentence so the recipients match the rest of the paragraph: Resend for delivery, the customer-service system for contact-form conversations, and DeepSeek to draft chat replies. Keep the existing “we do not sell” sentence and the retention section.",
+      "slice": 3
+    },
+    {
+      "severity": "major",
+      "file": "tools/make-dist.mjs",
+      "line": "208",
+      "issue": "The new price bullets (English ~208, Chinese ~214) are hardcoded. They are not built from CONTACT_INFO, LEGAL_ENTITY, or PARENT_LINE, which is what the comment and the stated llms.txt purpose limit this section to. They say prices are quoted per company according to configuration and scope. The terms updated in tools/copy.mjs (~1462 and ~1478) say the site publishes no prices, the formal quote sets the price, and the signed contract or order sets scope, price, renewal, and model/third-party usage. They do not state a configuration-and-scope price basis. That extra commercial sentence is what an AI crawler will repeat, and it is a price representation the revised terms do not support (广告法 treats published price claims as advertising).",
+      "fix": "Replace both bullets with the terms sentence already in LEGAL: the site publishes no prices, and the price is the formal quote (then the contract). Keep the pricing-page URL from cleanUrl. Add a configuration-and-scope basis only by reusing a sentence that the pricing page already prints.",
+      "slice": 3
+    },
+    {
+      "severity": "minor",
+      "file": "tools/make-dist.mjs",
+      "line": "207",
+      "issue": "The new contact line (English ~207, Chinese ~213) labels CONTACT_INFO.phone as both phone and WhatsApp. In this same slice the privacy rights line (~1445) and the terms contact line (~1472) give WhatsApp as CONTACT_INFO.whatsapp. The AI-facing file can therefore publish a WhatsApp number that is not the one on the legal pages.",
+      "fix": "Emit the phone from CONTACT_INFO.phone and WhatsApp from CONTACT_INFO.whatsapp, using the same fields the footer and legal pages print for each label.",
+      "slice": 3
+    },
+    {
+      "severity": "nit",
+      "file": "tools/make-dist.mjs",
+      "line": "206",
+      "issue": "PARENT_LINE is reduced with replace(/<[^>]+>/g, ''). That deletes tags without inserting whitespace, so a <br> or two adjacent tags concatenate words, leaves entities such as &amp; literal, drops the parent-company href the footer actually exposes, and then appends another period after text that may already end with one.",
+      "fix": "Build the operator sentence from the footer’s visible text: decode entities, turn replaced tags into spaces, trim, and add a full stop only when the visible text has none. Include the parent link URL if the footer link is part of what the page already shows.",
+      "slice": 3
+    },
+    {
+      "severity": "nit",
+      "file": "tools/copy.mjs",
+      "line": "1283",
+      "issue": "The CRM/ERP answer is pasted into CAPABILITIES.faq. The comment says it is the homepage FAQ answer, but it is a second copy of the string, so the next homepage edit will leave this page stale again. The same pattern is what this change was cleaning up.",
+      "fix": "Read this slot from the homepage FAQ entry, or from one shared constant both pages render.",
+      "slice": 3
+    },
+    {
+      "severity": "nit",
+      "file": "tools/copy.mjs",
+      "line": "1441",
+      "issue": "The English delivery-failure sentence says “If the mail cannot be delivered for the moment or delivery cannot be confirmed.” The Chinese line (~1422) is “若邮件暂时无法投递或无法确认投递.” “For the moment” is easy to misread on a legal page.",
+      "fix": "Use “If delivery fails temporarily, or delivery cannot be confirmed, the page retains your entries…”",
+      "slice": 3
+    },
+    {
+      "severity": "minor",
+      "file": "tools/verify-integrity.mjs",
+      "line": "130",
+      "issue": "The price scan is a match on JSON.stringify output for the exact keys \"offers\", \"price\", \"lowPrice\", and \"highPrice\". @type Offer, AggregateOffer, or PriceSpecification, and the keys priceCurrency, priceSpecification, priceRange, minPrice, and maxPrice, all stay green. A price that exists only as a string value (name, description, or text) stays green too. The comment on lines 114–116 states that no page offers a price.",
+      "fix": "Fail the node when @type (string or array) is Offer, AggregateOffer, or PriceSpecification, and when any key matches priceCurrency, priceSpecification, priceRange, minPrice, maxPrice, or the existing four names. Include the matched key in the error. If the invariant is really “no amount in structured data,” also fail string values that contain a currency amount.",
+      "slice": 4
+    },
+    {
+      "severity": "minor",
+      "file": "tools/verify-integrity.mjs",
+      "line": "127-128",
+      "issue": "norm() of a missing, whitespace-only, or format-character-only question or answer is \"\". \"page text\".includes(\"\") is true, so the verbatim check pushes no error. mainEntity.length still increments faq, so index, pricing, and capabilities in both languages also pass the “no FAQPage” check with blank entries.",
+      "fix": "Require q.name and q.acceptedAnswer.text to be strings whose normalized form has length > 0 before includes(); otherwise push an error for that question.",
+      "slice": 4
+    },
+    {
+      "severity": "minor",
+      "file": "tools/verify-integrity.mjs",
+      "line": "120-134",
+      "issue": "JSON.parse, for…of on mainEntity, acceptedAnswer.text, and crumbs.itemListElement.at(-1).item throw when the script is invalid JSON, mainEntity or itemListElement is missing or not an array, or acceptedAnswer is missing. The throw rejects page.evaluate, discards results already computed for earlier files, skips the price scan and the six-URL FAQPage check, and skips the integrity-results.json write that sits after the try/finally.",
+      "fix": "Catch per file, push file + the exception message into that file’s errors, and continue. Unwrap a top-level JSON array the same way as @graph. Iterate mainEntity ?? [] and compare crumbs?.itemListElement?.at(-1)?.item so a bad node is a recorded failure.",
+      "slice": 4
+    },
+    {
+      "severity": "nit",
+      "file": "tools/verify-integrity.mjs",
+      "line": "122",
+      "issue": "The strip class is written with literal Unicode format characters and an unescaped hyphen, so the hyphen is a range whose endpoints are not visible in review. A range that runs from U+200B through the General Punctuation block deletes dashes, curly quotes, bullets, and ellipses on both sides before includes(), and those character-only differences then pass as verbatim.",
+      "fix": "Write the class as /[\\u200B-\\u200D\\uFEFF]/g and add \\u2060 only as its own member. Keep a fixture where the page and the JSON-LD differ by an em dash or a curly quote and assert that case fails.",
+      "slice": 4
+    },
+    {
+      "severity": "nit",
+      "file": "tools/verify-integrity.mjs",
+      "line": "131-133",
+      "issue": "nodes.find keeps only the first BreadcrumbList, and the current-page URL is itemListElement.at(-1), i.e. the last array slot. A later list on the same page is ignored. A list whose highest position is not the last element is compared at the wrong URL. The home/404 exemption also skips any breadcrumb those pages do carry.",
+      "fix": "Run the canonical comparison for every BreadcrumbList. Select the ListItem with the greatest position. On index and 404, fail when a BreadcrumbList is present and its current-page item is not the canonical href.",
+      "slice": 4
+    }
+  ],
+  "blocking": 3,
+  "pass": false,
+  "truncated": false,
+  "slices": [
+    {
+      "verdict": "request_changes",
+      "blocking": 1,
+      "pass": false,
+      "index": 1,
+      "files": [
+        "docs/ai-audit/2026-12-08/verification.md",
+        "js/stargo-chat.js"
+      ],
+      "chars": 17148,
+      "sha256": "2af7d9f0e369956c5b211312aa41d6fde01e846e3ce7c207568a85ad927d1d6f",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 7
+    },
+    {
+      "verdict": "approve",
+      "blocking": 0,
+      "pass": true,
+      "index": 2,
+      "files": [
+        "tools/blog.mjs",
+        "tools/chrome.mjs"
+      ],
+      "chars": 13335,
+      "sha256": "14aa33af59614a46fdf3a9cc3f613db171e4cf87284e05109923743f34074142",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 3
+    },
+    {
+      "verdict": "request_changes",
+      "blocking": 2,
+      "pass": false,
+      "index": 3,
+      "files": [
+        "tools/copy.mjs",
+        "tools/make-dist.mjs"
+      ],
+      "chars": 19632,
+      "sha256": "9ca7c6d254d9a6b9e189443d4f15893319327367cb53a832370481e9725d2263",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 6
+    },
+    {
+      "verdict": "approve",
+      "blocking": 0,
+      "pass": true,
+      "index": 4,
+      "files": [
+        "tools/verify-integrity.mjs"
+      ],
+      "chars": 3716,
+      "sha256": "f209e79a52b0c8711e7a58a9f4174e48170f68ceabf61f7e1698b20b653903cb",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 5
+    }
+  ],
+  "demoted": []
+}
