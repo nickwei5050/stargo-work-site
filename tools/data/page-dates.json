@@ -1,12 +1,12 @@
 {
   "about.html": {"date":"2026-12-08","hash":"1e6b151f9df5"},
   "blog.html": {"date":"2026-12-08","hash":"c1d9aeeed9ef"},
-  "capabilities.html": {"date":"2026-12-08","hash":"a02c257df702"},
+  "capabilities.html": {"date":"2026-12-08","hash":"47dd4b72326a"},
   "contact.html": {"date":"2026-12-08","hash":"07a5164b04cc"},
   "download.html": {"date":"2026-12-08","hash":"e5906d54b951"},
   "en/about.html": {"date":"2026-12-08","hash":"069385d95361"},
   "en/blog.html": {"date":"2026-12-08","hash":"408cf9699cf4"},
-  "en/capabilities.html": {"date":"2026-12-08","hash":"4c7628a91705"},
+  "en/capabilities.html": {"date":"2026-12-08","hash":"c74da678b05f"},
   "en/contact.html": {"date":"2026-12-08","hash":"52d991b92ed6"},
   "en/download.html": {"date":"2026-12-08","hash":"73134b6cd86d"},
   "en/enterprise.html": {"date":"2026-12-08","hash":"5a728b5bb7d3"},
@@ -15,7 +15,7 @@
   "en/notices.html": {"date":"2026-12-08","hash":"59e548fe95f3"},
   "en/pricing.html": {"date":"2026-12-08","hash":"71bcfe0777cf"},
   "en/privacy.html": {"date":"2026-12-08","hash":"e96ae7686b2f"},
-  "en/terms.html": {"date":"2026-12-08","hash":"0c97ba57dab9"},
+  "en/terms.html": {"date":"2026-12-08","hash":"80cbdc290ddc"},
   "en/workforce.html": {"date":"2026-12-08","hash":"f1933a66163e"},
   "enterprise.html": {"date":"2026-12-08","hash":"d62496ddd5f1"},
   "index.html": {"date":"2026-12-08","hash":"a168c1f176ef"},
@@ -23,6 +23,6 @@
   "notices.html": {"date":"2026-12-08","hash":"8987edca31b4"},
   "pricing.html": {"date":"2026-12-08","hash":"19b11b91f113"},
   "privacy.html": {"date":"2026-12-08","hash":"c004e7cc1c73"},
-  "terms.html": {"date":"2026-12-08","hash":"cfe32732f52a"},
+  "terms.html": {"date":"2026-12-08","hash":"f3b8809f0031"},
   "workforce.html": {"date":"2026-12-08","hash":"13e236a9b863"}
 }

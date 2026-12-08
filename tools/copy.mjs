@@ -321,6 +321,11 @@ export const HOME_THEATRE = B('一个工作台，管好每天的生意。', 'One
    FAQ, the capabilities FAQ and the article start-with-one-workflow. It starts
    with the answer (2026-12-08, AI audit: the article's old first sentence did
    not); keep it in this one place so the three never drift apart again. */
+/* How prices are set, said once: the terms' 「方案与报价」 section prints it and
+   llms.txt repeats it (2026-12-08). No price on the site (owner, 2026-11-05);
+   the price is in the formal quote; once signed, the contract or order governs. */
+export const PRICE_RULE = B('本站不公开标价，价格写在我们出具的正式报价单里；双方签署合同或订单后，服务范围、价格、续费价格、模型与第三方服务用量以合同或订单为准。', 'The site publishes no prices; prices are given in the formal quote we send. Once both parties sign a contract or order, that contract or order sets the scope of service, price, renewal price and allowance for model and third-party usage.');
+
 export const NO_REPLACE_ANSWER = B('不用一上来全部换掉。STARGO WORK 把你们现有的业务账号和资料接到同一个工作台。哪些系统保留、接入或调整，按你们现在用的软件和权限逐项确认。', 'Not necessarily. STARGO WORK connects your existing accounts and information in one workspace. Which systems you keep, connect or adjust depends on your current software and access permissions.');
 
 /** Mono homepage: [templateString, pair, opts]. Order matters. */
@@ -1288,7 +1293,7 @@ export const CAPABILITIES = {
   faq: [
     [B('它和单独使用一个 AI 聊天窗口有什么区别？', 'How is this different from using a standalone AI chat?'), B('关键看任务有没有接上企业资料、客户历史和业务应用，有没有负责人、审批和结果，聊天只是形式。STARGO WORK 按完整业务流程把这些串起来，答完一段话不等于事情办完。', 'What matters is whether the work connects to enterprise information, customer history and business applications, with an owner, approvals and a result. STARGO WORK organizes all of this around the full business workflow; a text answer alone does not count as finished work.')],
     [B('现有 CRM、ERP、邮箱和网盘都要换掉吗？', 'Must we replace our current CRM, ERP, email and drives?'), NO_REPLACE_ANSWER],
-    [B('所有渠道和功能现在都能直接用吗？', 'Is every channel and feature immediately available?'), B('除爆款结构再创作暂未对客户开放，其余都已上线：按你们的需要开通，接入你们自己的账号和业务数据后，就能直接用。演示和交付时，我们按你的流程逐项验收，不拿“页面能打开”当作整条流程跑通。', 'All but one: viral creative adaptation is not yet open to customers. Everything else is live, enabled as you need it, and works as soon as your own accounts and business data are connected. In demos and at delivery we check each step against your workflow; a page that opens does not count as a working process.')],
+    [B('所有渠道和功能现在都能直接用吗？', 'Is every channel and feature immediately available?'), B('除爆款结构再创作暂未对客户开放，其余都已上线。先按你们的需要开通，再接入你们自己的账号和业务数据，就能用起来。演示和交付时，我们按你的流程逐项验收，不拿“页面能打开”当作整条流程跑通。', 'Viral creative adaptation is not yet open to customers; everything else is live. We first turn on what you need; once your own accounts and business data are connected, it is ready to use. In demos and at delivery we check each step against your workflow; a page that opens does not count as a working process.')],
     [B('企业应该从哪里开始？', 'Where should an enterprise start?'), B('先选一条最重要的业务流程，准备产品、客户、知识和规则，连接授权账号，安排数字员工与审批，再拿实际业务验证效果。跑通后再扩大范围，不必第一天就改造全部部门。', 'Choose one priority workflow. Prepare product, customer, knowledge and policy context, connect authorized accounts, assign roles and approvals, then validate it with real cases. Expand after that first workflow is proven useful.')],
   ],
   moreLabel: B('(想看它跑起来？)', '(Want to see it running?)'),
@@ -1458,15 +1463,15 @@ export const LEGAL = {
   terms: {
     /* 2026-12-08: 「价格与方案」 still spoke of listed reference prices in yuan;
        the site has shown no prices since the owner's decision of 2026-11-05
-       (PRICING), so it now says that prices come in the formal quote. */
+       (PRICING). The section now states PRICE_RULE, which llms.txt repeats. */
     date: B('2026 年 12 月 8 日生效', 'Effective 2026-12-08'),
     h1: B('使用条款', 'Terms of use'),
     body: B(`
 <p>访问或使用 STARGO WORK 官方网站（以下简称“本站”），即表示你接受以下条款。本站由${LEGAL_ENTITY}（中国广西柳州）运营。</p>
 <h4>内容用途</h4>
 <p>本站内容用于介绍 STARGO WORK 产品与服务。页面中的界面图、公司名、人名与数字均为演示数据，用于说明产品工作方式，不构成对任何真实客户或结果的陈述。</p>
-<h4>价格与方案</h4>
-<p>本站介绍的方案用于说明服务范围，本站不公开标价，价格以我们出具的正式报价单为准。实际服务范围、价格、续费价格、模型与第三方服务用量，以双方签署的合同或订单为准。我们可能在不另行通知的情况下调整本站介绍的方案。</p>
+<h4>方案与报价</h4>
+<p>本站介绍的方案用于说明服务范围。${PRICE_RULE.zh}我们可能在不另行通知的情况下调整本站介绍的方案。</p>
 <h4>知识产权</h4>
 <p>STARGO 标识、字标、产品名称（含 STARGO WORK、STARGO OS、Growth OS 等）以及本站的文字、界面图与品牌视觉，均归${LEGAL_ENTITY}所有。未经书面许可，不得复制、改编或用于商业用途。本站使用的第三方模板、库与字体，其许可见“第三方声明”。</p>
 <h4>第三方名称</h4>
@@ -1481,8 +1486,8 @@ export const LEGAL = {
 <p>By accessing or using the STARGO WORK website (“this site”), you accept the terms below. The site is operated by ${LEGAL_ENTITY}, Liuzhou, Guangxi, China.</p>
 <h4>Purpose of the content</h4>
 <p>The site presents the STARGO WORK product and services. Interface images, company names, personal names and figures on these pages are demonstration data that illustrate how the product works; they make no statement about any real customer or result.</p>
-<h4>Plans and prices</h4>
-<p>The plans described here explain the scope of service. The site publishes no prices; prices are set in the formal quote we send. The actual scope of service, price, renewal price and allowance for model and third-party usage are set by the contract or order signed by both parties. The plans described on this site may change without notice.</p>
+<h4>Plans and quotes</h4>
+<p>The plans described here explain the scope of service. ${PRICE_RULE.en} The plans described on this site may change without notice.</p>
 <h4>Intellectual property</h4>
 <p>The STARGO mark, wordmark and product names (including STARGO WORK, STARGO OS and Growth OS), together with the text, interface images and brand visuals on this site, belong to ${LEGAL_ENTITY}. They may not be copied, adapted or used commercially without written permission. Third-party templates, libraries and fonts used by the site are licensed as described on the Notices page.</p>
 <h4>Third-party names</h4>

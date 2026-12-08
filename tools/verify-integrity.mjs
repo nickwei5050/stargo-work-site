@@ -112,8 +112,9 @@ try {
     results.push({name:lang+'pricing accessibility',pass:audit.violations.length===0,errors:audit.violations}); console.log(audit.violations.length?'FAIL':'PASS',lang+'pricing accessibility',audit.violations.map(v=>v.id));
   }
   /* Structured data says what the page says (2026-12-08, AI audit). Every FAQPage question and answer is
-     printed on its page, word for word; no page offers a price (the site publishes none since 2026-11-05);
-     every page but the homepage and 404 names its place with a BreadcrumbList that ends at its canonical URL.
+     printed on its page, word for word; no page offers a price, as a field or in words (the site publishes
+     none since 2026-11-05); every page but the homepage and 404 names its place with a BreadcrumbList that
+     starts at the home page of its language and ends at its canonical URL.
      A page whose structured data cannot be read is a failure of that page, and the other pages are still checked. */
   {
     const ld = await p.evaluate(sources => {
@@ -123,14 +124,18 @@ try {
       const types = n => [].concat(n?.['@type'] ?? []);
       const PRICE_TYPES = ['Offer', 'AggregateOffer', 'PriceSpecification', 'UnitPriceSpecification', 'CompoundPriceSpecification'];
       const PRICE_KEYS = new Set(['offers', 'price', 'lowPrice', 'highPrice', 'priceCurrency', 'priceSpecification', 'priceRange', 'minPrice', 'maxPrice']);
+      // A price written as words counts too: a currency name or sign next to a number, or a number of yuan.
+      const PRICE_TEXT = /\b(CNY|RMB|USD|EUR)\b|人民币|美元|US\$|[¥￥€£$]\s?\d|\d\s?(元|万元|块钱)/i;
       const priceHits = (v, out = []) => {
         if (Array.isArray(v)) v.forEach(x => priceHits(x, out));
         else if (v && typeof v === 'object') {
           for (const t of types(v)) if (PRICE_TYPES.includes(t)) out.push('@type ' + t);
           for (const [k, x] of Object.entries(v)) { if (PRICE_KEYS.has(k)) out.push(k); priceHits(x, out); }
-        }
+        } else if (typeof v === 'string') { const m = v.match(PRICE_TEXT); if (m) out.push('text "' + m[0] + '"'); }
         return out;
       };
+      const list = v => (v == null ? [] : [].concat(v));
+      const url = it => [it?.item, it?.item?.['@id'], it?.item?.url, it?.url].find(x => typeof x === 'string' && x);
       return sources.map(([file, h]) => {
         const errors = []; let faq = 0;
         try {
@@ -140,11 +145,13 @@ try {
           const text = norm(d.body ? d.body.textContent : '');
           const canonical = d.querySelector('link[rel="canonical"]')?.getAttribute('href');
           for (const n of nodes.filter(n => types(n).includes('FAQPage'))) {
-            const qs = Array.isArray(n.mainEntity) ? n.mainEntity : [];
+            const qs = list(n.mainEntity);
             if (!qs.length) errors.push('FAQPage without questions');
             for (const q of qs) {
               faq++;
-              const name = norm(q?.name), answer = norm(q?.acceptedAnswer?.text);
+              const answers = list(q?.acceptedAnswer);
+              if (answers.length !== 1) errors.push('FAQPage question without exactly one accepted answer: ' + (norm(q?.name) || '(empty)'));
+              const name = norm(q?.name), answer = norm(answers[0]?.text);
               if (!name || !text.includes(name)) errors.push('FAQPage question empty or not on the page: ' + (name || '(empty)'));
               if (!answer || !text.includes(answer)) errors.push('FAQPage answer empty or not on the page: ' + (answer.slice(0, 40) || '(empty)'));
             }
@@ -153,11 +160,18 @@ try {
           if (prices.length) errors.push('structured data names a price: ' + prices.join(', '));
           const lists = nodes.filter(n => types(n).includes('BreadcrumbList'));
           if (!/^(en\/)?(index|404)\.html$/.test(file) && !lists.length) errors.push('no BreadcrumbList');
+          // Home of this page's language: https://stargowork.com/ or https://stargowork.com/en/.
+          const home = canonical ? new URL(file.startsWith('en/') ? '/en/' : '/', canonical).href : null;
           for (const l of lists) {
-            const items = Array.isArray(l.itemListElement) ? l.itemListElement : [];
-            const last = items.reduce((m, it) => (!m || Number(it?.position) > Number(m.position) ? it : m), null);
-            const item = typeof last?.item === 'string' ? last.item : last?.item?.['@id'];
-            if (!item || item !== canonical) errors.push('BreadcrumbList does not end at ' + canonical);
+            const items = list(l.itemListElement);
+            const pos = items.map(it => it?.position);
+            if (items.length < 2) errors.push('BreadcrumbList has fewer than two items');
+            else if (!pos.every(x => Number.isInteger(x) && x > 0) || new Set(pos).size !== pos.length) errors.push('BreadcrumbList positions are not distinct whole numbers');
+            else {
+              const sorted = [...items].sort((a, b) => a.position - b.position);
+              if (url(sorted[0]) !== home) errors.push('BreadcrumbList does not start at ' + home);
+              if (url(sorted[sorted.length - 1]) !== canonical) errors.push('BreadcrumbList does not end at ' + canonical);
+            }
           }
         } catch (e) { errors.push('structured data unreadable: ' + e.message); }
         return { file, errors, faq };

@@ -19,7 +19,7 @@
  */
 import { mkdirSync, copyFileSync, readdirSync, readFileSync, writeFileSync, unlinkSync, rmdirSync, chmodSync, existsSync } from 'node:fs';
 import { versionCss } from './asset-version.mjs';
-import { SITE_URL, META, NAV, MORE, SECONDARY, WORKFORCE_ROLE_GROUPS, CONTACT_INFO, LEGAL_ENTITY, PARENT_LINE } from './copy.mjs';
+import { SITE_URL, META, NAV, MORE, SECONDARY, WORKFORCE_ROLE_GROUPS, CONTACT_INFO, LEGAL_ENTITY, PARENT_LINE, PRICE_RULE } from './copy.mjs';
 import { SITE_PAGES, cleanUrl } from './chrome.mjs';
 import { POSTS, postPath } from './blog.mjs';
 import { readPageDates, pageDateFor } from './page-dates.mjs';
@@ -158,8 +158,24 @@ writeFileSync(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\nS
   const pageLine = (lang, page) => `- [${pageName(lang, page)}](${cleanUrl(lang, page)}): ${META[page].description[lang]}`;
   const main = [...NAV, ...MORE].map((n) => n.href);
   const postLine = (lang, p) => `- [${p.title[lang]}](${cleanUrl(lang, postPath(p))}): ${p.description[lang]}`;
-  // The footer's 「由星启出海开发」 line as plain text: its link becomes the address it opens.
-  const parentLine = (lang) => PARENT_LINE[lang].replace(/<a\b[^>]*\bhref="([^"]+)"[^>]*>[^<]*<\/a>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().replace(/[.。]$/, '');
+  // The footer's 「由星启出海开发」 line as plain text. A link whose text is just its
+  // address (stargogrowth.com) becomes the full address; any other link keeps its
+  // text with the address after it. If tags, entities or an address would be lost,
+  // the build stops instead of publishing a broken line.
+  const parentLine = (lang) => {
+    const src = PARENT_LINE[lang];
+    const hrefs = [...src.matchAll(/\bhref\s*=\s*["']([^"']+)["']/g)].map((m) => m[1]);
+    const out = src
+      .replace(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/g, (_, href, inner) => {
+        const text = inner.replace(/<[^>]+>/g, '').trim();
+        return !text || href.replace(/^https?:\/\//, '').replace(/\/$/, '') === text ? href : `${text} (${href})`;
+      })
+      .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().replace(/[.。]$/, '');
+    if (/[<>]|&[a-z0-9#]+;/i.test(out) || !hrefs.length || hrefs.some((h) => !out.includes(h))) {
+      throw new Error(`make-dist: PARENT_LINE.${lang} did not become plain text with its link: ${out}`);
+    }
+    return out;
+  };
   const llms = [
     '# STARGO WORK',
     '',
@@ -203,19 +219,19 @@ writeFileSync(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\nS
     // Who runs the product and how to reach them (2026-12-08, AI audit: the
     // assistants could not say who stands behind it). Only what every page's
     // footer, the contact page and the terms already print: CONTACT_INFO,
-    // LEGAL_ENTITY, PARENT_LINE (its link written out as the URL), and the
-    // terms' own sentence on prices.
+    // LEGAL_ENTITY, PARENT_LINE (its link written out as the URL), and
+    // PRICE_RULE, the sentence the terms print on prices.
     '## Company and contact',
     '',
     `- Operator: ${LEGAL_ENTITY}, ${CONTACT_INFO.address.en}. ${parentLine('en')}.`,
     `- Email ${CONTACT_INFO.email}; phone ${CONTACT_INFO.phone}; WhatsApp ${CONTACT_INFO.whatsapp}; WeChat ${CONTACT_INFO.wechat}. Contact page: ${cleanUrl('en', 'contact.html')}`,
-    `- The site publishes no prices; prices are set in the formal quote we send (${cleanUrl('en', 'pricing.html')}).`,
+    `- ${PRICE_RULE.en} Plans and their scope of service: ${cleanUrl('en', 'pricing.html')}`,
     '',
     '## 公司与联系方式',
     '',
     `- 运营主体：${LEGAL_ENTITY}，${CONTACT_INFO.address.zh}。${parentLine('zh')}。`,
     `- 邮箱 ${CONTACT_INFO.email}；电话 ${CONTACT_INFO.phone}；WhatsApp ${CONTACT_INFO.whatsapp}；微信 ${CONTACT_INFO.wechat}。联系页面：${cleanUrl('zh', 'contact.html')}`,
-    `- 本站不公开标价，价格以我们出具的正式报价单为准（${cleanUrl('zh', 'pricing.html')}）。`,
+    `- ${PRICE_RULE.zh}方案和服务范围：${cleanUrl('zh', 'pricing.html')}`,
     '',
     '## Pages',
     '',
