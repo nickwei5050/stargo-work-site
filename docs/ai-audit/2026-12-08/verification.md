@@ -15,28 +15,29 @@
 | 提交 | 改了什么 |
 | --- | --- |
 | 3e89501 | 隐私政策、使用条款按现状改写（邮件投递、客服会话、AI 助手都已在用；本站不公开标价）；首页翻卡提示不再说「首年价格」；能力页 FAQ 和两篇博客跟首页同一口径（爆款结构再创作暂未开放、渠道收发靠接自己的账号、答案先行） |
-| f773bed | 结构化数据：首页 `SoftwareApplication` 去掉 CNY 10,000–40,000 的 `offers`；首页、定价页、能力页（中英）加 `FAQPage`，问答逐字取自页面；除首页和 404 外的内页加两级 `BreadcrumbList`；`verify-integrity` 加一条检查，问答必须在页面上逐字可见、结构化数据里不许出现价格、内页面包屑必须落在本页 canonical |
+| f773bed | 结构化数据：首页 `SoftwareApplication` 去掉 CNY 10,000–40,000 的 `offers`；首页、定价页、能力页（中英）加 `FAQPage`，问答逐字取自页面；除首页和 404 外的内页加两级 `BreadcrumbList`；`verify-integrity` 加一条检查，问答必须逐字出现在页面 HTML 的文字里（折叠面板里收起的答案也算，所以这不等于屏幕上可见）、结构化数据里不许出现价格、内页面包屑必须落在本页 canonical |
 | a71256c | 英文「Chat with us」按钮的无障碍名称改成和可见文字一致（原来是 "Open chat"） |
 | 7397eba | `llms.txt` 加「Company and contact / 公司与联系方式」：运营主体、所在城市、与星启出海的关系、邮箱、电话、WhatsApp、微信、联系页，以及「本站不公开标价」。WhatsApp 号码每页页脚都印着（`tools/copy.mjs` 页脚替换里的 `stargo-wa-num`，取 `CONTACT_INFO.whatsapp`），条款和隐私政策的联系句也有 |
 | a4cfdab | 重新构建 42 个页面，`page-dates` 把内容有变化的 26 页记成 2026-12-08（`npm run build`） |
-| e7b9040 | 交叉审核第 1 轮的修改：隐私政策「不向第三方共享」的例外补上生成在线咨询回复的 AI 模型服务和用于访问统计的 Google（原句见第 1 条），英文投递失败那句改顺；`llms.txt` 的价格句改用条款原句、WhatsApp 用自己的字段、星启出海那句保留链接地址；首页 FAQPage 按四个题目逐个取答案；「要换掉 CRM 吗」的答案三处共用一个常量；`verify-integrity` 新检查改成逐页容错、查全价格写法、拒绝空问答、检查每个面包屑；重新构建（只有中英文隐私页变了） |
-| 5bbe68f | 交叉审核第 2 轮的修改：条款「方案与报价」中英文改成一个顺序（本站不标价 → 价格写在正式报价单里 → 签约后以合同或订单为准），这句抽成共用常量 `PRICE_RULE`，`llms.txt` 直接用它；条款小标题改为「方案与报价」/ "Plans and quotes"；能力页「都能直接用吗」改成先开通、再接入账号和数据；`llms.txt` 里星启出海那句转换出错就构建失败；结构化数据检查补上文字里的价格、面包屑的首项和项数、单个对象；重新构建（只有中英文条款页和能力页变了） |
-| d7af460 和本表所在提交 | 本文档按两轮审核意见更正（第 1、14、40、50、51、59、61 条，线上抽查范围，GEO 结论），并提交审核记录和逐条处理 |
+| e7b9040 | 交叉审核第 1 轮的修改：隐私政策「不向第三方共享」的例外补上生成在线咨询回复的 AI 模型服务和用于访问统计的 Google（原句见第 1 条），英文投递失败那句改顺；`llms.txt` 的价格句改用条款原句、WhatsApp 用自己的字段、星启出海那句把链接写成完整网址（第 2 轮又改了，见 5bbe68f）；首页 FAQPage 按四个题目逐个取答案；「要换掉 CRM 吗」的答案三处共用一个常量；`verify-integrity` 新检查改成逐页容错、查全价格写法、拒绝空问答、检查每个面包屑；重新构建（只有中英文隐私页变了） |
+| 5bbe68f | 交叉审核第 2 轮的修改：条款「方案与报价」中英文改成一个顺序（本站不标价 → 价格写在正式报价单里 → 签约后以合同或订单为准），这句抽成共用常量 `PRICE_RULE`，`llms.txt` 直接用它；条款小标题改为「方案与报价」/ "Plans and quotes"；能力页「都能直接用吗」改成先开通、再接入账号和数据；`llms.txt` 的价格句直接用 `PRICE_RULE`，定价页网址另起一句「方案和服务范围：网址」；星启出海那句：链接文字就是网址时写完整网址，否则保留文字再附网址，转换后还剩标签、实体或丢了网址就构建失败；结构化数据检查补上文字里的价格、面包屑的首项和项数、单个对象；重新构建（只有中英文条款页和能力页变了） |
+| 5bf4b98 | 交叉审核第 3 轮的修改：`PRICE_RULE` 英文和中文逐项对齐（"the formal quote we issue"、"usage of models and third-party services"）；能力页「都能直接用吗」先直接回答「不是马上都能用」，例外放进同一句，中英文主语一致；结构化数据检查：价格只认带金额的写法（单提币种、「元旦」不算，`CNY10000`、`10,000 yuan` 算），外层包装也查价格，`@graph` 多层展开，问答必须在同一个 FAQ 条目里，面包屑必须编号 1 到 n、每一项都是本站地址；32 个手写用例放进仓库（`tools/structured-data-fixtures.mjs`），`verify:integrity` 每次都跑；`llms.txt` 星启出海那句的网址按出现次数逐个核对；重新构建（只有中英文能力页和英文条款页变了，中文价格句没变） |
+| d7af460、ec4b3f9 和本表所在提交 | 本文档按三轮审核意见更正（第 1、4、6、10、14、40、50、51、58、59、61 条，线上抽查范围，GEO 结论，交接清单），并提交审核记录和逐条处理 |
 
 ## 逐条核实表
 
 | # | 发现（一句话） | 哪几家提出 | 判定 | 证据（文件:行 或 页面原文） | 处理（已修＋commit / 不修的原因 / 需要谁提供什么） |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 隐私政策还写「邮件服务配置完成后，通过 Resend 投递」「接入 AI 助手后」「Once live chat is enabled」，像没上线 | C22、C36，G21、G24 | 真 | 改前 `tools/copy.mjs`（`origin/main` 第 1411、1430 行）原文如此，DeepSeek 这个名字原文就有（「接入 AI 助手后……交给 AI 模型服务（DeepSeek）」）。现状的依据是运维记录，不是本仓库的代码：Resend 投递 2026-11-10 起在用、已送达；2026-11-24 演练，表单进客服会话、在线咨询的 AI 机器人回复都通过；客服机器人用的模型是 DeepSeek。本仓库里能看到的只有 `functions/api/contact.js`（没配 Resend 就返回 503）和 `js/stargo-chat.js` 里已填的网站令牌 | 已修 3e89501、e7b9040：改成现状陈述；共享那句现在是「我们不出售你的信息；除完成托管、投递所需的服务商、下文所述为在线咨询生成回复的 AI 模型服务、上文所述用于访问统计的 Google 和法律要求外，不向第三方共享。」英文同义。补上的是 AI 模型服务和 Google 访问统计两项；托管（Cloudflare）和投递（Resend）同段前文已点名，属于「托管、投递所需的服务商」；客服系统是我们自己部署的，不是第三方。各服务商在哪里处理数据，要法务确认后再写（见「需要 Scott 决定或客户提供」第 7 项）；生效日期改为 2026-12-08（`tools/copy.mjs` LEGAL.privacy） |
+| 1 | 隐私政策还写「邮件服务配置完成后，通过 Resend 投递」「接入 AI 助手后」「Once live chat is enabled」，像没上线 | C22、C36，G21、G24 | 真 | 改前 `tools/copy.mjs`（`origin/main` 第 1411、1430 行）原文如此，DeepSeek 这个名字原文就有（「接入 AI 助手后……交给 AI 模型服务（DeepSeek）」）。现状的依据是运维记录，不是本仓库的代码：Resend 投递 2026-11-10 起在用、已送达；2026-11-24 演练，表单进客服会话、在线咨询的 AI 机器人回复都通过；客服机器人用的模型是 DeepSeek。本仓库里能看到的只有 `functions/api/contact.js`（没配 Resend 就返回 503）和 `js/stargo-chat.js` 里已填的网站令牌 | 已修 3e89501、e7b9040：改成现状陈述；共享那句现在是「我们不出售你的信息；除完成托管、投递所需的服务商、下文所述为在线咨询生成回复的 AI 模型服务、上文所述用于访问统计的 Google 和法律要求外，不向第三方共享。」英文同义。补上的是 AI 模型服务和 Google 访问统计两项；托管（Cloudflare）和投递（Resend）同段前文已点名，属于「托管、投递所需的服务商」；客服系统隐私政策原文就称「我们的客服系统 chat.stargogrowth.com（基于 Chatwoot）」，本线程沿用；它和运营主体是不是同一法律主体，本线程没有合同依据，交法务确认（见「需要 Scott 决定或客户提供」第 7 项）。各服务商在哪里处理数据，要法务确认后再写（见「需要 Scott 决定或客户提供」第 7 项）；生效日期改为 2026-12-08（`tools/copy.mjs` LEGAL.privacy） |
 | 2 | 隐私政策「可随时。」是半句话 | C23 | 假 | `privacy.html`：「可随时`<a id="cookie-settings">`更改 Cookie 选择`</a>`。」抓取工具把链接文字丢了 | 不修 |
 | 3 | 首页翻卡提示「看首年价格和服务范围」，翻过来却是「联系报价」 | C21 | 真 | 改前 `tools/copy.mjs` PHONE_FX.flipHint 原文如此；业主 2026-11-05 定全站不标价 | 已修 3e89501：「轻点卡片翻面，看方案内容和服务范围」/ "Tap a card for plan details and scope"（`tools/copy.mjs:313`） |
-| 4 | 使用条款写「列出的方案是公开参考价，以人民币计」，英文 "prices in Chinese yuan" | G11、G29，C（多语言表「使用条款明确说明以人民币计价」） | 真 | 改前 `tools/copy.mjs` LEGAL.terms 「价格与方案」段原文如此，和定价页「联系报价」矛盾 | 已修 3e89501、5bbe68f：「本站不公开标价，价格写在我们出具的正式报价单里；双方签署合同或订单后……以合同或订单为准」（`tools/copy.mjs:327` 的 `PRICE_RULE`，条款 `:1474` 引用）；生效日期改为 2026-12-08 |
+| 4 | 使用条款写「列出的方案是公开参考价，以人民币计」，英文 "prices in Chinese yuan" | G11、G29，C（多语言表「使用条款明确说明以人民币计价」） | 真 | 改前 `tools/copy.mjs` LEGAL.terms 「价格与方案」段原文如此，和定价页「联系报价」矛盾 | 已修 3e89501、5bbe68f、5bf4b98：条款「方案与报价」现在是 「本站不公开标价，价格写在我们出具的正式报价单里；双方签署合同或订单后，服务范围、价格、续费价格、模型与第三方服务用量以合同或订单为准。」 / "The site publishes no prices; prices are given in the formal quote we issue. Once both parties sign a contract or order, that contract or order governs the scope of service, price, renewal price, and usage of models and third-party services."（`tools/copy.mjs:324` 的 `PRICE_RULE`，条款 `:1474` 起那段引用；`llms.txt` 原样重复这句，定价页网址另起一句）；生效日期改为 2026-12-08 |
 | 5 | 首页结构化数据还带 `offers` CNY 10,000–40,000，页面上却不标价 | 我们自己核价格时发现（起因 G11、K1-6） | 真 | 改前 `tools/chrome.mjs` head() 的 `SoftwareApplication.offers`（`AggregateOffer` 10000–40000 CNY），来自 9 月价目表 | 已修 f773bed：去掉 `offers`（`tools/chrome.mjs:289`）；新检查禁止结构化数据里出现 `offers/price/lowPrice/highPrice` |
-| 6 | 能力页 FAQ 说「都已上线」，同页 M16-03 又说爆款结构再创作没开放；首页说列出的平台不代表都能收发 | C35 | 真 | 改前 `tools/copy.mjs` CAPABILITIES.faq 第 3 问原文「都已上线」 | 已修 3e89501、5bbe68f：「除爆款结构再创作暂未对客户开放，其余都已上线。先按你们的需要开通，再接入你们自己的账号和业务数据，就能用起来。」（`tools/copy.mjs:1296`） |
+| 6 | 能力页 FAQ 说「都已上线」，同页 M16-03 又说爆款结构再创作没开放；首页说列出的平台不代表都能收发 | C35 | 真 | 改前 `tools/copy.mjs` CAPABILITIES.faq 第 3 问原文「都已上线」 | 已修 3e89501、5bbe68f、5bf4b98：「不是马上都能用。爆款结构再创作暂未对客户开放；其余功能都已上线，我们先按你们的需要开通，再接入你们自己的账号和业务数据，这些功能就能用起来。」/ "Not straight away. Viral creative adaptation is not yet open to customers; every other feature is live, and once we turn on what you need and your own accounts and business data are connected, those features are ready to use."（`tools/copy.mjs:1297`） |
 | 7 | 博客《STARGO WORK 图解》写「各渠道消息收发和业务交接都已上线」，比首页说得宽 | C15 | 部分 | 改前 `tools/blog.mjs` guide-sales 一行原文如此；首页和 llms.txt 的说法是「连上企业自己的账号就能用」，两处不矛盾但口径不同 | 已修 3e89501：改成「工作台已上线；各渠道收发和业务交接，连上你们自己的账号就能用」（`tools/blog.mjs:466`），文章 `modified` 记 2026-12-08 |
-| 8 | 博客 FAQ「要换掉现有 CRM、ERP 吗」首句 "A complete replacement should not be assumed." 绕弯，不是答案先行 | G12 | 真 | 改前 `tools/blog.mjs` start-with-one-workflow 的 FAQ 原文如此；能力页同一问也是这句 | 已修 3e89501、e7b9040：两处都换成首页 FAQ 的现成答案「不用一上来全部换掉。STARGO WORK 把你们现有的业务账号和资料接到同一个工作台……」（共用 `tools/copy.mjs:329` 的 `NO_REPLACE_ANSWER`，用在 `tools/copy.mjs:1295`、`tools/blog.mjs:742`），没加新事实 |
+| 8 | 博客 FAQ「要换掉现有 CRM、ERP 吗」首句 "A complete replacement should not be assumed." 绕弯，不是答案先行 | G12 | 真 | 改前 `tools/blog.mjs` start-with-one-workflow 的 FAQ 原文如此；能力页同一问也是这句 | 已修 3e89501、e7b9040：两处都换成首页 FAQ 的现成答案「不用一上来全部换掉。STARGO WORK 把你们现有的业务账号和资料接到同一个工作台……」（共用 `tools/copy.mjs:330` 的 `NO_REPLACE_ANSWER`，用在 `tools/copy.mjs:1296`、`tools/blog.mjs:742`），没加新事实 |
 | 9 | 首页只有 Organization，没有 FAQPage；8 个页面有问答没有 FAQPage | K1-9，深度体检（参考） | 部分 | 首页原来有 Organization、WebSite、WebPage、SoftwareApplication，不是「只有 Organization」；FAQPage 确实没有。深度体检点的 `/download` 其实没有问答，只有折叠的「SHA-256 校验值」 | 已修 f773bed、e7b9040：首页 4 问、定价页 10 问、能力页 4 问（中英）加 `FAQPage`，从 `HOME_MONO`、`PRICING.faq`、`CAPABILITIES.faq` 取同一份文字（`tools/chrome.mjs:241–264`、`:297`）；下载页不加 |
-| 10 | 12 个内页没有 BreadcrumbList | 深度体检 | 真 | 改前只有博客文章有三级面包屑 | 已修 f773bed：其余内页加「首页 › 本页」两级（`tools/chrome.mjs:301–308`），首页和 404 不加 |
+| 10 | 12 个内页没有 BreadcrumbList | 深度体检 | 真 | 改前只有博客文章有三级面包屑。深度体检按一种语言数是 12 个内页，中英合计 24 个网址 | 已修 f773bed：这 24 个网址加「首页 › 本页」两级（`tools/chrome.mjs:301–308`），首页和 404 不加，文章原有的三级不动 |
 | 11 | Organization 没有 `sameAs` | 深度体检 | 真 | `tools/chrome.mjs:279` 注释：故意不写，工厂域名不是本组织的主页 | 不修：要 Scott 给 STARGO WORK 自己的官方主页（领英、公众号等），没有就不写 |
 | 12 | 标题太长（首页标题、13 篇博客页） | K1-8，深度体检 | 真 | 中文后缀「｜Stargo Work星贸智能AI外贸操作系统」 | 不修：后缀是业主 2026-10-21 定的品牌名写法；要改请 Scott 说 |
 | 13 | 英文标题分隔符混用 "- Stargo Work" 和 "— Stargo Work" | G5 | 假 | 构建里英文 14 个页面和 7 篇文章，除首页外全部以 " — Stargo Work" 结尾，没有短横线 | 不修 |
@@ -84,7 +85,7 @@
 | 55 | 官网代码仓库在 GitHub 上是公开的 | G42（后半） | 真 | 仓库可见性为 public | 需要 Scott 决定 |
 | 56 | 关于页品牌歌词「STARGO WORK 点亮天际」「Find the buyers, make the flow」像歌词、不像事实 | K1-13，K2-1 | 真（原文如此） | 关于页原文 | 不修：业主的品牌歌，要改请 Scott 说 |
 | 57 | 性能：脚本重、LCP 慢、手机 44 分、未用 CSS/JS、图片可压缩、Lenis/Lottie/5 套字体 | 深度体检（高 6 条、中、低），G39 | 无法核实 | 本线程没复测 Lighthouse；`app.fused.js` 等是一年缓存的带 `?v=` 资源 | 不修：交性能专项线程 |
-| 58 | 24 个页面标题层级跳级（H2 后直接 H4） | 深度体检（低） | 无法核实 | 本线程没逐页核 | 交给模板清理线程 |
+| 58 | 24 个页面标题层级跳级（H2 后直接 H4） | 深度体检（低） | 无法核实 | 本线程没逐页核，「24 个」是深度体检的数字 | 交给模板清理线程先逐页复核 |
 | 59 | 手机首屏文字被裁切 | K2-12 | 假（只针对首页） | 本机 390×900 截中英首页首屏：五行要点、定位句、「预约企业演示」按钮都完整，没有裁切。K2-12 没说是哪一页，其他页面这次没截，结论只到首页首屏为止 | 不修 |
 | 60 | GSAP 免费许可能否用于付费产品界面 | G37 | 无法核实 | 声明页写的是官网用 GSAP；产品是否也用、用哪种许可，本仓库看不到 | 请 Scott 确认产品端的授权 |
 | 61 | `llms.txt` 只讲产品，没写公司是谁、怎么联系 | 我们自己发现（起因 K1-4、G6：AI 说实体信息太少） | 真 | 改前 `tools/make-dist.mjs` 的 llms.txt 没有公司段落 | 已修 7397eba、e7b9040、5bbe68f：只用页脚、联系页和条款已经印出来的信息：`LEGAL_ENTITY`、`CONTACT_INFO`（邮箱、电话、WhatsApp、微信都在页脚）、`PARENT_LINE`（页脚那句，链接写成网址）、`PRICE_RULE`（条款「方案与报价」那句）（`tools/make-dist.mjs` 的「Company and contact」段） |
@@ -108,9 +109,9 @@
 4. **真实录屏**（第 25 条）：替换首页的模板动画。
 5. **商务条款**（第 27、28、33 条）：AI 积分消耗口径、实施周期、付款和续费规则、集成清单、回复时限。价格本身按 2026-11-05 的决定不公开。
 6. **证书**（第 30 条）：Windows 代码签名和 Apple 公证。
-7. **法务**（第 31、32、51 条）：产品数据政策、DPA、跨境传输和法律依据、广告法用语。
+7. **法务**（第 31、32、51 条）：产品数据政策、DPA、跨境传输和法律依据、广告法用语；隐私政策里各服务商（Cloudflare、Resend、DeepSeek、Google）在哪里处理数据；在线咨询系统 chat.stargogrowth.com（隐私政策原文称「我们的客服系统」）由谁运营、和运营主体是不是同一法律主体。
 8. **内容计划**（第 36、37、38 条）：独立产品页、集成页、行业页、FAQ 页、作者署名、要不要公开完整岗位目录。
-9. **站点设置**（第 47–50、52、55 条）：jQuery 升级、HSTS/CSP、Turnstile、GTM 在国内的替代、ICP、仓库是否转私有。
+9. **站点设置**（第 47–50、52、55 条）：jQuery 升级、HSTS/CSP、Turnstile、统计方案（GTM 在中国大陆能不能打开，本线程没测过）、ICP、仓库是否转私有。
 10. **Search Console**（第 53 条）：看一下中文内页的收录和抓取状态。
 11. **子域名**（第 54 条）：产品线程给 `erp.`、`kr-api.` 的 `/__stargo/*` 页面加 `noindex`。
 
@@ -121,8 +122,8 @@ PR #59（「删除模板痕迹和「示意」类不确定标注」）已经覆�
 - 首页导览大图 `.sg-tour-pic` 的无障碍名称是整段说明，和图里可见文字对不上（第 16 条后半）；PR #59 改了 `tools/product-tour.mjs`，本分支没碰这个文件。
 - 模拟界面要不要整体 `aria-hidden` 或放进 `<figure>`（第 45 条）。
 - 智能层页脚大字 "STARGO"（第 46 条）。
-- 24 个页面标题层级跳级（第 58 条）。
-- 能力页「聊聊你的流程」按钮 `.cn-cta-button`、关于和定价页轮播箭头 `.cn-left-arrow/.cn-right-arrow` 也报名称不一致：名称是「聊聊你的流程」，可见文字是它的跑马灯重复（「聊聊你的流程 • …」），axe 把重复的部分算进去了，不用改。
+- 深度体检说 24 个页面标题层级跳级（第 58 条，本线程没逐页核，请先复核）。
+- 能力页「聊聊你的流程」按钮 `.cn-cta-button`、关于和定价页轮播箭头 `.cn-left-arrow/.cn-right-arrow` 也报名称不一致：按钮的名称是「聊聊你的流程」，可见文字是它的跑马灯重复（「聊聊你的流程 • …」），axe 把重复的部分也算进可见文字。本线程判断是跑马灯造成的，但两个箭头的名称和可见文字没有逐个记录，请模板清理线程复核；可以把重复的跑马灯段设成 `aria-hidden`，让名称和可见文字一致。
 
 两个 PR 都改了 `tools/copy.mjs`、`tools/blog.mjs`、`tools/verify-integrity.mjs`、`tools/make-dist.mjs`、`tools/data/page-dates.json` 和几乎所有构建页面。后合并的那个需要先合并 `main`，再跑一次 `npm run build` 提交结果；改的段落不重叠。
 
@@ -158,9 +159,10 @@ PR #59（「删除模板痕迹和「示意」类不确定标注」）已经覆�
   - `verify:editorial`：60/60 个响应式场景通过。`assert-verified` 通过。
   - `verify:interactions`：一共跑了四次，第一次 2 条失败、第二次 30/30、第三次 1 条失败、交叉审核修改后第四次 30/30。失败的都是同一个计时断言「home opening: a click after a late skip is not swallowed — the skip was handled late」，当时本机负载 40–67（别的会话在跑）。本分支没改首页开场动画的代码，判断是负载下的偶发；以 PR 上的 CI 结果为准。
   - 交叉审核第 1 轮修改后，上面这些全部重跑一遍，结果相同；构建只改了中英文隐私页，首页、能力页、文章页一字不变（共用常量和新的首页 FAQ 取法不改输出）。
-  - 新检查的夹具测试：把 `verify-integrity` 里这段函数原文拿出来跑手写页面（破折号对短横线、弯引号对直引号、空问答、嵌套报价、坏 JSON、乱序 position、第二个面包屑指错、首页有错的面包屑等），第 1 轮后 12 个、第 2 轮后 22 个（加了文字里的价格、单项面包屑、没有首页的面包屑、缺 position、单个对象、两个答案、英文页首项等），都按预期报错或通过。用例清单在 `docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r2-response.md` 末尾。
+  - 新检查的夹具测试：把 `verify-integrity` 里这段函数原文拿出来跑手写页面（破折号对短横线、弯引号对直引号、空问答、嵌套报价、坏 JSON、乱序 position、第二个面包屑指错、首页有错的面包屑等），第 1 轮后 12 个、第 2 轮后 22 个（加了文字里的价格、单项面包屑、没有首页的面包屑、缺 position、单个对象、两个答案、英文页首项等），都按预期报错或通过。第 3 轮把用例放进仓库（`tools/structured-data-fixtures.mjs`，32 个），`verify:integrity` 每次都跑。
   - 交叉审核第 2 轮修改后又全部重跑：构建只改了中英文条款页和能力页（4 页）；`make-dist`、`check:slots`、`check:dates`、`check:google-tag`、`verify:site`（42 页 0 错误）、`verify:integrity`（全过，含加严后的结构化数据检查）、`verify:editorial` 60/60 都通过；`verify:interactions` 两次都是 29/30，还是首页开场那条计时断言（负载 46–62）；本轮没改首页。
-  - PR 上的 CI（本机 runner，和上面这些检查是同一台机器、同样的负载）：738ed97 那次是 `verify-site` 截图等了 30 秒超时，d7af460 那次是首页开场同一条计时断言。两次都在「提交的页面等于全新构建」之后的验证步骤才失败，构建复现本身没报错。
+  - PR 上的 CI（本机 runner，和上面这些检查是同一台机器、同样的负载）：738ed97 那次是 `verify-site` 截图等了 30 秒超时，d7af460 那次是首页开场同一条计时断言。两次都在「提交的页面等于全新构建」之后的验证步骤才失败，构建复现本身没报错。ec4b3f9（含第 2 轮修改）那次 CI 全部通过（run 48113622915，包括 `verify:interactions`）。
+  - 交叉审核第 3 轮修改后又全部重跑（负载约 24–39）：构建只改了中英文能力页和英文条款页（3 页）；`make-dist`、三个 `check:*`、`verify:site`（42 页 0 错误）、`verify:integrity`（全过，含 32 个手写用例）、`verify:interactions` 30/30、`verify:editorial` 60/60、`assert-verified` 都通过。
 - **axe 复测**（1440 和 390 宽）：英文页的在线咨询按钮不再报 `label-content-name-mismatch`；首页还剩导览大图一条，交模板清理线程（第 16 条）。
 - **结构化数据抽查**（构建出的页面）：首页 0 个 `offers`、4 问；定价页 10 问加面包屑；能力页 4 问加面包屑；关于页、博客列表有面包屑；404 没有；博客文章原有的 FAQ 和三级面包屑不变。
 
@@ -168,7 +170,7 @@ PR #59（「删除模板痕迹和「示意」类不确定标注」）已经覆�
 
 ## 风险
 
-- 结构化数据改了全站：每个内页多了一个 `BreadcrumbList`，三个页面多了 `FAQPage`，所以 `page-dates` 把这些页的内容日期记成 2026-12-08，站点地图会告诉搜索引擎这些页更新了。都是真实改动。
+- 结构化数据的改动：除首页、404 和文章外的 24 个网址（中英各 12）多了 `BreadcrumbList`，首页、定价页、能力页（中英共 6 页）多了 `FAQPage`，首页去掉了 `offers`。`page-dates` 只管 26 个主页面（中英各 13，不含文章），这些页的内容都变了，所以日期都记成 2026-12-08，站点地图会告诉搜索引擎这些页更新了；文章的日期由 `tools/blog.mjs` 里各篇的 `modified` 决定，改了文字的两篇记成 2026-12-08。都是真实改动。
 - `js/stargo-chat.js` 内容变了，每页引用它的 `?v=` 跟着变。新地址只在合并上线后才会被访客请求；本线程没有在线上请求任何新的 `?v=` 地址。
 - FAQPage 的文字直接取自页面文案。以后改页面上的问答，结构化数据跟着变；`verify-integrity` 的新检查保证两边一致。
 - 线上状态没有变：本分支没合并、没部署。

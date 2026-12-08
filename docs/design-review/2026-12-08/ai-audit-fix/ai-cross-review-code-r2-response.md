@@ -2,7 +2,7 @@
 
 审核记录：同目录 `ai-cross-review-code-r2.md` / `.json`（Cursor CLI，grok-4.7-xhigh，7 片，结论 request_changes，major 4 条，共 22 条）。审核范围和第 1 轮一样是 `refs/review/ai-audit-fix-src`（源码和文档，不含 42 个重建页面），这次的头是 d7af460。
 
-本轮的代码修改在 5bbe68f。结论：4 条 major 里 2 条接受并改了，1 条部分接受（输出本来没丢信息，但写法脆，改了），1 条未复现（英文条款在 3e89501 就改了）；18 条 minor/nit 里 15 条接受，3 条不改并写明理由。
+本轮的代码修改在 5bbe68f。结论：4 条 major 里 2 条接受并改了，1 条部分接受（输出本来没丢信息，但写法脆，改了），1 条未复现（英文条款在 3e89501 就改了）；18 条 minor/nit 里 15 条接受，1 条部分接受（第 9 条），2 条不改并写明理由（第 13、18 条）。第 3 轮又对第 6、9、10、14、18 条做了补充，见 `ai-cross-review-code-r3-response.md`。
 
 | # | 级别 | 位置 | 处理 |
 | --- | --- | --- | --- |
@@ -11,11 +11,11 @@
 | 3 | minor | verification.md 第 50 条 | 接受。改为「部分」：每页带 GTM 是真的；「国内打不开」本线程没有在中国大陆网络下测过，无法核实。总数随之改为真 36、部分 12。 |
 | 4 | nit | verification.md 打分说明 | 接受。第 14 条改称「部分属实」，不再说误判。 |
 | 5 | nit | verification.md 第 59 条 | 接受。结论写成「假（只针对首页）」，写明其他页面这次没截。 |
-| 6 | major | r1-response 第 11 条 | 接受，补全记录（代码不用再改）。现在的例外清单就是第 1 条引用的那句，英文是 "We share it only with the service providers needed for hosting and delivery, with the AI model service that drafts live-chat replies as described below, with Google for visit measurement as described above, or when the law requires it." 对照实际在用的服务：托管（Cloudflare）和投递（Resend）同段前文已点名，属于「托管、投递所需的服务商」；在线咨询的模型（DeepSeek）已列；Google 访问统计已列；客服系统是我们自己部署和管理的，不是第三方，所以不列。各服务商在哪里处理数据，见第 13 条。 |
+| 6 | major | r1-response 第 11 条 | 接受，补全记录（代码不用再改）。现在的例外清单就是第 1 条引用的那句，英文是 "We share it only with the service providers needed for hosting and delivery, with the AI model service that drafts live-chat replies as described below, with Google for visit measurement as described above, or when the law requires it." 对照实际在用的服务：托管（Cloudflare）和投递（Resend）同段前文已点名，属于「托管、投递所需的服务商」；在线咨询的模型（DeepSeek）已列；Google 访问统计已列；客服系统不列（第 3 轮更正：这只是沿用隐私政策原文「我们的客服系统 chat.stargogrowth.com」的说法；它和运营主体是不是同一法律主体，本线程没有合同依据，交法务确认，见 r3 处理）。各服务商在哪里处理数据，见第 13 条。 |
 | 7 | minor | r1-response 第 17 条（文字里的价格） | 接受，改了检查：结构化数据里任何字符串出现货币名称（CNY、RMB、USD、EUR、人民币、美元）、货币符号加数字、或「数字＋元/万元」，都算写了价格，报错并写出命中的字样。 |
 | 8 | nit | r1-response「提成」 | 接受。改为「抽成」。 |
 | 9 | nit | r1-response 夹具测试 | 部分接受。用例和结果逐条列在本文件末尾，不再指向 PR 说明。没有提交成仓库测试：仓库的 verify 脚本都要先起本地服务和浏览器，夹具脚本每次运行都从当前的 `tools/verify-integrity.mjs` 截取这段函数原文来跑，不会和文件分叉。CI 里由 `verify:integrity` 对 42 个真页面跑同一段函数。 |
-| 10 | minor | r1 审核记录第 11 条的修改建议 | 接受，以勘误写在这里，不改审核原始记录：最终的共享句保留托管、投递、Google 访问统计和法律要求四项，只加上同段已经点名的 AI 模型服务。Resend 属于投递服务商（同段已点名），客服系统是自建的，都不用单独列。 |
+| 10 | minor | r1 审核记录第 11 条的修改建议 | 接受，以勘误写在这里，不改审核原始记录：最终的共享句保留托管、投递、Google 访问统计和法律要求四项，只加上同段已经点名的 AI 模型服务。Resend 属于投递服务商（同段已点名），不用单独列；客服系统见第 6 条的更正。 |
 | 11 | major | `tools/copy.mjs` 英文条款没改 | 未复现。英文条款的价格段在 3e89501 就改了（英文 `terms.body`，原第 1485 行 "The site publishes no prices; prices are set in the formal quote we send…"），本轮第 7 片也引用了这段英文。本轮按第 14、17 条把中英两段一起改成同一个顺序，见下。 |
 | 12 | minor | `tools/copy.mjs` 能力页「都能直接用吗」 | 接受。改成先后顺序：中文「除爆款结构再创作暂未对客户开放，其余都已上线。先按你们的需要开通，再接入你们自己的账号和业务数据，就能用起来。」英文 "Viral creative adaptation is not yet open to customers; everything else is live. We first turn on what you need; once your own accounts and business data are connected, it is ready to use." 去掉了 "All but one" 和 "as soon as"。FAQPage 用同一份文字，跟着变。 |
 | 13 | minor | `tools/copy.mjs` 隐私政策没写处理地点 | 不改，交法务。Resend 和 DeepSeek 在哪里处理数据，本线程没有能引用的服务商记录或合同，按「不编造」不写。已列在 `verification.md`「需要 Scott 决定或客户提供」第 7 项（跨境传输和法律依据）。 |

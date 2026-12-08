@@ -1,0 +1,472 @@
+{
+  "schemaVersion": "growthos.ai-cross-review.v1",
+  "reviewedAt": "2026-12-08T18:34:18.248Z",
+  "reviewer": "cursor",
+  "family": "xai",
+  "author": "claude",
+  "model": "grok-4.7-xhigh",
+  "range": "origin/main...refs/review/ai-audit-fix-src",
+  "images": [],
+  "verdict": "request_changes",
+  "summary": "[1/11] This sign-off note does not fully record the round-2 price and llms.txt fix, and several of its own counts and waivers contradict the evidence in the same file. PRICE_RULE is quoted with an ellipsis over the contract clause, the parent-company link is still described as written out as a URL, and the separate pricing-page URL sentence is absent. Breadcrumb coverage, the FAQ visibility claim, the GTM China action, the heading-level handoff, and the marquee name waiver are also out of line with the rows above them. No passing CI run of verify:interactions is recorded.\n[2/11] This slice is the round-1 disposition log. The header's three majors are table rows 1, 11, and 12. The spot-check counts match the 42-page build: 13 main pages and 2 posts per language (30 fetched) plus 12 build-only pages, and the sitemap's 40 URLs plus the zh/en 404 pages. The fixture parenthetical lists 12 cases, and the Resend (11-10) and chat/AI drill (11-24) dates match the stated go-live record. Row 11 closes a privacy-sharing exception on an uncited same-entity claim, and the failed-run paragraph cites a partial JSON file that is outside the committed change set.\n[3/11] This slice is the stored round-1 review record. The findings array has 21 entries; the four slice finding counts are 7, 3, 6, and 5; the slice blocking counts are 1, 0, 2, and 0, which add up to the top-level blocking value 3 and match the three major-severity entries. Fields in the file agree with each other. The file contains no credentials and adds no product, price, or customer claim of its own.\n[4/11] This slice is the round-1 review note. Its four summaries match the 21 table rows, and the three rows marked major are the Brazil figure, the privacy sharing sentence, and the llms.txt price bullets. The banner calls those three 阻断项. The privacy row's suggested recipient list does not match the paragraph that same row describes, and the price row states an Advertising Law rule the statute does not contain.\n[5/11] This response slice matches the round-2 code note: one PRICE_RULE sequence in both languages, the capabilities answer ordered as turn-on then connect, fail-closed llms.txt link conversion, and the stricter FAQ/price/breadcrumb checks, with fixture expectations that match those rules. The opening tally does not match the table, the quoted bilingual PRICE_RULE is not the same statement, and the FAQ decline treats a homepage-only build guard as covering pricing and capabilities.\n[6/11] The stored round-2 review disagrees with itself on the English terms price clause. The summary and the copy.mjs:1469 major say that rewrite exists only in Chinese and that English only receives the new effective date, while the copy.mjs:1485 finding describes a new English Plans and prices paragraph that already names both the formal quote and the signed contract as what sets the price. The major's fix copies the Chinese paragraph that the nit on the same line says uses 为准 for both documents.\n[7/11] This slice is only the tail of the archived round-2 review JSON (last two findings plus the rollup). Per-slice finding counts add to 22 and per-slice blocking counts add to 4, matching the top-level blocking field. The visible findings are historical review notes, not live copy; the JSON in this slice is well-formed and contains no secrets, prices, or product claims.\n[8/11] Checked the English launcher strings against WCAG 2.5.3 and the stored round-2 note against its own tally. In js/stargo-chat.js the English aria string and the visible open label are both \"Chat with us\"; the Chinese aria string \"打开在线咨询\" contains the visible \"在线咨询\". The note's table is 22 findings (4 major, 11 minor, 7 nit), and the header's blocking count is those 4 majors.\n[9/11] This slice can ship. chrome.mjs already matches the round-2 structured-data rules: SoftwareApplication has no offers object, each FAQ question has one acceptedAnswer object, and inner-page breadcrumbs are two ListItems at positions 1 and 2 from the language home to the page canonical. FAQPage copy is taken from HOME_MONO, PRICING.faq, and CAPABILITIES.faq, so the round-2 capabilities wording is picked up without another edit here. The Sales Desk status line is only a paraphrase of the fact its own comment cites, and the new FAQPage node reuses the page URL.\n[10/11] The shared price sentence and the capabilities setup wording are present, but the capabilities FAQ still leads with an all-but-one “live” claim, the English price rule does not match the Chinese, and the privacy rewrite names Resend, the customer-service system, and DeepSeek as current recipients without processing locations.\n[11/11] In this slice the round-2 edits match the stated purpose. English terms use the Plans and quotes heading and PRICE_RULE.en, with the public CNY reference-price sentence removed. llms.txt repeats PRICE_RULE and keeps parent-link text when that text is not the address. The integrity check requires one accepted answer, rejects price types and price keys, and checks that each breadcrumb list starts at the language home and ends on the canonical. Those new checks still accept several price phrases, FAQ strings, and breadcrumb position lists they describe as failures.",
+  "findings": [
+    {
+      "severity": "major",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "90",
+      "issue": "Line 24 says item 61 was corrected after both review rounds, but the item 61 cell still says the parent-company link is 链接写成网址, and the e7b9040 row on line 22 still says 星启出海那句保留链接地址. The 5bbe68f row on line 23 only adds that a bad conversion fails the build. It does not state that when the link text is not the URL the text is kept and the URL is appended, and it does not state that the pricing-page URL is a separate sentence from PRICE_RULE. Line 33 quotes the price rule as 「本站不公开标价，价格写在我们出具的正式报价单里；双方签署合同或订单后……以合同或订单为准」, with the ellipsis in the clause that is supposed to say the signed contract or order governs scope, price, renewal, and usage. Line 23 stops that sequence at 签约后以合同或订单为准. The English sentence is not quoted.",
+      "fix": "Replace those three passages with the full Chinese and English PRICE_RULE, with no ellipsis, including scope, price, renewal, and usage. State that llms.txt repeats that sentence and puts the pricing URL in its own clause. Describe the parent line as: keep the anchor text when it is not the address, append the URL, and fail the build if a tag, entity, or href would be dropped.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "39",
+      "issue": "The page census on line 4 is 13 main pages in each language (26 main URLs), 7 articles in each language, and 2 404s. This row says only blog articles already had breadcrumbs, then marks 「12 个内页没有 BreadcrumbList」 as true. Twelve is the per-language inner-main count; both languages are 24 URLs. Lines 21 and 154 say the build redated 26 pages, which equals every main URL and leaves the article copy edits in rows 7 and 8 unreconciled with that set. Line 171 says every inner page gained a BreadcrumbList and three pages gained FAQPage, and that this is why those pages were redated. That scope disagrees with the 12-page verdict, with row 9 (home, pricing, and capabilities in both languages), and with line 165 (article breadcrumbs unchanged, 404 has none).",
+      "fix": "Recount BreadcrumbList additions as URLs: 24 inner main pages, homes and 404s excluded, article breadcrumbs unchanged. Set the FAQPage count to 6 URLs. Make the 26 redated pages an explicit list that includes or excludes the article URLs whose modified date is 2026-12-08, and align the risk paragraph with that list.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "18",
+      "issue": "The f773bed row says the integrity check requires every FAQ question and answer to be 逐字可见 on the page. Lines 161 and 173 describe the same check as string equality with page copy (dash and quote normalization, empty Q&A, schema taken from the same entries). The round-2 note says the check matches page text rather than visible nodes because the answers sit in collapsed accordions, and that this was left unchanged. Collapsed accordion text is in the HTML and is not visible, so this row overstates the check.",
+      "fix": "Say the check requires the FAQPage question and answer strings to appear verbatim in the page HTML, including text inside collapsed accordions, and point the rich-result visibility question at that limitation.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "35",
+      "issue": "Row 6 and the 5bbe68f summary quote only the Chinese capabilities answer. They do not show the English answer, so the record does not show that the English text no longer says \"All but one\" or \"as soon as\".",
+      "fix": "Quote the English capabilities answer next to the Chinese one in row 6 and in the 5bbe68f summary.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "113",
+      "issue": "Row 50 (line 79) says this pass never requested googletagmanager.com from a mainland China network, and that the blocking half is unverified. The Scott list still assigns 「GTM 在国内的替代」 as a decision, which treats that unverified half as established.",
+      "fix": "Phrase the open item as a decision on analytics, and state that mainland reachability is untested. Drop 「在国内的替代」 until someone has measured it from mainland China.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "124",
+      "issue": "Row 58 (line 87) is 无法核实 because heading levels were not checked page by page. The template handoff states 「24 个页面标题层级跳级」 as a work item with no unverified caveat.",
+      "fix": "Mark the 24-page heading skip as an unverified deep-audit item to recheck, or remove the count until the pages have been checked.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "125",
+      "issue": "The note says the capabilities CTA and the about/pricing carousel arrows report a name mismatch, gives the accessible name as 「聊聊你的流程」, gives the visible text as the longer marquee 「聊聊你的流程 • …」, and concludes 不用改 because axe counted the repeat. Under WCAG 2.5.3 the accessible name has to contain the visible text; the shorter name does not contain the marquee string. The same name is also applied, in this sentence, to .cn-left-arrow and .cn-right-arrow, which the note never shows displaying that phrase.",
+      "fix": "Split the CTA from the arrows. For the marquee, hide the duplicated runs from the accessibility tree so the visible text and the accessible name are the same string. Record the arrows' actual accessible name and visible text before calling them a non-issue.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/ai-audit/2026-12-08/verification.md",
+      "line": "159",
+      "issue": "The interactions bullet says the home-opening timing failure is load flake and that CI is the decider. Line 163 records CI failure on 738ed97 (verify-site screenshot timeout) and on d7af460 (the same timing assertion). Line 162 says both local runs after 5bbe68f were 29/30 on that assertion. The note contains no passing verify:interactions result on CI for this branch.",
+      "fix": "Record a CI run after 5bbe68f. Keep the load-flake conclusion only if that run is green; otherwise leave the check as failed and name the assertion.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r1-response.md",
+      "line": "21",
+      "issue": "Row 11 closes the privacy sharing finding by classifying the live-chat system as operated by the same legal entity, so it stays out of the third-party exception list. The cell gives no config, contract, or copy citation for that classification. Rows 1–3 of the same table leave unverified external claims as 无法核实. The author context identifies this channel as the form-to-Chatwoot conversation, and who operates that system decides whether the privacy policy must name another recipient.",
+      "fix": "Cite the record that shows this chat system is operated by the same entity as LEGAL_ENTITY. If the only basis is an owner assertion, mark the row pending owner or legal confirmation. If another operator hosts it, add that recipient to the privacy-policy sharing exceptions.",
+      "slice": 2
+    },
+    {
+      "severity": "nit",
+      "file": "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r1-response.md",
+      "line": "7",
+      "issue": "The failed-run paragraph names ai-cross-review-code-r1.partial.json as the retained record of the timed-out run. The whole-change diffstat does not include that file; the committed round-1 artifacts are ai-cross-review-code-r1.md and ai-cross-review-code-r1.json.",
+      "fix": "Commit the partial file next to the other round-1 records, or rewrite the sentence so it does not present that filename as the retained record.",
+      "slice": 2
+    },
+    {
+      "severity": "minor",
+      "file": "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r1.md",
+      "line": "5",
+      "issue": "The conclusion says 阻断项 3. The table has no blocker row. It has three major rows (verification.md:66, copy.mjs:1421, make-dist.mjs:208) plus minor and nit rows. On the stated scale, blocker means must not ship and major means should fix before shipping, so the banner upgrades the recorded severity.",
+      "fix": "Make the banner use the same scale as the 级别 column: three major findings, with the minor and nit counts stated separately. If those three were meant to be blockers, change those rows from major to blocker.",
+      "slice": 4
+    },
+    {
+      "severity": "minor",
+      "file": "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r1.md",
+      "line": "25",
+      "issue": "The suggested sharing-sentence recipients are only Resend, the customer-service system, and DeepSeek. The same cell says the paragraph already limits sharing to hosting and delivery providers, Google for measurement, or when the law requires it, and that the gap is that DeepSeek is missing from that list. It does not establish a customer-service system as a recipient. Treating the suggestion as the full list drops the host, Google, and the legal-requirement case.",
+      "fix": "Rewrite the suggestion as an addition to the existing list: keep hosting, delivery, Google measurement, and the legal-requirement case, and add DeepSeek for drafting chat replies. Name Resend only if the paragraph already identifies it as the delivery provider. Add a customer-service recipient only when that processor is already named in the paragraph.",
+      "slice": 4
+    },
+    {
+      "severity": "minor",
+      "file": "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r1.md",
+      "line": "26",
+      "issue": "The row states that 广告法 treats published price claims as advertising. The Advertising Law covers commercial advertisements; it does not classify every published price statement as an advertisement.",
+      "fix": "Remove that parenthetical. Keep the claim that the configuration-and-scope sentence is not in the revised terms. Add a specific statutory citation only after legal review.",
+      "slice": 4
+    },
+    {
+      "severity": "nit",
+      "file": "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r1.md",
+      "line": "28",
+      "issue": "The cell has a raw <br>, an unbackticked /<[^>]+>/g, and &amp;. Rendered Markdown turns <br> into a break and shows &amp; as &, so the examples this row depends on do not appear as written.",
+      "fix": "Put the regex, the br tag, and the entity in backticks, and escape the entity so the rendered note shows the literal text.",
+      "slice": 4
+    },
+    {
+      "severity": "minor",
+      "file": "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r2-response.md",
+      "line": "5",
+      "issue": "The conclusion says 15 of 18 minor/nit items were accepted and 3 were left unchanged. The table has 15 full accepts, one partial (#9: cases listed here, test not committed), and two declines (#13, #18).",
+      "fix": "Set the conclusion to 15 accepted, 1 partial (#9), and 2 declined (#13 and #18).",
+      "slice": 5
+    },
+    {
+      "severity": "minor",
+      "file": "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r2-response.md",
+      "line": "22",
+      "issue": "PRICE_RULE is recorded as one shared sentence, but the Chinese clause puts 模型与第三方服务用量 under the signed contract or order, while the English sentence says the contract sets an allowance for that usage. An allowance is a cap, which is narrower than 用量.",
+      "fix": "Make the English list the same items as the Chinese (usage, or 配额 if a cap is intended) and quote that pair as the constant used by the terms and llms.txt.",
+      "slice": 5
+    },
+    {
+      "severity": "minor",
+      "file": "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r2-response.md",
+      "line": "26",
+      "issue": "The decline of the verbatim FAQ check says a mismatched pair is caught because the homepage looks up answers by question text and the build fails on a bad structure. The same paragraph also builds FAQPage from PRICING.faq and CAPABILITIES.faq, and the check only requires each string to appear somewhere in the page, which a swapped answer on those pages still satisfies.",
+      "fix": "Document the build-time count and order guard for the pricing and capabilities FAQ arrays, or match each answer to its own question.",
+      "slice": 5
+    },
+    {
+      "severity": "nit",
+      "file": "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r2-response.md",
+      "line": "44",
+      "issue": "The 22 negative cases are not in the repo or in CI. The file says an uncommitted script slices the checker out of tools/verify-integrity.mjs and that all 22 matched, but it does not include the script or the page bodies. CI is described as running that function only on the 42 real pages, so regressions in the new branches (two answers, a price inside a description string, an English breadcrumb that starts at the Chinese home) would not fail CI.",
+      "fix": "Commit the fixture driver and the 22 pages under the verify suite, or stop claiming the cases cannot drift from the checker.",
+      "slice": 5
+    },
+    {
+      "severity": "major",
+      "file": "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r2.json",
+      "line": "11, 97, 98, 121, 122, 137, 145",
+      "issue": "Line 11 says the terms price rewrite is only in the Chinese body and that the English page receives the new effective date. The major at line 97 says the terms hunk never edits the English terms HTML, so the no-price correction exists only in Chinese, and the fix at line 98 tells a later edit to copy that Chinese paragraph into English (formal quote is the offer, and the signed contract also controls price) without saying which document prevails. Line 121 says the Chinese paragraph at tools/copy.mjs:1469 already uses 为准 for both the formal quote and the signed contract, and the fix at line 122 replaces that pair with one sequence in which the contract prevails over the quote. Line 145 says a new English heading, Plans and prices, at tools/copy.mjs:1485 already states that the formal quote sets the price and that the next sentence sets it again by the signed contract or order. Line 137 says the English llms.txt words match the first sentence of that new terms paragraph, then parenthesize the pricing-page URL onto “the formal quote we send.” Following line 98 writes the dual-为准 Chinese wording into English and treats the English clause as missing, which lines 137 and 145 already describe as present.",
+      "fix": "Keep the original finding text and add an errata in this file. State that the slice-6 major is inconsistent with the English Plans and prices finding at line 145 and with line 137, which uses the new terms sentence as the source of the English price line. Point the fixes at lines 98, 122, and 145 to one sequence for both languages: the site shows no price; the formal quote is the offer; after signature the contract or order controls scope, price, renewal, and usage and prevails over the quote.",
+      "slice": 6
+    },
+    {
+      "severity": "minor",
+      "file": "tools/blog.mjs",
+      "line": "466",
+      "issue": "The new Sales Desk cond comment says it now uses the llms.txt pair 「接上企业自己的账号就能用」 / \"work through the company's own accounts\". The shipped sentence is a different claim: 「现已可用。工作台已上线；各渠道收发和业务交接，连上你们自己的账号就能用」 / \"available now. The workspace is live, and channel messaging and business handoffs work through your own accounts\". It still blankets 各渠道收发和业务交接, addresses 你们/your rather than the enterprise's accounts, and is an inline paraphrase, while the CRM answer on line 742 correctly reuses NO_REPLACE_ANSWER. English also still begins with a lowercase \"available\".",
+      "fix": "Export one Sales Desk availability sentence and print that exact string in the blog cond and in llms.txt. Keep \"workspace is live\" and the all-channels wording only if that same source string includes them; use the enterprise-account wording, and capitalize the English sentence if it is the whole status.",
+      "slice": 9
+    },
+    {
+      "severity": "minor",
+      "file": "tools/chrome.mjs",
+      "line": "297",
+      "issue": "The FAQPage node sets `@id` to `${self}#faq` and `url` to `self`. FAQPage is a WebPage subtype, and the graph already has a WebPage (or article) node with `@id` and `url` equal to `self`. Consumers that merge on `url` will treat the homepage, pricing page, and capabilities page as FAQ pages. `isPartOf` points back at the page, and the page node never points at `#faq`.",
+      "fix": "Drop `url` on the FAQ fragment. Keep `@id` `${self}#faq` and `isPartOf`, and set the page node's `mainEntity` to `{ '@id': `${self}#faq` }`. If the page itself should be the FAQ entity, put the questions on that node and do not emit a second node with the same url.",
+      "slice": 9
+    },
+    {
+      "severity": "nit",
+      "file": "tools/chrome.mjs",
+      "line": "263",
+      "issue": "`plain()` deletes every tag and does not insert a separator, so `<a href>`, `<br>`, and `</p><p>` lose the destination and can glue words (`a<br>b` becomes `ab`). FAQPage and the verbatim page-text check both use that stripped string. `pageFaq` also does not trim.",
+      "fix": "Turn allowed anchors into `text (url)`, replace block tags and `<br>` with a space, trim, and decode entities before the string is written into JSON-LD.",
+      "slice": 9
+    },
+    {
+      "severity": "nit",
+      "file": "tools/chrome.mjs",
+      "line": "254",
+      "issue": "Homepage answers are whatever row follows the slot, accepted when that row's key and text do not end in `?`/`？` and the text is non-empty. A neighbor such as a CTA still passes, and the integrity check only requires the chosen string to occur somewhere on the page. `isQ` also runs on the raw value, so a real question wrapped as `<span>…?</span>` fails the build, and a real answer that ends with `?` fails it. Pricing only asserts `PRICING.faq.length < 10` and then `slice(0, 10)` (line 260), so an extra printed question is omitted with no error; capabilities uses a strict `!== 4`.",
+      "fix": "Give each homepage answer an explicit id instead of taking the next row. Assert the pricing length the template actually prints (10 published, or 11 with a named unpublished tail). Reject empty strings after `plain()`.",
+      "slice": 9
+    },
+    {
+      "severity": "nit",
+      "file": "tools/chrome.mjs",
+      "line": "303",
+      "issue": "The BreadcrumbList is only pushed onto the JSON-LD graph. The WebPage node has no `breadcrumb` property. Item 2's name is `meta.title[lang]`, or `BLOG_UI.section[lang]` on blog.html, and the new integrity rule checks count, distinct whole-number positions, the language-home URL, and the canonical URL, so a name that is not the on-page trail still passes.",
+      "fix": "Set `breadcrumb` on the page node to `{ '@id': `${self}#breadcrumb` }`, use the visible crumb text for item 2, and require that name to appear in the page text.",
+      "slice": 9
+    },
+    {
+      "severity": "major",
+      "file": "tools/copy.mjs",
+      "line": "1296",
+      "issue": "The question asks whether every channel and feature can be used immediately (所有渠道和功能现在都能直接用吗 / Is every channel and feature immediately available). The new answer opens with 除爆款结构再创作暂未对客户开放，其余都已上线 / Viral creative adaptation is not yet open to customers; everything else is live. That opening is what a FAQ snippet will show first, and it answers launch status with a near-yes for every other feature. The next sentence adds a turn-on step and an account-and-data connection before use, but it does not repeat the exception, so 就能用起来 / it is ready to use can be read as covering viral creative adaptation. English also adds an actor the Chinese does not: We first turn on what you need versus 先按你们的需要开通 next to 接入你们自己的账号.",
+      "fix": "Lead both languages with the same direct answer: not immediately; viral creative adaptation is not open to customers; other features are usable only after the confirmed party turns on what you need and your accounts and data are connected. Keep the exception inside that second sentence, and use the same actor in Chinese and English.",
+      "slice": 10
+    },
+    {
+      "severity": "major",
+      "file": "tools/copy.mjs",
+      "line": "1433",
+      "issue": "The replaced sharing paragraph states current transfers: form contents go out through Resend, contact-form conversations are stored in the customer-service system, and live-chat content is sent to DeepSeek. The Chinese paragraph and the matching English paragraph name no country or region for those processors. The cookie section in the same policy says Google processes data in the United States and other countries and sets a consent step for the EEA, the UK, and Switzerland. The new effective date presents this wording as current on 2026-12-08. The date comment says where and by whom did not change, while the new sentence also puts the AI model service on the closed list of recipients.",
+      "fix": "In that same paragraph, in both languages, state the processing location for Resend, chat.stargogrowth.com, and DeepSeek using only locations the owner confirms. Leave the transfers described as conditional until those locations are confirmed, and do not fill in a country from guesswork.",
+      "slice": 10
+    },
+    {
+      "severity": "major",
+      "file": "tools/copy.mjs",
+      "line": "327",
+      "issue": "PRICE_RULE is the one sentence the terms and llms.txt are supposed to share, and the two languages diverge. Chinese 模型与第三方服务用量 is the usage of models and third-party services; English says allowance for model and third-party usage, a quota. Chinese 我们出具的正式报价单 is the formal quote we issue; English says the formal quote we send. A contract can govern usage without setting an allowance, so the English rule is a different commercial term.",
+      "fix": "Align the English sentence with the Chinese: the formal quote we issue, and usage of models and third-party services. Keep the rest of the sequence: no price on the site, the price only in that quote, and after both parties sign, the contract or order governs scope, price, renewal price, and that usage.",
+      "slice": 10
+    },
+    {
+      "severity": "minor",
+      "file": "tools/copy.mjs",
+      "line": "1452",
+      "issue": "In the new English sharing paragraph, We share it only with the AI model service follows the sentences about form contents, so it can mean form submissions are sent to the chat model. Later in the same paragraph, only what you send in the live chat window goes to DeepSeek. The Chinese recipient is qualified as 为在线咨询生成回复 and is not tied to 表单内容.",
+      "fix": "Name the data for each recipient in both languages: Resend receives form submissions, the customer-service system stores contact-form conversations and chat, and DeepSeek receives only live-chat content.",
+      "slice": 10
+    },
+    {
+      "severity": "nit",
+      "file": "tools/copy.mjs",
+      "line": "320",
+      "issue": "The comment that describes NO_REPLACE_ANSWER is placed above the comment that describes PRICE_RULE, while PRICE_RULE is exported first and NO_REPLACE_ANSWER second.",
+      "fix": "Move each comment to sit directly above the constant it describes.",
+      "slice": 10
+    },
+    {
+      "severity": "minor",
+      "file": "tools/verify-integrity.mjs",
+      "line": "127-128",
+      "issue": "PRICE_TEXT does not implement the comment above it. CNY, RMB, USD, EUR, 人民币, 美元, and US$ match with no amount beside them, so a non-price mention fails the build. The same pattern misses an amount written as digits plus the English word yuan (10,000 yuan, Chinese yuan), misses a code glued to digits (CNY10000, 10000CNY, RMB50) because a word boundary does not fall between a letter and a digit, and misses Chinese numerals such as 一万元. \\d\\s?元 also treats the last digit before 元 as a price, so a string such as 2026元旦 matches. A numeric amount under a key that is not in PRICE_KEYS, on a node whose @type is not a price type, is ignored because only strings are tested. An FAQ or description string can carry the old 'Chinese yuan' wording, or a bare amount, and this check stays green.",
+      "fix": "Flag a string only when an amount (ASCII digits with optional thousands separators, or Chinese numerals) is adjacent to a currency symbol or token, including yuan/Yuan and CNY/RMB/USD/EUR with or without a space. Do not flag a currency word that has no amount. Require a boundary after 元 so 元旦 and 元素 do not match. Walk numeric values the same way when the key or @type is price-like.",
+      "slice": 11
+    },
+    {
+      "severity": "minor",
+      "file": "tools/verify-integrity.mjs",
+      "line": "143",
+      "issue": "Each JSON-LD value is replaced by its @graph array before priceHits runs, and @graph is expanded only one level. Keys and strings on the wrapper (offers, price, lowPrice, or a description that states an amount) are dropped and never scanned. priceHits at line 159 only sees the unwrapped nodes.",
+      "fix": "Run the price walk on the parsed script value first, including properties that sit beside @graph. Use the flattened node list only for FAQPage and BreadcrumbList. If @graph is a single object, scan that object; if nodes inside it have their own @graph, expand those too.",
+      "slice": 11
+    },
+    {
+      "severity": "minor",
+      "file": "tools/verify-integrity.mjs",
+      "line": "155-156",
+      "issue": "Each FAQ question and answer is accepted when the normalized string occurs anywhere in body textContent. Whitespace and zero-width characters are collapsed, and the match is a substring. A short acceptedAnswer that already appears elsewhere on the page (a repeated price-slot label is enough) passes when the accordion answer for that question is a different sentence. The question and the answer are not required to belong to the same item.",
+      "fix": "Find the accordion or details element that contains the question text and require that item's normalized text to contain the answer. Keep using textContent so a collapsed answer still counts. Fail when the JSON answer is only a substring of unrelated body text.",
+      "slice": 11
+    },
+    {
+      "severity": "minor",
+      "file": "tools/verify-integrity.mjs",
+      "line": "168-173",
+      "issue": "Breadcrumb positions are accepted when they are any distinct positive integers. Positions 2 and 5, or 1 and 3, pass when the sorted first URL equals the language home and the sorted last URL equals the canonical. Items that are not the first or the last are never read, so an extra crumb can point at any URL. A list that fails the position test does not also report a bad start or end URL.",
+      "fix": "After sorting, require positions to be exactly 1 through n with no gaps. Compare every item URL, and still check the home and canonical URLs when the position test fails so one failure reports both faults.",
+      "slice": 11
+    },
+    {
+      "severity": "nit",
+      "file": "tools/make-dist.mjs",
+      "line": "171-174",
+      "issue": "The 'text is the address' test normalizes only the href (one http(s):// prefix and one trailing slash) and compares that to the raw anchor text. Anchor text that is the full URL, or the host plus a trailing slash, is emitted twice, as text and as the href. The lost-href guard uses String.includes, so a dropped href still passes when it is a prefix of a kept URL or of the remaining text. Tag stripping runs before that guard, so a <...> sequence inside the link text is deleted and the <> check then passes.",
+      "fix": "Normalize href and anchor text the same way (protocol, trailing slash, case) before treating them as the same address. Record the hrefs actually written into the output instead of searching with includes. Decode entities first, and fail if a tag or entity survives in the text that is kept.",
+      "slice": 11
+    }
+  ],
+  "blocking": 5,
+  "pass": false,
+  "truncated": false,
+  "slices": [
+    {
+      "verdict": "request_changes",
+      "blocking": 1,
+      "pass": false,
+      "index": 1,
+      "files": [
+        "docs/ai-audit/2026-12-08/verification.md"
+      ],
+      "chars": 18685,
+      "sha256": "2ac2722e231d94fa17e8e255eb71ad0f029bb2a93e134592fac82fb92b48004b",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 8
+    },
+    {
+      "verdict": "approve",
+      "blocking": 0,
+      "pass": true,
+      "index": 2,
+      "files": [
+        "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r1-response.md"
+      ],
+      "chars": 3970,
+      "sha256": "84a09b2d3e9b0839dde150a699eee5a1cbcc37d6c91fc8b2ceef42f8fb8571c1",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 2
+    },
+    {
+      "verdict": "approve",
+      "blocking": 0,
+      "pass": true,
+      "index": 3,
+      "files": [
+        "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r1.json"
+      ],
+      "chars": 19793,
+      "sha256": "cd13b9013bbc871039b7f7d80e20d5590c24304ca09ec0ff5f30f15c91218838",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 0
+    },
+    {
+      "verdict": "approve",
+      "blocking": 0,
+      "pass": true,
+      "index": 4,
+      "files": [
+        "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r1.md"
+      ],
+      "chars": 15443,
+      "sha256": "18a61937abd4531493dc09184caa9b3426303ab2493d94507de4e6d39687606e",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 4
+    },
+    {
+      "verdict": "approve",
+      "blocking": 0,
+      "pass": true,
+      "index": 5,
+      "files": [
+        "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r2-response.md"
+      ],
+      "chars": 6330,
+      "sha256": "61ca9fb6a26fa4451173e2599f1bd65719835cdf503877c52eed3729f29163ac",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 4
+    },
+    {
+      "verdict": "request_changes",
+      "blocking": 1,
+      "pass": false,
+      "index": 6,
+      "files": [
+        "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r2.json"
+      ],
+      "chars": 19842,
+      "sha256": "c438c31058f76dc12e6e536e3884be3b87c07be781c18e9879be66f7cac0fdb1",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 1
+    },
+    {
+      "verdict": "approve",
+      "blocking": 0,
+      "pass": true,
+      "index": 7,
+      "files": [
+        "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r2.json"
+      ],
+      "chars": 4715,
+      "sha256": "5c5a86798a41a15654920470a2f478cc1fb21124b2f6c0d4a1f5ae966ba9af13",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 0
+    },
+    {
+      "verdict": "approve",
+      "blocking": 0,
+      "pass": true,
+      "index": 8,
+      "files": [
+        "docs/design-review/2026-12-08/ai-audit-fix/ai-cross-review-code-r2.md",
+        "js/stargo-chat.js"
+      ],
+      "chars": 19423,
+      "sha256": "5646af65defb9ad392bf14a53a43eea732d2cfb80bdbd47bafeecad8401be0e8",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 0
+    },
+    {
+      "verdict": "approve",
+      "blocking": 0,
+      "pass": true,
+      "index": 9,
+      "files": [
+        "tools/blog.mjs",
+        "tools/chrome.mjs"
+      ],
+      "chars": 14595,
+      "sha256": "5a4a57fee9f4f8b4a972a04d7de75b8b88258a8a8198abf8c699159eedeb3e61",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 5
+    },
+    {
+      "verdict": "request_changes",
+      "blocking": 3,
+      "pass": false,
+      "index": 10,
+      "files": [
+        "tools/copy.mjs"
+      ],
+      "chars": 19126,
+      "sha256": "89ef511c1655ac59acf871506fdbe647008f409d24f84e22f543cde8baeb494f",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 5
+    },
+    {
+      "verdict": "approve",
+      "blocking": 0,
+      "pass": true,
+      "index": 11,
+      "files": [
+        "tools/copy.mjs",
+        "tools/make-dist.mjs",
+        "tools/verify-integrity.mjs"
+      ],
+      "chars": 14226,
+      "sha256": "431f8035109586832a4002a1a8b450323d7885f681e4024252fa0e26fc07aea6",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 5
+    }
+  ],
+  "demoted": []
+}
