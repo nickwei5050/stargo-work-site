@@ -28,9 +28,9 @@ export const TOUR = {
     zh: '下面每一张都是 STARGO WORK 的真实截图。跟着一单生意走一遍：找客户、接询盘、报价审批、产品资料，再到手机上处理。',
     en: 'Every picture below is a screenshot of STARGO WORK itself. Follow one deal through it: finding buyers, answering the inquiry, approving the quote, the product catalogue, and handling it on the phone.',
   },
-  /* 2026-12-08: what 「演示数据」 said, as a plain statement (owner: no 示意 / 演示数据 labels). The English page
-     also says the screens are the Chinese interface; the Chinese page needs no such remark. */
-  note: { zh: '截图里的公司名、人名和数字为虚构，不是真实客户的记录。点截图可放大看。', en: 'The screens show the Chinese interface; the company names, people and figures in them are fictitious, not real customer records. Click a screenshot to enlarge it.' },
+  /* 2026-12-08 (owner): no 演示数据 label and nothing added about the names and figures in the screens. The English
+     page also says the screens are the Chinese interface; the Chinese page needs no such remark. */
+  note: { zh: '点截图可放大看。', en: 'The screens show the Chinese interface. Click a screenshot to enlarge it.' },
   cta: { zh: '预约真机演示', en: 'Book a live demo' },
   more: { zh: '看全部能力', en: 'See all capabilities' },
   tabsLabel: { zh: '真实界面导览', en: 'Product tour' },

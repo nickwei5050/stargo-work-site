@@ -14,14 +14,12 @@
  *     scene (js/stargo-motion-rolecard.js), a mini web desktop where the 报告 AI 员工
  *     drafts the weekly report and stops at 待你确认.
  *
- * Every picture says what it is in its accessible name: the scenes through
- * motionHost (FICTION_NOTE), the static cards by ending their sentence with
- * the same note. Since 2026-12-08 (owner: no 示意-type labels) neither carries
- * a visible tag; the site footer says the names and figures are fictitious.
- * Names and numbers are the site's one fictitious cast.
+ * Every picture says what it shows in its accessible name. Since 2026-12-08
+ * (owner: no 示意-type labels, nothing added about the names and figures)
+ * neither the scenes nor the static cards carry a tag or a note.
  */
 import { escapeHtml } from './lib-html.mjs';
-import { motionHost, motionAssets, FICTION_NOTE } from './motion-scenes.mjs';
+import { motionHost, motionAssets } from './motion-scenes.mjs';
 
 /* ------------------------------------------------------------ about -- */
 
@@ -102,7 +100,6 @@ const ROLES = [
     viz: (t) => `<div class="sg-rc-steps">${[B('研', 'R'), B('产', 'P'), B('销', 'S'), B('创', 'C'), B('统', 'L')].map((x, i) => `<i class="${i < 3 ? 'is-done' : i === 3 ? 'is-run' : ''}">${t(x)}</i>`).join('')}</div>`,
   },
 ];
-// the counts on the cards (17/18, 3/5 …) are not live status: the accessible name ends by saying so (2026-12-08)
 
 /**
  * One marquee role card as code, in place of the card's `<img
@@ -115,7 +112,7 @@ export function roleCard(i, lang, roleName) {
   const r = ROLES[i];
   if (!r) throw new Error(`people: no role card ${i}`);
   const t = (p) => p[lang];
-  const label = `${roleName}${lang === 'zh' ? '，' : ', '}${t(r.task)}${lang === 'zh' ? '，' : ' — '}${t(r.stl)}${lang === 'zh' ? '。' : '.'}${FICTION_NOTE[lang]}`;
+  const label = `${roleName}${lang === 'zh' ? '，' : ', '}${t(r.task)}${lang === 'zh' ? '，' : ' — '}${t(r.stl)}`;
   return `<div class="lx-feature-hero-image sg-rc sg-rc-${i + 1}" role="img" aria-label="${escapeHtml(label)}">`
     + `<div class="sg-rc-head"><span class="sg-rc-ico">${svg(r.ico, 16)}</span></div>`
     + `<div class="sg-rc-name">${escapeHtml(t(r.name))}</div>`

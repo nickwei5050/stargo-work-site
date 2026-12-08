@@ -1,7 +1,6 @@
 /** Final image pass: keep every template element/class/animation target intact. */
 import { readFileSync } from 'node:fs';
 import { REAL_ASSETS, REAL_TEXT } from './real-screens.mjs';
-import { FICTION_NOTE } from './motion-scenes.mjs';
 const { assets } = JSON.parse(readFileSync(new URL('./imagegen/assets-manifest.json', import.meta.url), 'utf8'));
 if (assets.length !== 43) throw new Error('All 43 editorial images must exist before building');
 const byId = new Map(assets.map(a => [a.id, a]));
@@ -126,7 +125,7 @@ const productText = {
   'live52-mobile-case-screen': ['在手机上回询盘：英文来信可一键翻译，AI 给出下一步建议并起草回复，批准后才会发给客户', 'Answering an inquiry on a phone: the incoming message can be translated in one tap, AI suggests the next step and drafts a reply, and nothing reaches the customer before approval'],
   'live51-mobile-board-screen': ['手机上的成交看板：待回复、待审批和成交信号一目了然，等你批的报价单随时处理', 'The deal board on a phone: replies due, approvals waiting and buying signals at a glance, with the quote awaiting your approval one tap away'],
   /* The owner's own alts from site-images/mobile/manifest.json, without the
-     demo-data note they ended with (2026-12-08); FICTION_NOTE is added below. */
+     demo-data note they ended with (2026-12-08); nothing is added in its place. */
   'm01-mobile-quotes-screen': ['手机上的报价列表：一份报价等你审批，金额和有效期一目了然，另外两条还缺信息不能报价。', 'Quotes on mobile: one quote waiting for your approval with its amount and expiry, two more still missing details.'],
   'm04-mobile-followups-screen': ['手机上的跟进提醒：每条都写明到期时间、过了几天和下一步该做什么。', 'Follow-ups on mobile: each item shows when it was due, how overdue it is and the next step.'],
   'live18-quote-approval-16x9': ['销售工作台的报价审批：从邮件接入到 PI 单据每一步的状态，待审批的报价单独列出，只能由人批准', 'Quote approval in the sales workbench: the status of every step from incoming email to PI, with the quote awaiting approval listed on its own and approvable only by a person'],
@@ -139,11 +138,9 @@ export const PRODUCT_CAPTION = { zh: 'STARGO WORK 产品界面', en: 'STARGO WOR
    reader who hears the alt learns it too. Since 2026-12-08 it states the
    provenance only (owner: no 示意 / 概念图-type labels; provenance stays). */
 export const CONCEPT_CAPTION = { zh: '（AI 生成）', en: ' (AI-generated)' };
-/* A product screen's alt ends by saying its names and figures are fictitious
-   (what 「（演示数据）」 said until 2026-12-08). */
-const productSuffix = (text, lang) => lang === 'zh'
-  ? `${/[。！？]$/.test(text) ? '' : '。'}${FICTION_NOTE.zh}`
-  : `${/[.!?]$/.test(text) ? '' : '.'}${FICTION_NOTE.en}`;
+/* A product screen's alt says what the screen shows; since 2026-12-08 (owner)
+   nothing is added about the names and figures in it. */
+const productSuffix = (text, lang) => (lang === 'zh' && !/[。！？]$/.test(text) ? '。' : '');
 /* The owner's photographs (tools/imagegen/photo-assets.json, site-images/
    batch-1 to batch-8 of 2026-10-21), keyed by registry id. "Photograph" is
    the registry's name for them, not a claim about how they were made: they
@@ -477,7 +474,7 @@ export function editorialImages(html, lang) {
     const decorative = /\balt=""/.test(tag) || id.startsWith('avatar-');
     const text = (product ?? descriptions[id])?.[lang === 'zh' ? 0 : 1];
     /* The homepage product tour (tools/product-tour.mjs) shows captures of the
-       running system and says so; only their names and figures are made up. */
+       running system and says so. */
     const tour = /sg-tour-img|sg-real-img/.test(tag);
     const suffix = tour || product
       ? (text ? productSuffix(text, lang) : '')

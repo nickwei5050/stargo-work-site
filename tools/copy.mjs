@@ -80,15 +80,6 @@ export const PARENT_LINE = {
   zh: '由星启出海 Stargo Growth 开发，星启出海是外贸官网与 SEO/GEO 服务品牌（<a href="https://stargogrowth.com/" rel="noopener" style="color:inherit;text-decoration:underline">stargogrowth.com</a>）',
   en: 'Made by Stargo Growth 星启出海, an export website and SEO/GEO agency (<a href="https://stargogrowth.com/" rel="noopener" style="color:inherit;text-decoration:underline">stargogrowth.com</a>)',
 };
-/** 2026-12-08 (owner: no 示意 / 演示数据 labels on the site): the product screens, animations and code-drawn
-    pictures keep their fictitious cast (Müller Handel, Q-1042 …) without a tag on each picture, so the footer of
-    every page says once, in sight, what those tags said. Each picture's alt / aria-label ends with the same
-    statement (tools/motion-scenes.mjs FICTION_NOTE). */
-export const FICTION_LINE = {
-  zh: '本站产品截图和动画里的公司名、人名、单号和金额均为虚构，不是真实客户或订单。',
-  en: 'Company and person names, document numbers and amounts in the product screenshots and animations on this site are fictitious; they are not real customers or orders.',
-};
-
 /* The company's contact details, in ONE place. Everything the site prints or
    links — the footer, the side menu's and the about card's channel buttons,
    the contact page's 「直接联系」 list, the privacy and terms pages, the form's
@@ -182,11 +173,11 @@ export const CHROME = [
      homepage's line reads 「© 2026 STARGO WORK - 」 and neither donor key
      matches it any more. That entry catches it, and every other page passes
      through it unchanged. */
-  ['© 2026 Mōno™ Studio -', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}<br/>${FICTION_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}<br/>${FICTION_LINE.en}`)],
-  ['© 2026 Mōno™ Studio', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}<br/>${FICTION_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}<br/>${FICTION_LINE.en}`)],
-  ['© 2026 STARGO WORK -', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}<br/>${FICTION_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}<br/>${FICTION_LINE.en}`)],
+  ['© 2026 Mōno™ Studio -', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}`)],
+  ['© 2026 Mōno™ Studio', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}`)],
+  ['© 2026 STARGO WORK -', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}`)],
   /* Homepage hero copyright has no trailing hyphen, so the three keys above miss it. */
-  ['<p class="top-text big gray sm">© 2026 STARGO WORK</p>', B(`<p class="top-text big gray sm">© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}<br/>${FICTION_LINE.zh}</p>`, `<p class="top-text big gray sm">© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}<br/>${FICTION_LINE.en}</p>`)],
+  ['<p class="top-text big gray sm">© 2026 STARGO WORK</p>', B(`<p class="top-text big gray sm">© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}</p>`, `<p class="top-text big gray sm">© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}</p>`)],
   ['(Pages)', B('(页面)', '(Pages)')],
   ['(New Projects / Business)', B('(商务合作)', '(Business)')],
   ['(General Inquiries)', B('(运营主体)', '(Legal entity)')],
@@ -427,7 +418,7 @@ export const HOME_MONO = [
   ['Page speed +78%,', B('批准≠已发送；', 'Approved ≠ sent.')],
   ['Bounce rate -13%', B('提交≠已完成。', 'Submitted ≠ done.')],
   ['View pricing', B('认识数字员工', 'AI Workforce')],   // short: at 768 a longer English label covered the two statements beside it
-  ['(Live collaboration)', B('(审批流程 · 非真实客户事件)', '(Approval workflow · not real customer events)')],
+  ['(Live collaboration)', B('(审批流程)', '(Approval workflow)')],
   ['Today 17:01', B('步骤 1', 'Step 1')],
   ['Today 17:02', B('步骤 2', 'Step 2')],
   ['Hey hey!', B('报价草稿已整理', 'Quote draft prepared')],
@@ -1448,7 +1439,7 @@ export const LEGAL = {
     body: B(`
 <p>访问或使用 STARGO WORK 官方网站（以下简称“本站”），即表示你接受以下条款。本站由${LEGAL_ENTITY}（中国广西柳州）运营。</p>
 <h4>内容用途</h4>
-<p>本站内容用于介绍 STARGO WORK 产品与服务。页面中界面图和动画里的公司名、人名与数字均为虚构，用于说明产品工作方式，不是真实客户的账户，也不构成对任何真实客户或结果的陈述。</p>
+<p>本站内容用于介绍 STARGO WORK 产品与服务。页面中的界面图、公司名、人名与数字用于说明产品工作方式，不构成对任何真实客户或结果的陈述。</p>
 <h4>价格与方案</h4>
 <p>本站列出的方案与价格为公开参考价，以人民币计。实际服务范围、续费价格、模型与第三方服务用量，以双方签署的合同或订单为准。我们可能在不另行通知的情况下调整本站的方案与价格。</p>
 <h4>知识产权</h4>
@@ -1464,7 +1455,7 @@ export const LEGAL = {
     `
 <p>By accessing or using the STARGO WORK website (“this site”), you accept the terms below. The site is operated by ${LEGAL_ENTITY}, Liuzhou, Guangxi, China.</p>
 <h4>Purpose of the content</h4>
-<p>The site presents the STARGO WORK product and services. Company names, personal names and figures in the interface images and animations on these pages are fictitious; they show how the product works, are not a real customer’s account, and make no statement about any real customer or result.</p>
+<p>The site presents the STARGO WORK product and services. Interface images, company names, personal names and figures on these pages show how the product works; they make no statement about any real customer or result.</p>
 <h4>Plans and prices</h4>
 <p>Plans and prices listed here are public reference prices in Chinese yuan. The actual scope of service, renewal price and allowance for model and third-party usage are set by the contract or order signed by both parties. Plans and prices on this site may change without notice.</p>
 <h4>Intellectual property</h4>
@@ -2052,7 +2043,7 @@ export const CAP_V6A = {
         /* capareas: the 'crewBoard' scene where C10 was — tasks moving to 待你确认 and 已完成 with results attached. */
         href: '#g10', pill: B('员工能力组', 'AI workforce group'), motion: 'crewBoard' },
       { title: B(`团队分工、${ZW}交流、${ZW}并行与接力`, 'Roles, messaging, parallel work and handoffs'),
-        text: B('协作方式：市场研究员工找到目标客户，产品员工核对规格，销售员工制定开发计划，创意员工准备素材；员工之间直接交流、并行推进，统筹角色复核汇总后交负责人确认。画面不是实时运行的客户业务。', 'How it works: research finds target accounts, a product specialist checks specifications, sales plans outreach and creative prepares assets; the employees message each other and work in parallel, and a coordinator reviews and consolidates the package for the responsible person to confirm. The picture is not a live customer workspace.'),
+        text: B('协作方式：市场研究员工找到目标客户，产品员工核对规格，销售员工制定开发计划，创意员工准备素材；员工之间直接交流、并行推进，统筹角色复核汇总后交负责人确认。', 'How it works: research finds target accounts, a product specialist checks specifications, sales plans outreach and creative prepares assets; the employees message each other and work in parallel, and a coordinator reviews and consolidates the package for the responsible person to confirm.'),
         /* The picture is the code-drawn 'team' scene (owner, 2026-10-23: no
            more AI composites; it replaces the Expert Teams composite,
            sw006-expert-teams.webp). It plays this card's own sentence with
@@ -2060,7 +2051,6 @@ export const CAP_V6A = {
            product engineer, sales and creative, who work in parallel and hand
            off to each other; one question waits for a person, and the
            coordinator gathers the results and stops at a human approval.
-           Its note that the picture is not a live customer workspace stays true of it.
            `motion` names a scene in tools/motion-scenes.mjs; `image` would be
            an editorial id or an `assets/` path (tools/blocks/qx-projects.mjs). */
         href: 'workforce.html#lx-team', pill: B('看团队协作', 'See teamwork'), motion: 'team' },

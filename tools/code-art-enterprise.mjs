@@ -19,7 +19,7 @@
  * pipeline and the cockpit column (another lane) are untouched; the page's
  * motion files are added only where they are not already linked.
  */
-import { motionHost, motionAssets, FICTION_NOTE } from './motion-scenes.mjs';
+import { motionHost, motionAssets } from './motion-scenes.mjs';
 import { escapeHtml } from './lib-html.mjs';
 
 export const ENT_PANEL_SCENES = ['ent-decide', 'ent-verify', 'ent-connect', 'ent-operate'];
@@ -125,7 +125,7 @@ const CARDS = [
 function moduleCard(i, lang) {
   const t = (p) => (typeof p === 'string' ? p : p[lang]);
   const c = CARDS[i];
-  return `<div class="sg-em sg-em-${i + 1}" style="aspect-ratio:${c.ratio}" role="img" aria-label="${escapeHtml(t(c.label) + FICTION_NOTE[lang])}"><div class="sg-em-in" aria-hidden="true">${c.draw(t)}</div></div>`;
+  return `<div class="sg-em sg-em-${i + 1}" style="aspect-ratio:${c.ratio}" role="img" aria-label="${escapeHtml(t(c.label))}"><div class="sg-em-in" aria-hidden="true">${c.draw(t)}</div></div>`;
 }
 
 /* ---------------------------------------------------------------- page */

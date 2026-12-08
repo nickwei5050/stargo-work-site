@@ -4,7 +4,6 @@ import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from 
 import { createHash } from 'node:crypto';
 import { SITE, req } from './paths.mjs';
 import { REAL_ASSETS } from './real-screens.mjs';
-import { FICTION_NOTE } from './motion-scenes.mjs';
 import { CONCEPT_CAPTION } from './editorial-images.mjs';
 const { chromium } = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
@@ -152,11 +151,9 @@ for (const f of files) {
     /* Only the rotating gallery's tiles may be silent: they are 24 pictures in
        a decorative wheel, and the page says in words what they are. Every other
        product image must say it is a demonstration interface. */
-    /* 2026-12-08 (owner): no 示意 / 演示数据 label; the alt describes the screen and ends, once, with
-       FICTION_NOTE (the names and figures shown are fictitious). */
-    const note = FICTION_NOTE[f.startsWith('en/') ? 'en' : 'zh'];
-    assert(alt ? !/演示数据|demo data|示意|[Ii]llustrat/.test(alt) && alt.endsWith(note) && alt.indexOf(note) === alt.length - note.length && alt.length > note.length + 8 : /ro-home-header-img/.test(tag[0]),
-      `${f}: product image alt must describe the screen and end with "${note}" once, without a 示意 / demo-data label — "${alt}"`);
+    /* 2026-12-08 (owner): no 示意 / 演示数据 label and no note about the names and figures; the alt describes the screen. */
+    assert(alt ? alt.length > 8 && !/演示数据|demo data|示意|[Ii]llustrat|虚构|fictitious/.test(alt) : /ro-home-header-img/.test(tag[0]),
+      `${f}: product image alt must describe the screen without a 示意 / demo-data label or fiction note (2026-12-08) — "${alt}"`);
   }
   /* The side menu's 预约企业演示 card sits inside its link, so its photograph
      must stay silent: an alt there would become part of the link's name. */

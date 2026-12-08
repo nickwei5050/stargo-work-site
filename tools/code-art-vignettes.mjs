@@ -47,16 +47,14 @@
  * the card's own two boxes with fewer, larger words, every word >= 12px on
  * screen at every width and clear of the tag (RING, ringSprite, ringHost).
  *
- * Honesty: every host is role="img" with a short sentence that ends with
- * FICTION_NOTE (画面中的名称和数字为虚构 / names and figures shown are
- * fictitious); since 2026-12-08 (owner: no 示意-type labels) no tile carries
- * a pill, and the site footer says the same in sight. The
+ * Honesty: every host is role="img" with a short sentence saying what it
+ * shows; since 2026-12-08 (owner: no 示意-type labels, nothing added about
+ * the names and figures) no tile carries a pill or a note. The
  * pictures claim nothing the pages around them do not; the products are the
  * site's own (AI 创作, 视频制作, 客户会话) and no third-party name appears.
  */
 
 import { RING_STILLS } from './replaceables.mjs';
-import { FICTION_NOTE } from './motion-scenes.mjs';
 import { homeBlueSprite } from './code-art-vignettes-blue.mjs';   // 首页蓝: the homepage mosaic in the homepage palette
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -1023,8 +1021,7 @@ const LABEL = {
   floor: ['工厂 2 号车间平面图：每台设备的运行状态，B3 待料。', 'The floor plan of workshop 2 at the plant: each machine’s state, B3 waiting for stock.'],
 };
 
-/* The drawings show the site's fictitious cast at work, so each sentence ends by saying so (2026-12-08). */
-const vLabel = (key, lang) => LABEL[key][lang === 'zh' ? 0 : 1] + FICTION_NOTE[lang];
+const vLabel = (key, lang) => LABEL[key][lang === 'zh' ? 0 : 1];
 
 /** The shared paint every drawing refers to (ids are unique on the page). */
 const DEFS = '<pattern id="sgv-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,236,220,.045)" stroke-width="1"/></pattern>'

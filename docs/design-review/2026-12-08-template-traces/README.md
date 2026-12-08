@@ -141,3 +141,20 @@
 | verify-motion（1280×720，en/enterprise） | 8 ok、0 failed；裁字警告改前同样存在（#13） |
 
 仍需业主看：截图像素本身还有「DEMO C300 / DEMO B200」「unobtainium」这类测试字样（产品真实截图），要换就得从产品里重截，本轮不动。
+
+## 业主决定：产品画面里的假客户名和金额什么都不加（2026-12-08 13:59Z）
+
+Scott 在本线程回复：「stargowork 产品画面里的假客户名和金额什么都不加」。第三轮按审核意见加上的「虚构」说明全部撤掉，画面本身不动：
+
+- 每页页脚那句「本站产品截图和动画里的公司名、人名、单号和金额均为虚构……」删除（`tools/copy.mjs` 的 `FICTION_LINE` 和 8 处页脚引用）。
+- 每个动画、代码画面、角色卡、产品截图读屏文字末尾的「画面中的名称和数字为虚构。」删除（`tools/motion-scenes.mjs` 的 `FICTION_NOTE` / `FICTION_SCENES`，以及 `code-art-enterprise`、`code-art-people`、`code-art-vignettes`、`editorial-images` 里的拼接）。读屏文字回到只写画面内容。
+- 首页产品导览说明回到「点截图可放大看。」/ “The screens show the Chinese interface. Click a screenshot to enlarge it.”
+- 使用条款「内容用途」一段回到 main 上原来的写法（界面图、公司名、人名与数字用于说明产品工作方式，不构成对任何真实客户或结果的陈述），不再加「均为虚构」。
+- 同一类的两句也撤掉：能力页审批流程小标题回到「(审批流程)」/ “(Approval workflow)”，协作卡句末「画面不是实时运行的客户业务。」删除。
+- 检查脚本跟着改：`verify-editorial`、`verify-integrity` 改为要求产品截图 alt 只描述画面，并且不能带「演示数据 / 示意 / 虚构」这类标注或说明；`qx-projects` 不再要求协作卡那句。
+
+没动的：AI 生成照片和分享卡 alt 末尾的「（AI 生成）」（来源说明，不是对假客户名的说明）；第三方声明里「产品界面……不是真实客户的账户」那句是 main 上原有的图片分类说明，第一轮只删了「示意 / 演示数据」字样，本次没有新加也没有改。
+
+因此 `ai-cross-review-r1 的处理` 表里 #0、#1、#4、#5、#6、#7、#8、#15–#19、#25、#31–#33 里「加 FICTION_NOTE / 页脚说明 / 非真实客户事件」那部分，现在的处理是「业主决定不加说明」，其余改动（logo 墙、模板头像、型号 DEMO 引用、注释等）保留。
+
+检查（本次重跑）：`build-site` + `page-dates` + `google-tag` 通过；`google-tag --check` 42 页各一次；`page-dates --check` 26 页最新；`check-slots` 与改前输出一致；`verify-site` 42 页 0 错误 0 死链；`verify-integrity` 全部 PASS；`verify-editorial` 60/60。生成的页面里搜「虚构 / fictitious / 非真实客户事件 / 画面不是实时」为 0。截图：`owner-nofiction-footer-1440.jpg`（页脚只剩版权、公司名和开发方）、`owner-nofiction-tour-1440.jpg`（导览）。

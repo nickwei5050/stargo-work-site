@@ -32,10 +32,8 @@
  *
  * The hosts are role="img" with a sentence for screen readers; the scenes
  * themselves are aria-hidden drawing. Since 2026-12-08 (owner: no 示意 /
- * 演示数据 labels on the site) no scene carries a tag; a scene that shows
- * company or person names, document numbers or figures ends its sentence
- * with FICTION_NOTE instead, and the site footer says the same in sight
- * (tools/chrome.mjs).
+ * 演示数据 labels on the site, and nothing added about the names and figures
+ * in the pictures) no scene carries a tag or a note.
  */
 import { escapeHtml } from './lib-html.mjs';
 
@@ -236,19 +234,7 @@ Object.assign(MOTION_LABEL, {
   },
 });
 
-/* 2026-12-08: what the old 「（演示数据）」 prefix said, as a plain statement at the end of the sentence. */
-export const FICTION_NOTE = { zh: '画面中的名称和数字为虚构。', en: ' Names and figures shown are fictitious.' };
-export const FICTION_SCENES = new Set([
-  'ent-decide', 'ent-verify', 'ent-connect', 'ent-operate', 'ent-stop', 'feed', 'squad',
-  'cockpit-overview', 'cockpit-blocker', 'cockpit-budget', 'dossier', 'lanes', 'rhythm', 'committee', 'improve',
-  'inbox', 'account', 'quote', 'creative',
-  'desk-growth', 'desk-sales', 'desk-quote', 'desk-erp', 'desk-creative', 'desk-cockpit',
-  'crewSignal', 'crewQuote', 'crewFollow', 'crewCoord', 'deskReport',
-  'areaGrowth', 'areaContext', 'areaDeal', 'areaTeam', 'crewRoles', 'crewBoard',
-  'night', 'board', 'plant',                                                // tools/code-art-atmos.mjs
-  'stage-find', 'stage-sell', 'stage-make', 'stage-pay', 'stage-again', 'org', // tools/code-art-homemore.mjs
-]);
-export const motionLabel = (scene, lang) => MOTION_LABEL[scene][lang] + (FICTION_SCENES.has(scene) ? FICTION_NOTE[lang] : '');
+export const motionLabel = (scene, lang) => MOTION_LABEL[scene][lang];
 
 export function motionHost(scene, lang, extraClass = '', { fit } = {}) {
   const label = motionLabel(scene, lang);

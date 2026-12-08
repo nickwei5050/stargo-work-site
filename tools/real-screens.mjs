@@ -10,13 +10,12 @@
  *   REAL_ASSETS  registry rows in the shape of tools/imagegen/product-assets.json,
  *                which tools/editorial-images.mjs and tools/verify-editorial.mjs
  *                add to the product images;
- *   REAL_TEXT    each crop's [zh, en] sentence (tools/editorial-images.mjs adds
- *                FICTION_NOTE: the names and figures shown are fictitious);
+ *   REAL_TEXT    each crop's [zh, en] sentence (used as the alt as it is);
  *   realShot()   the markup of one slot: the picture (a second crop for upright
  *                screens when the slot changes shape there) and the small tag
  *                that says what it is, 真实界面 / Real screen (2026-12-08: the
- *                second half, 演示数据 / demo data, is gone; the alt and the
- *                site footer say the names and figures are fictitious);
+ *                second half, 演示数据 / demo data, is gone and nothing
+ *                replaces it);
  *   REAL_CSS     the sheet the slot needs (css/stargo-real.css), and withRealCss(),
  *                which links it once before </head>.
  *
@@ -44,7 +43,7 @@ for (const spec of specs) {
   for (const s of spec.shots) {
     if (!s.out) throw new Error(`real-screens/${spec.file}: ${s.id} is not cut yet (python3 tools/real-screens.py)`);
     if (REAL_TEXT[s.id]) throw new Error(`real-screens: ${s.id} is listed twice`);
-    if (!Array.isArray(s.alt) || s.alt.length !== 2 || /演示数据|demo data|虚构|fictitious/i.test(s.alt.join(' '))) throw new Error(`real-screens/${spec.file}: ${s.id} needs [zh, en] alt text without a demo-data or fiction note (the build adds FICTION_NOTE)`);
+    if (!Array.isArray(s.alt) || s.alt.length !== 2 || /演示数据|demo data|虚构|fictitious/i.test(s.alt.join(' '))) throw new Error(`real-screens/${spec.file}: ${s.id} needs [zh, en] alt text without a demo-data or fiction note (2026-12-08)`);
     const parent = s.src.startsWith('asset:') ? s.src.slice(6) : null;
     REAL_ASSETS.push({
       id: s.id,
