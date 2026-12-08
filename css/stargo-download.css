@@ -141,11 +141,10 @@
 @media (max-width: 767px) {
   .sg-dl-qr { display: none; }   /* already on the phone */
   .sg-dl-grid { grid-template-columns: 1fr; }
+  .sg-dl-card-head { flex-direction: row; align-items: center; }   /* one card per row: the header lies flat with it */
 }
 @media (max-width: 560px) {
   .sg-dl-inner { width: calc(100% - 32px); }
-  .sg-dl-grid { grid-template-columns: 1fr; }
-  .sg-dl-card-head { flex-direction: row; align-items: center; }
   .sg-dl-pick-actions .sg-dl-btn { flex: 1 1 100%; }
   .sg-dl-for strong { font-size: 22px; }
 }

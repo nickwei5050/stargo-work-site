@@ -13,7 +13,7 @@
    "max": 1600,
    "what": "lower half of the case: the buyer's message, the suggested next step, the reply draft with 提交审批, and the AI assistant's actions beside it (top right cell; its top band, the date and sender line, and its right band are never seen)",
    "alt": [
-    "Sales Desk 里的一封询盘：Alex Morgan 请报 4 台设备，DAP 发往瑞典斯德哥尔摩；下面是系统建议的下一步和给客户的回复草稿，AI 可以帮你做这一步",
+    "Sales Desk 里的一封询盘：Alex Morgan 请报 4 台，DAP 发往瑞典斯德哥尔摩；下面是系统建议的下一步和给客户的回复草稿，AI 可以帮你做这一步",
     "An inquiry in Sales Desk: Alex Morgan asks for a quote on 4 units, DAP to Stockholm, Sweden; below it, the suggested next step and the reply draft, with AI ready to take that step"
    ],
    "out": {
@@ -59,7 +59,7 @@
    "max": 1128,
    "what": "the same case on a phone, from under the model and quantity chips: the date, the buyer's message, 下一步 with 让 AI 做这一步, then the reply tab (portrait screens). A portrait cell from 768px up shows it down to the line under 下一步, so the tag in its inner corner sits on the gap there, clear of the button; the conversation pane's scroll thumb at the right edge is left out",
    "alt": [
-    "手机上的同一封询盘：Alex Morgan 请报 4 台设备，DAP 发往瑞典斯德哥尔摩；下面是系统建议的下一步，AI 可以帮你做这一步",
+    "手机上的同一封询盘：Alex Morgan 请报 4 台，DAP 发往瑞典斯德哥尔摩；下面是系统建议的下一步，AI 可以帮你做这一步",
     "The same inquiry on a phone: Alex Morgan asks for a quote on 4 units, DAP to Stockholm, Sweden; below it, the suggested next step, with AI ready to take it"
    ],
    "out": {

@@ -34,7 +34,7 @@ const walk = (dir, rel, out, all = false) => {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const r = rel ? `${rel}/${e.name}` : e.name;
     // Markdown under assets/ is the build's own provenance notes, not site content: not published (2026-12-08)
-    if (e.isDirectory()) walk(`${dir}/${e.name}`, r, out, all); else if (all || !/\.md$/i.test(e.name)) out.add(r);
+    if (e.isDirectory()) walk(`${dir}/${e.name}`, r, out, all); else if (all || !(/\.md$/i.test(e.name) && r.startsWith('assets/'))) out.add(r);
   }
 };
 // Every published page must carry the Google tag once, right after <head> (tools/google-tag.mjs); stop before

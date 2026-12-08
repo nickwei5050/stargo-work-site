@@ -1062,7 +1062,7 @@ const ALT = {
   load: '430 120 300 380',    // the far end of the 40HQ, pallets still to load
 };
 
-/** One tile: the host, its windows onto the drawing, its tag. */
+/** One tile: the host and its windows onto the drawing (no tag since 2026-12-08). */
 export function vignetteHost(key, lang, cls = '') {
   if (!LABEL[key]) throw new Error(`vignettes: no label for ${key}`);
   const label = vLabel(key, lang);
@@ -1084,8 +1084,8 @@ export function ringSprite(lang, keys) {
   return `<svg class="sgv-sprite" aria-hidden="true" focusable="false" width="0" height="0"><defs>${DEFS}</defs>${groups}</svg>`;
 }
 
-/** One ring card: the host, its two drawings (css/stargo-vignettes.css shows
-    one by the card's width), its tag. Same name and tag as a mosaic tile. */
+/** One ring card: the host and its two drawings (css/stargo-vignettes.css shows
+    one by the card's width). Same name as a mosaic tile; no tag since 2026-12-08. */
 export function ringHost(key, lang) {
   if (!LABEL[key]) throw new Error(`vignettes: no label for ${key}`);
   const label = vLabel(key, lang);

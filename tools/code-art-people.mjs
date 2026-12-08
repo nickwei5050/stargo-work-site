@@ -105,7 +105,7 @@ const ROLES = [
  * One marquee role card as code, in place of the card's `<img
  * class="lx-feature-hero-image">`. It keeps that class, so it fills the card's
  * 1 : 1.28 box exactly as the picture did, under the card's own name panel
- * and tag (which still slide in on hover). `i` is the role's index in
+ * (which still slides in on hover; the tag was removed on 2026-12-08). `i` is the role's index in
  * LX_FEATURE_WORKFORCE.roles; `roleName` is that role's full name.
  */
 export function roleCard(i, lang, roleName) {

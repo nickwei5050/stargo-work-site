@@ -80,8 +80,8 @@ export function render(frag, ctx) {
     if (!/^workforce\.html(#lx-(role-groups|team))?$/.test(href) && href !== groupHref) throw new Error(`qx-projects: ${href} is neither the workforce page (or one of its two sections) nor ${groupHref}`);
   }
   /* The directory card has to say what 288 is (a role directory), and the
-     teamwork card that its picture is an illustration and that the employees
-     work with each other. */
+     teamwork card that the employees work with each other. (Since 2026-12-08
+     the picture carries no label: owner rule, no 示意-type labels on pages.) */
   const [dir, , team] = T.cards.map((c) => t(c.text));
   if (ctx.lang === 'zh' ? !/岗位目录/.test(dir) : !/role directory/.test(dir)) throw new Error('qx-projects: the 288 card no longer says 288 is a role directory');
   if (ctx.lang === 'zh' ? !/直接交流/.test(team) : !/message each other/.test(team)) throw new Error('qx-projects: the teamwork card lost its account of the employees working with each other');

@@ -1,0 +1,34 @@
+[
+  {
+    "zh": "页面交互运行时（页面加载的 app 脚本及其分块），随网站所有者购买的设计素材从建站平台导出，按导出时附带的许可使用；jQuery 3.5.1（MIT）",
+    "en_draft": "The page interaction runtime (the app script each page loads, and its chunks), exported from the site-building platform with the design assets the site owner purchased and used under the licence that came with that export; jQuery 3.5.1 (MIT)",
+    "files": [
+      "tools/copy.mjs (notices, third-party list)"
+    ],
+    "direction": "zh → en"
+  },
+  {
+    "zh": "首页中心视频是网站所有者购买的设计素材里的一段银色轨道动画，已压缩并自托管。",
+    "en_draft": "The film at the center of the homepage is a silver orbital animation from the design assets the site owner purchased, compressed and self-hosted as brand imagery.",
+    "files": [
+      "tools/copy.mjs (notices)"
+    ],
+    "direction": "zh → en (first sentence; the rest of the English paragraph is unchanged)"
+  },
+  {
+    "zh": "本站使用的第三方授权设计素材、页面交互运行时、库与字体不属于上述所有权范围，其许可见“第三方声明”。",
+    "en_draft": "Third-party licensed design assets, the page interaction runtime, libraries and fonts used by the site are outside that ownership and are licensed as described on the Notices page.",
+    "files": [
+      "tools/copy.mjs (terms, intellectual property)"
+    ],
+    "direction": "zh → en"
+  },
+  {
+    "en": "A Sales Desk conversation on the phone: Adventure Works asks for 8 units delivered to Houston, USA, CIF, with the model and quantity already picked out",
+    "zh_draft": "成交工作台手机端的客户会话：Adventure Works 询价 8 台，运到美国休斯敦，CIF，型号和数量已识别出来",
+    "files": [
+      "tools/real-screens/home-panels.json"
+    ],
+    "direction": "en → zh"
+  }
+]

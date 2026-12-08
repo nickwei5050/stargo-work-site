@@ -87,40 +87,40 @@
 
 | # | 级别 | 文件 | 处理 |
 |---|---|---|---|
-| 0 | blocker | js/stargo-motion-quote.js | 已修：quote 场景读屏文字末尾加 FICTION_NOTE；每页页脚写明产品动画里的公司名、单号、金额为虚构。画面上不贴角标（业主禁这类标注；业主决定卡待回复，改选再调整）。 |
-| 1 | blocker | README（截图角标、alt、首页说明） | 已修：所有产品截图 alt 以「画面中的名称和数字为虚构。」结尾（verify-editorial、verify-integrity 强制）；首页导览说明恢复为「截图里的公司名、人名和数字为虚构，不是真实客户的记录。」中英一致。角标「真实界面」保留，见 #33。 |
+| 0 | blocker | js/stargo-motion-quote.js | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：quote 场景读屏文字末尾加 FICTION_NOTE；每页页脚写明产品动画里的公司名、单号、金额为虚构。画面上不贴角标（业主禁这类标注；业主决定卡待回复，改选再调整）。 |
+| 1 | blocker | README（截图角标、alt、首页说明） | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：所有产品截图 alt 以「画面中的名称和数字为虚构。」结尾（verify-editorial、verify-integrity 强制）；首页导览说明恢复为「截图里的公司名、人名和数字为虚构，不是真实客户的记录。」中英一致。角标「真实界面」保留，见 #33。 |
 | 2 | blocker | README（DEMO 型号、导览单号） | 已修：alt 不再引用型号（「已识别出型号和数量」），截图像素里的 DEMO 字样不再被改写；tools/data/tour.json 恢复原样（见 #24）。 |
 | 3 | major | README（AI 概念图） | 已修：CONCEPT_CAPTION 改为「（AI 生成）/ (AI-generated)」，og/twitter alt 同步。 |
-| 4 | major | README（审批流程标签） | 已修：「(审批流程 · 非真实客户事件)」/「(Approval workflow · not real customer events)」。 |
-| 5 | major | README（协作卡） | 已修：句末加「画面不是实时运行的客户业务。」/「The picture is not a live customer workspace.」；qx-projects.mjs 构建检查改为要求这句。 |
-| 6 | major | README（使用条款） | 已修：「页面中界面图和动画里的公司名、人名与数字均为虚构……不是真实客户的账户」。 |
-| 7 | major | js/stargo-motion-creative.js | 已修：同 #0（creative 场景读屏文字 + 页脚）。 |
-| 8 | major | js/stargo-motion-rolecard.js | 已修：同 #0（deskReport 场景读屏文字 + 页脚）。 |
+| 4 | major | README（审批流程标签） | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：「(审批流程 · 非真实客户事件)」/「(Approval workflow · not real customer events)」。 |
+| 5 | major | README（协作卡） | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：句末加「画面不是实时运行的客户业务。」/「The picture is not a live customer workspace.」；qx-projects.mjs 构建检查改为要求这句。 |
+| 6 | major | README（使用条款） | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：「页面中界面图和动画里的公司名、人名与数字均为虚构……不是真实客户的账户」。 |
+| 7 | major | js/stargo-motion-creative.js | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：同 #0（creative 场景读屏文字 + 页脚）。 |
+| 8 | major | js/stargo-motion-rolecard.js | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：同 #0（deskReport 场景读屏文字 + 页脚）。 |
 | 9 | major | tools/blocks/qx-orbit.mjs | 已修：删掉空替换和过时注释；九张缩略图的 aria-label 早已无「示意」（code-art-capareas.mjs，dist 扫描 0 命中）。 |
 | 10 | major | css/stargo-download.css | 已修：768–991px 两列；截图 r1fix-download-768.jpg。 |
 | 11 | minor | js/stargo-motion-atmos.js | 已修：标题「U 形产线 / U-shaped line」，读屏「一条 U 形产线的线描图」，不再叫车间平面。 |
 | 12 | minor | tools/blog-art.mjs | 已修：封面读屏文字前加「封面图：/ Cover: 」。 |
 | 13 | minor | README（verify-motion 1280 裁字） | 反驳：同一视口、同一取样点（near@0.92）对比改前 e495a96，改前同样裁掉「Connected 3/5、Connected×3、Set access」（另加角标本身）；不是这次引入的。 |
 | 14 | nit | css/stargo-real.css | 已修：注释改写，删掉不再用的 `<i>` 规则。 |
-| 15 | blocker | tools/code-art-enterprise.mjs | 已修：5 张卡读屏文字末尾加 FICTION_NOTE；页脚说明。没有恢复画面角标（同 #0）。 |
-| 16 | blocker | tools/code-art-homemore.mjs | 已修：stage-find…org 6 个场景在 FICTION_SCENES 里，读屏文字末尾加 FICTION_NOTE。 |
-| 17 | blocker | tools/code-art-atmos.mjs | 已修：night、board、plant 加 FICTION_NOTE；request 不含虚构客户，不加。 |
-| 18 | major | tools/code-art-people.mjs | 已修：角色卡读屏文字末尾加 FICTION_NOTE；注释改写。 |
-| 19 | major | tools/code-art-vignettes.mjs | 已修：每个小插图读屏文字末尾加 FICTION_NOTE；头部注释改写；「the the plant」修掉。 |
+| 15 | blocker | tools/code-art-enterprise.mjs | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：5 张卡读屏文字末尾加 FICTION_NOTE；页脚说明。没有恢复画面角标（同 #0）。 |
+| 16 | blocker | tools/code-art-homemore.mjs | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：stage-find…org 6 个场景在 FICTION_SCENES 里，读屏文字末尾加 FICTION_NOTE。 |
+| 17 | blocker | tools/code-art-atmos.mjs | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：night、board、plant 加 FICTION_NOTE；request 不含虚构客户，不加。 |
+| 18 | major | tools/code-art-people.mjs | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：角色卡读屏文字末尾加 FICTION_NOTE；注释改写。 |
+| 19 | major | tools/code-art-vignettes.mjs | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：每个小插图读屏文字末尾加 FICTION_NOTE；头部注释改写；「the the plant」修掉。 |
 | 20 | minor | tools/blog.mjs | 已修：「比如老板这样交办 / Say the owner asks」「比如这样提需求 / Say the brief reads」。 |
 | 21 | nit | tools/code-art-atmos.mjs | 已修：the the plant → the plant（另两处在 JS 注释和 vignettes）。 |
 | 22 | nit | tools/blog.mjs | 已修：「举几个例子 / A few examples」。 |
 | 23 | blocker | tools/editorial-images.mjs | 已修：同 #3。 |
 | 24 | blocker | tools/data/tour.json | 已修：恢复原样。这个文件是 tools/extract-data.mjs 从产品源码导出的数据，不在任何页面上（42 页搜 Moto Verde / 4471 / Q-2210 均 0 命中），不该手改。 |
-| 25 | major | tools/editorial-images.mjs | 已修：产品和导览截图 alt 末尾加 FICTION_NOTE；live52 alt 不再引用型号；过时注释改写。 |
+| 25 | major | tools/editorial-images.mjs | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：产品和导览截图 alt 末尾加 FICTION_NOTE；live52 alt 不再引用型号；过时注释改写。 |
 | 26 | major | tools/copy.mjs（定价人像） | 已修：4 张模板人像撤下（规则 2，图库人像不能靠删标注留下）。 |
-| 27 | major | tools/copy.mjs（协作句） | 已修：同 #5。 |
+| 27 | major | tools/copy.mjs（协作句） | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：同 #5。 |
 | 28 | major | tools/copy.mjs（使用条款） | 已修：生效日 2026-12-08（与 page-dates.json 一致）；知识产权条款写「第三方授权设计素材、库与字体不属于上述所有权范围」。 |
 | 29 | major | tools/copy.mjs（第三方声明） | 已修：运行时清单写回页面交互运行时和 Lottie 的加载方（不写平台名），日期 2026-12-08；logo 墙已从首页撤下，声明不再需要提它。 |
 | 30 | minor | tools/downloads.mjs | 已修：安装说明加「iPhone、iPad 与其他手机：用 Safari 或微信打开你企业的工作台地址……」，不写上线时间。 |
-| 31 | blocker | tools/product-tour.mjs | 已修：同 #1，中英两句一致。 |
-| 32 | major | tools/motion-scenes.mjs | 已修：同 #16，46 个场景。 |
-| 33 | major | tools/real-screens.mjs | 部分修、部分反驳：已修注释、去掉空的 `<i>`；每张真实截图 alt 以 FICTION_NOTE 结尾（verify-integrity 强制）。角标仍只写「真实界面」：界面本身确实是产品真实截图；再贴第二段字就是业主要撤的那类逐图标注，所以改在页脚和 alt 说明。业主若在决定卡改选，再调整。 |
+| 31 | blocker | tools/product-tour.mjs | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：同 #1，中英两句一致。 |
+| 32 | major | tools/motion-scenes.mjs | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 已修：同 #16，46 个场景。 |
+| 33 | major | tools/real-screens.mjs | 〔13:59Z 业主决定后撤回：加的「虚构 / 非真实客户事件 / 不是实时」说明已删，见下节〕 部分修、部分反驳：已修注释、去掉空的 `<i>`；每张真实截图 alt 以 FICTION_NOTE 结尾（verify-integrity 强制）。角标仍只写「真实界面」：界面本身确实是产品真实截图；再贴第二段字就是业主要撤的那类逐图标注，所以改在页脚和 alt 说明。业主若在决定卡改选，再调整。 |
 | 34 | major | tools/real-screens/home-panels.json | 已修：alt 不再引用型号（像素仍是原图）。 |
 | 35 | major | tools/real-screens/theatre.json | 已修：同 #34。 |
 | 36 | major | tools/verify-editorial.mjs | 已修：业主照片 alt 和分享卡 alt 必须以「（AI 生成）」结尾一次；产品截图 alt 必须以 FICTION_NOTE 结尾一次。 |
@@ -158,3 +158,57 @@ Scott 在本线程回复：「stargowork 产品画面里的假客户名和金额
 因此 `ai-cross-review-r1 的处理` 表里 #0、#1、#4、#5、#6、#7、#8、#15–#19、#25、#31–#33 里「加 FICTION_NOTE / 页脚说明 / 非真实客户事件」那部分，现在的处理是「业主决定不加说明」，其余改动（logo 墙、模板头像、型号 DEMO 引用、注释等）保留。
 
 检查（本次重跑）：`build-site` + `page-dates` + `google-tag` 通过；`google-tag --check` 42 页各一次；`page-dates --check` 26 页最新；`check-slots` 与改前输出一致；`verify-site` 42 页 0 错误 0 死链；`verify-integrity` 全部 PASS；`verify-editorial` 60/60。生成的页面里搜「虚构 / fictitious / 非真实客户事件 / 画面不是实时」为 0。截图：`owner-nofiction-footer-1440.jpg`（页脚只剩版权、公司名和开发方）、`owner-nofiction-tour-1440.jpg`（导览）。
+
+## ai-cross-review-r2 的处理
+
+第 2 轮（Cursor，文字，`ai-cross-review-r2.json`）：request_changes，40 条（6 blocker、22 major、9 minor、3 nit）。其中大半要求把「名称和数字不是真实客户 / 订单」这类说明加回产品截图、动画读屏文字、导览、页脚或条款，或者删掉画面里的假客户名和金额。**业主 2026-12-08 13:59Z 已经在本线程定了：「stargowork 产品画面里的假客户名和金额什么都不加」**，所以这些条目按业主决定反驳，画面和读屏文字都不动；不是这一类的问题照常修。
+
+| # | 级别 | 文件 | 处理 |
+|---|---|---|---|
+| 1 | blocker | README（13:59 决定） | 反驳：业主决定，不加说明，也不删名字和数字。 |
+| 2 | major | README（首页四张卡） | 反驳：四张卡现在是公司自己的工作原则（报价前核对历史和价格政策、先挑一条流程做、先核实补货信号、记下成败再改进），没有示例角色、客户、场景结果或虚构说话人；署名是 STARGO WORK 和它的字标，没有人像。审核给的修法本身就写了「句子已经是产品原则、不含示例角色和客户的卡可以留」。另按 #19 去掉了引号。 |
+| 3 | major | css/stargo-real.css | 反驳：「真实界面 / Real screen」说的是界面本身是产品的真实界面，这是事实；像素里的 DEMO C300 / B200、unobtainium 要从产品里重截，已列进「仍需业主看」，业主决定画面不加说明。 |
+| 4 | minor | css/stargo-download.css | 已修：单列卡片的横排卡头挪到和单列网格同一个 767px 断点。 |
+| 5 | minor | README（r1 表） | 已修：r1 表里 17 行在「处理」前标了「13:59Z 业主决定后撤回」。 |
+| 6 | major | ai-cross-review-r1.json | 反驳：这是第 1 轮的原始审核记录，按规矩不改；它里面互相矛盾的修法都已被业主 13:59 的决定取代，现行做法以本 README 为准。 |
+| 7 | minor | ai-cross-review-r1.json | 反驳：同 #6。 |
+| 8 | nit | ai-cross-review-r1.json | 反驳：同 #6；r1 表 #22 用的是「举几个例子 / A few examples」。 |
+| 9 | blocker | js/stargo-motion-quote.js | 反驳：业主决定。空的 tagline 不占位：`css/stargo-motion.css` 第 544–545 行 `.sgs-tagline:empty, .sgc-tagline:empty, .sg-tag:empty … { display: none !important; }`。 |
+| 10 | blocker | js/stargo-motion-creative.js | 反驳：同 #9。 |
+| 11 | major | js/stargo-motion-atmos.js | 反驳：同 #9；不把「演示数据」加回去（它在业主的标注词清单里）。 |
+| 12 | major | tools/code-art-enterprise.mjs | 反驳：业主决定。 |
+| 13 | major | tools/code-art-atmos.mjs | 反驳：业主决定。 |
+| 14 | major | js/stargo-motion-rolecard.js 等 | 反驳：空标签不显示（同 #9 的 CSS），页面上没有空胶囊；周报数字属于业主决定不加说明的画面。 |
+| 15 | minor | tools/blocks/qx-projects.mjs | 已修：注释改成和断言一致（协作卡要写员工之间直接交流；画面按业主规则不加标注）。 |
+| 16 | blocker | tools/code-art-homemore.mjs | 反驳：业主决定。 |
+| 17 | major | tools/code-art-vignettes.mjs | 反驳：业主决定。 |
+| 18 | major | tools/code-art-people.mjs | 反驳：业主决定；第 108 行注释已改成「标签 12-08 已删」。 |
+| 19 | major | tools/copy.mjs（四张卡） | 已修：四句去掉「」和 “ ”，不再是引语；注释重写（工作原则、没有人像、价格页和关于页的滑块 12-08 已撤）。署名保留：是公司自己的原则，不是评价。 |
+| 20 | major | tools/copy.mjs:421 | 反驳：「非真实客户事件」正是业主 13:59 决定撤掉的那类说明。 |
+| 21 | major | tools/copy.mjs:879 | 反驳：价格卡上的 4 张模板人像 12-08 已撤（`dist/pricing.html` 没有 `client-avatar`），「人像为示意」已无对象，删掉是对的；剩下的是 288 这个数字本身。 |
+| 22 | major | tools/copy.mjs:2046 | 反驳：同 #20。 |
+| 23 | major | tools/copy.mjs（声明和条款） | 已修一部分：运行时改写成「随网站所有者购买的设计素材从建站平台导出，按导出时附带的许可使用」，首页视频写成「网站所有者购买的设计素材里的一段银色轨道动画」，条款的所有权句把「页面交互运行时」和第三方授权设计素材、库、字体一起排除在外。中文是我写的原文，英文是草稿，放进 `r2-translate-segments.json` 等电脑端 CLI 重译。反驳一部分：不写模板名和平台名（业主规则）；条款「内容用途」仍写「不构成对任何真实客户或结果的陈述」，是 main 原有的话。 |
+| 24 | minor | tools/downloads.mjs | 已修：小标题改「iPhone 与 iPad」/「iPhone and iPad」。 |
+| 25 | nit | tools/code-art-vignettes.mjs | 已修：两处注释改成无标签。 |
+| 26 | major | tools/editorial-images.mjs | 反驳：业主决定。 |
+| 27 | major | tools/product-tour.mjs | 反驳：业主决定。 |
+| 28 | major | tools/real-screens.mjs | 反驳：业主决定。 |
+| 29 | major | tools/real-screens/home-panels.json | 已修一部分：中文 alt 不再说「客户原话」，改成和英文同样的事实「Adventure Works 询价 8 台，运到美国休斯敦，CIF，型号和数量已识别出来」（草稿，进 CLI 队列）。名字和地点按业主决定保留。 |
+| 30 | major | tools/motion-scenes.mjs | 反驳：业主决定。另已修：crewQuote 英文去掉「sample」，和中文「A-300询盘」一致。 |
+| 31 | minor | tools/real-screens/theatre.json | 已修：「4 台设备」改「4 台」，中英一致（两处）。 |
+| 32 | minor | tools/make-dist.mjs | 已修：只跳过 `assets/` 下的 .md。 |
+| 33 | blocker | tools/verify-integrity.mjs | 已修一部分：标签按页面绑定（`capabilities.html` 只认「真实界面」，`en/capabilities.html` 只认「Real screen」）；alt 检查改用新文件 `tools/owner-labels.mjs` 里一份不分大小写的业主标注词表。反驳一部分：不恢复「演示数据」说明（业主决定）。 |
+| 34 | blocker | tools/verify-editorial.mjs | 已修一部分：注释改成现行规则，alt 检查用同一份不分大小写的词表。反驳一部分：同 #33。 |
+| 35 | major | tools/verify-restore.mjs:312 | 已修一部分：第 3 张卡的读屏文字用同一份词表。反驳一部分：不要求加「这是图画」的说明（业主决定）。 |
+| 36 | major | tools/verify-motion.mjs | 已修：画面上只要出现词表里的词就算失败，不看透明度；宿主 aria-label 里出现也算失败；删掉标签字号的警告。每个宿主都单独测量，首页两扇门各自都会被读到。 |
+| 37 | major | tools/verify-restore.mjs:303 | 已修：断言页面上没有「(Partners)」「我们服务过的品牌」「Brands we have served」。 |
+| 38 | minor | tools/verify-restore.mjs:316 | 已修：要求正好 4 个署名、用 textContent 读，读四句正文并要求不是引语，标题按页面语言分别判断。 |
+| 39 | minor | tools/verify-restore.mjs:382 | 已修：`.cn-about-reviews` 必须为 0，`.cn-about` 和 `.cn-about-projects` 各 1。 |
+| 40 | nit | tools/verify-restore.mjs:534 | 已修：删掉 `if (false)` 的 mono-partners；博客封面注释改成「没有示意 / Illustration 标签」。 |
+
+### 本轮检查
+- `node tools/build-site.mjs` + `page-dates` + `google-tag`：通过，42 页；8 页日期更新为 2026-12-08（首页、条款、声明、下载页，中英）。
+- `verify-integrity`：0 FAIL；`verify-editorial`：60/60；`verify-site`：42 页 0 错误 0 死链。
+- `verify-motion`（1280×720，首页中英 + 能力页）：22 ok、0 failed。第一次跑时词表里还有「待确认」，首页 loop 场景里产品界面本身显示的「贸易术语 待确认」被判失败；这是产品画面里的字段状态，属于正常用法，所以词表只收给画面打折扣的词（示意、示例、仅供参考、参考图、效果图、演示数据、占位、虚构、illustrat、placeholder、coming soon、demo data 等），不收「待确认」这类状态词。
+- `verify-restore` 改动的几条（四张原则卡、合作方标题、cinery 三个区块）单独在浏览器里跑过：中英首页 4 个署名都是 STARGO WORK、4 句都不是引语、标题按语言对；页面上没有合作方标题；关于页 `.cn-about-reviews` 0、`.cn-about` 1、`.cn-about-projects` 1。整套 `verify-restore` 在云端会被外部请求（Google 标签经代理被拒，`ERR_TUNNEL_CONNECTION_FAILED`）打成 console 错误，结果不作数，以自托管 CI 的结果为准。
+- 截图 `r2fix-download-640.jpg`：640px 宽时三张下载卡单列，卡头横排。

@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { SITE, req } from './paths.mjs';
 import { REAL_ASSETS } from './real-screens.mjs';
 import { CONCEPT_CAPTION } from './editorial-images.mjs';
+import { OWNER_LABELS } from './owner-labels.mjs';
 const { chromium } = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
@@ -144,15 +145,13 @@ for (const f of files) {
   for (const tag of html.matchAll(/<img\b[^>]*stargo-(?:editorial|product)[^>]*>/g)) {
     assert(/\balt="/.test(tag[0]) && /\bwidth="/.test(tag[0]) && /\bheight="/.test(tag[0]), `${f}: image metadata`);
   }
-  /* A product screenshot is a demonstration interface: its alt says so in the
-     page's language, so nothing reads as a real customer's screen. */
+  /* A product screenshot's alt says what the screen shows, in the page's language. Since 2026-12-08 (owner) it
+     carries no 示意-type label and no note about the names and figures in it. */
   for (const tag of html.matchAll(/<img\b[^>]*stargo-product[^>]*>/g)) {
     const alt = tag[0].match(/\balt="([^"]*)"/)?.[1] ?? '';
     /* Only the rotating gallery's tiles may be silent: they are 24 pictures in
-       a decorative wheel, and the page says in words what they are. Every other
-       product image must say it is a demonstration interface. */
-    /* 2026-12-08 (owner): no 示意 / 演示数据 label and no note about the names and figures; the alt describes the screen. */
-    assert(alt ? alt.length > 8 && !/演示数据|demo data|示意|[Ii]llustrat|虚构|fictitious/.test(alt) : /ro-home-header-img/.test(tag[0]),
+       a decorative wheel, and the page says in words what they are. */
+    assert(alt ? alt.length > 8 && !OWNER_LABELS.test(alt) : /ro-home-header-img/.test(tag[0]),
       `${f}: product image alt must describe the screen without a 示意 / demo-data label or fiction note (2026-12-08) — "${alt}"`);
   }
   /* The side menu's 预约企业演示 card sits inside its link, so its photograph

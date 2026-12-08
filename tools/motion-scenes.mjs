@@ -189,7 +189,7 @@ export const MOTION_LABEL = {
   },
   crewQuote: {
     zh: '报价 AI 员工为 Ahmed Al-Rashid 的 A-300询盘逐行生成报价 Q-1046，底价校验发现单价低于底价，报价提交审批，等你批准，批准前不会发给客户。',
-    en: 'The Quotation AI builds quote Q-1046 line by line for Ahmed Al-Rashid’s A-300 sample inquiry; the floor-price check finds the unit price below the floor, so the quote waits for your approval and nothing goes to the buyer first.',
+    en: 'The Quotation AI builds quote Q-1046 line by line for Ahmed Al-Rashid’s A-300 inquiry; the floor-price check finds the unit price below the floor, so the quote waits for your approval and nothing goes to the buyer first.',
   },
   crewFollow: {
     zh: '报价发出后，Müller Handel 三天没有回复；跟进 AI 员工起草了一封跟进信，停在待你确认，你确认后才会发出。',

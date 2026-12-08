@@ -34,6 +34,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { ALL_PAGES } from './chrome.mjs';
 import { SITE, req } from './paths.mjs';
+import { OWNER_LABELS } from './owner-labels.mjs';
 
 const pw = req('@playwright/test');
 process.chdir(SITE);
@@ -52,7 +53,7 @@ const NAV = +(process.env.NAV_TIMEOUT || 60000);
 
 /* In-page kit, installed once per page as window.__vm. */
 const KIT = `window.__vm = (() => {
-  const TAG = /动态示意|演示数据|示意|Illustrative|Illustration|[Dd]emo data/;
+  const TAG = new RegExp(${JSON.stringify(OWNER_LABELS.source)}, 'i');   // the owner's label list, tools/owner-labels.mjs
   const INF = [-1e9, -1e9, 1e9, 1e9];
   const hosts = () => [...document.querySelectorAll('[data-sg-scene]')];
   const vp = () => [0, 0, innerWidth, innerHeight];
@@ -144,7 +145,7 @@ const KIT = `window.__vm = (() => {
     return w.how ? w : { how: 'none', why: 'not shown anywhere in its section (' + (w.why || s.why) + ')' };
   }
   async function measure(i, rm) {
-    const h = hosts()[i], o = { scene: h.dataset.sgScene, fit: h.dataset.sgFit || '', label: (h.getAttribute('aria-label') || '').length, hidden: h.getAttribute('aria-hidden') === 'true' };
+    const h = hosts()[i], o = { scene: h.dataset.sgScene, fit: h.dataset.sgFit || '', label: (h.getAttribute('aria-label') || '').length, labelHit: TAG.test(h.getAttribute('aria-label') || ''), hidden: h.getAttribute('aria-hidden') === 'true' };
     let st = h.querySelector(':scope > .sg-mo-stage');
     for (let k = 0; k < 14 && !(st && st.childElementCount); k++) { await sleep(150); st = h.querySelector(':scope > .sg-mo-stage'); }
     o.built = !!(st && st.childElementCount);
@@ -267,13 +268,14 @@ for (const v of VIEWPORTS) {
         if (RM && (m.mut > 2 || m.clock > 0)) why.push(`ticks under reduced motion (clock +${m.clock} s, ${m.mut} changes)`);
         if (Math.max(...m.stageOut) > 2) why.push(`stage outside its host by ${m.stageOut.join('/')} px (l/t/r/b), scale ${m.scale}`);
         // 2026-12-08 (owner): no 示意 / 演示数据 label on the site, so a scene must carry none
-        if (m.tag && m.tag.op >= 0.05) why.push(`carries a 示意 / demo-data label (${JSON.stringify(m.tag)})`);
+        // at any opacity, and in the host's aria-label too; every host is measured, so each door half is read on its own
+        if (m.tag) why.push(`carries a 示意-type label (${JSON.stringify(m.tag)})`);
+        if (m.labelHit) why.push('aria-label carries a 示意-type label');
         if (!m.label && !m.hidden) why.push('host has no aria-label');
       }
       const warn = [];
       if (m.nSmall) warn.push(`${m.nSmall} text(s) under 12px: ${m.small.join(', ')}`);
       if (m.nCut) warn.push(`${m.nCut} text(s) cut: ${m.cut.join(', ')}`);
-      if (m.tag && m.tag.px < 11.95) warn.push(`tag ${m.tag.px}px`);
       if (!RM && m.built && m.mut < 1) warn.push(`picture static for ${m.ms} ms`);
       row.status = why.length ? 'fail' : 'ok'; row.why = why; row.warn = warn;
       return row;

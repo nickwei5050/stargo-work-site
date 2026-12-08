@@ -316,28 +316,28 @@ export const HOME_THEATRE = B('一个工作台，管好每天的生意。', 'One
 
 /** Mono homepage: [templateString, pair, opts]. Order matters. */
 export const HOME_MONO = [
-  /* sticky cards → four illustrative application scenarios (V5 H11, V6 §4.10:
-     business context, implementation, proactive prompts, improving from
-     outcomes). The template's testimonial design (portrait, gradient, card) is
-     kept; each card is a scenario line in an example trade company's voice,
-     and every speaker line says 示例场景 / illustrative scenario. They are not
-     customer reviews and claim no verified business result. The quote marks
-     stay: the pricing and About review bands read these four cards out of this
-     list and check that shape (tools/blocks/cn-reviews.mjs, cn-about-reviews.mjs). */
+  /* sticky cards → four working principles in STARGO WORK's own voice (V5
+     H11, V6 §4.10: business context, implementation, proactive prompts,
+     improving from outcomes). The template's testimonial card shape is kept,
+     but nothing in it is a person's quote: the byline is the company and its
+     wordmark, there is no portrait, and since 2026-12-08 the lines carry no
+     quotation marks. They claim no customer and no business result. The
+     pricing and About scenario sliders that used to read these cards were
+     withdrawn on 2026-12-08 (tools/build-site.mjs). */
   ['&quot;Working with Mōno™ felt like having an internal team rather than an external agency. They were proactive, detail-oriented, and genuinely invested in the outcome.&quot;',
-    B('「报价前，把客户历史、产品配置与企业价格政策放在一起核对。」', '“Check customer history, product configuration and approved pricing together before quoting.”')],
+    B('报价前，把客户历史、产品配置与企业价格政策放在一起核对。', 'Check customer history, product configuration and approved pricing together before quoting.')],
   ['John Doe', B('STARGO WORK', 'STARGO WORK')],
   ['Head design at Circle®', B('读懂业务背景', 'Business context')],
   ['“We didn’t just get a website — we got a solid digital foundation. Mōno™ is the kind of partner you want when building something meant to last.”',
-    B('「先挑一条实际业务流程做起，把资料、负责人、审批和验收标准定清楚。」', '“Start with one real workflow and define context, owners, approvals and acceptance.”')],
+    B('先挑一条实际业务流程做起，把资料、负责人、审批和验收标准定清楚。', 'Start with one real workflow and define context, owners, approvals and acceptance.')],
   ['Amantha Doe', B('STARGO WORK', 'STARGO WORK')],
   ['Founder of Radius®', B('落地实施', 'Implementation')],
   ['“Their ability to listen, challenge assumptions, and translate ideas into a clean digital system.”',
-    B('「客户可能到了补货周期，先核实采购信号，再给出跟进建议。」', '“Review evidence for a possible reorder window before suggesting follow-up.”')],
+    B('客户可能到了补货周期，先核实采购信号，再给出跟进建议。', 'Review evidence for a possible reorder window before suggesting follow-up.')],
   ['Max Trump', B('STARGO WORK', 'STARGO WORK')],
   ['Founder of Light\u00a0Studio®', B('主动提醒', 'Proactive reminders')],
   ['“What stood out with Mōno™ was the balance between design quality and technical execution. Everything was thoughtful, scalable, and built with term use in mind.”',
-    B('「记下成败原因，对比新旧做法，改进先验证、再采用。」', '“Record outcomes, compare approaches and validate improvements before adoption.”')],
+    B('记下成败原因，对比新旧做法，改进先验证、再采用。', 'Record outcomes, compare approaches and validate improvements before adoption.')],
   ['Camila Verga', B('STARGO WORK', 'STARGO WORK')],
   ['Head design at LogoIspum®', B('从结果改进', 'Improving from outcomes')],
   /* the image + quote card that closes the pricing ladder → Enterprise */
@@ -1335,14 +1335,14 @@ export const NOTICES = {
   body: B(`
 <h4>运行时库</h4>
 <ul>
-<li>页面交互运行时（页面加载的 app 脚本及其分块），随网站所有者购买的已授权设计素材一同授权使用；jQuery 3.5.1（MIT）</li>
+<li>页面交互运行时（页面加载的 app 脚本及其分块），随网站所有者购买的设计素材从建站平台导出，按导出时附带的许可使用；jQuery 3.5.1（MIT）</li>
 <li>GSAP 3.15 · SplitText · ScrollTrigger — GreenSock 标准“免费”许可。该许可允许用于网站（含商业用途），但许可方保留全部知识产权并可修改条款</li>
 <li>Lenis（MIT）— 平滑滚动；Lottie（MIT，由上述页面交互运行时加载）— 导航图标动画</li>
 </ul>
 <h4>字体</h4>
 <p>Inter、Inter Display、Inter Tight、Instrument Serif 与 42dot Sans，均按 SIL Open Font License 1.1 自托管，不向任何第三方字体服务发起请求。</p>
 <h4>图片素材</h4>
-<p>首页中心视频是一段已获授权的银色轨道动画，已压缩并自托管。它用于品牌展示，不是 STARGO 产品操作录像或客户案例。</p>
+<p>首页中心视频是网站所有者购买的设计素材里的一段银色轨道动画，已压缩并自托管。它用于品牌展示，不是 STARGO 产品操作录像或客户案例。</p>
 <p>本站图片分三类。一、产品界面：网站所有者提供的 STARGO WORK 界面图，画面中的工作区、任务、公司名与金额用于展示产品功能，不是真实客户的账户，也不代表已完成的业务结果。二、概念视觉：业务场景、品牌雕塑与数字角色图像为 AI 生成，用于解释业务关系、协作和治理，不是产品截图或员工肖像，中英文页面共用同一套无文字图像。三、授权设计素材：人物照片、产品与场景照片与装饰图标为网站所有者购买的已授权商用设计素材，已镜像到本站自托管，不代表真实客户、员工、合作伙伴或客户评价。STARGO 标识与字标为 STARGO 自有作品。</p>
 <h4>上游软件</h4>
 <p>站内提到的 Activepieces、Chatwoot、Twenty CRM、WeKnora、Windmill、Playwright、Yente / OpenSanctions、Univer、Puter、Medusa、ERPNext、PostHog、Microsoft SkillOpt、Notion、Google、Reddit、LinkedIn、Facebook、YouTube、Alibaba、WhatsApp 等名称，均为各自所有者的商标或项目名。列出这些名称是为了注明上游来源，不代表相关项目为 STARGO 背书。</p>
@@ -1351,14 +1351,14 @@ export const NOTICES = {
   `
 <h4>Runtime libraries</h4>
 <ul>
-<li>The page interaction runtime (the app script each page loads, and its chunks), licensed with the design assets the site owner purchased; jQuery 3.5.1 (MIT)</li>
+<li>The page interaction runtime (the app script each page loads, and its chunks), exported from the site-building platform with the design assets the site owner purchased and used under the licence that came with that export; jQuery 3.5.1 (MIT)</li>
 <li>GSAP 3.15 · SplitText · ScrollTrigger — GreenSock standard “no charge” license, which permits website implementation including commercial use while the licensor retains all intellectual property and may amend the terms</li>
 <li>Lenis (MIT) — smooth scrolling; Lottie (MIT, loaded by that interaction runtime) — navigation icon animation</li>
 </ul>
 <h4>Fonts</h4>
 <p>Inter, Inter Display, Inter Tight, Instrument Serif and 42dot Sans, all self-hosted under the SIL Open Font License 1.1. No request goes to a third-party font service.</p>
 <h4>Imagery</h4>
-<p>The film at the center of the homepage is a licensed silver orbital animation, compressed and self-hosted as brand imagery. It is not footage of the STARGO product or a customer engagement.</p>
+<p>The film at the center of the homepage is a silver orbital animation from the design assets the site owner purchased, compressed and self-hosted as brand imagery. It is not footage of the STARGO product or a customer engagement.</p>
 <p>The pictures on this site fall into three kinds. First, product interfaces: screens of STARGO WORK supplied by the site owner, whose workspaces, tasks, company names and amounts show how the product works — they are not a real customer’s account and do not show completed business results. Second, conceptual visuals: the business scenes, brand sculptures and digital-role imagery are AI-generated, showing business relationships, collaboration and governance rather than product screens or employee portraits, and both languages share the same text-free set. Third, licensed design assets: the people, product and scene photographs and the decorative icons are commercially licensed design assets the site owner purchased, mirrored and self-hosted here; they do not depict real customers, employees, partners or customer reviews. The STARGO mark and wordmark are STARGO’s own work.</p>
 <h4>Upstream software</h4>
 <p>Activepieces, Chatwoot, Twenty CRM, WeKnora, Windmill, Playwright, Yente / OpenSanctions, Univer, Puter, Medusa, ERPNext, PostHog, Microsoft SkillOpt, Notion, Google, Reddit, LinkedIn, Facebook, YouTube, Alibaba, WhatsApp and other names mentioned on this site are trademarks or project names of their respective owners. They are named so that each upstream source can be identified; naming them does not imply that any of them endorses STARGO.</p>
@@ -1443,7 +1443,7 @@ export const LEGAL = {
 <h4>价格与方案</h4>
 <p>本站列出的方案与价格为公开参考价，以人民币计。实际服务范围、续费价格、模型与第三方服务用量，以双方签署的合同或订单为准。我们可能在不另行通知的情况下调整本站的方案与价格。</p>
 <h4>知识产权</h4>
-<p>STARGO 标识、字标、产品名称（含 STARGO WORK、STARGO OS、Growth OS 等）以及本站的文字、界面图与品牌视觉，均归${LEGAL_ENTITY}所有。未经书面许可，不得复制、改编或用于商业用途。本站使用的第三方授权设计素材、库与字体不属于上述所有权范围，其许可见“第三方声明”。</p>
+<p>STARGO 标识、字标、产品名称（含 STARGO WORK、STARGO OS、Growth OS 等）以及本站的文字、界面图与品牌视觉，均归${LEGAL_ENTITY}所有。未经书面许可，不得复制、改编或用于商业用途。本站使用的第三方授权设计素材、页面交互运行时、库与字体不属于上述所有权范围，其许可见“第三方声明”。</p>
 <h4>第三方名称</h4>
 <p>站内提到的其他公司、产品与项目名称属于各自所有者，出现在本站是为了说明兼容性或来源，不表示相关方对 STARGO 的背书。</p>
 <h4>责任限制</h4>
@@ -1459,7 +1459,7 @@ export const LEGAL = {
 <h4>Plans and prices</h4>
 <p>Plans and prices listed here are public reference prices in Chinese yuan. The actual scope of service, renewal price and allowance for model and third-party usage are set by the contract or order signed by both parties. Plans and prices on this site may change without notice.</p>
 <h4>Intellectual property</h4>
-<p>The STARGO mark, wordmark and product names (including STARGO WORK, STARGO OS and Growth OS), together with the text, interface images and brand visuals on this site, belong to ${LEGAL_ENTITY}. They may not be copied, adapted or used commercially without written permission. Third-party licensed design assets, libraries and fonts used by the site are outside that ownership and are licensed as described on the Notices page.</p>
+<p>The STARGO mark, wordmark and product names (including STARGO WORK, STARGO OS and Growth OS), together with the text, interface images and brand visuals on this site, belong to ${LEGAL_ENTITY}. They may not be copied, adapted or used commercially without written permission. Third-party licensed design assets, the page interaction runtime, libraries and fonts used by the site are outside that ownership and are licensed as described on the Notices page.</p>
 <h4>Third-party names</h4>
 <p>Other company, product and project names mentioned on this site belong to their respective owners. They appear to explain compatibility or origin and imply no endorsement of STARGO.</p>
 <h4>Limitation of liability</h4>
