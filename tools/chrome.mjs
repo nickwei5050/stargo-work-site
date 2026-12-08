@@ -17,7 +17,7 @@
 import { makeSub, findByClass, extractElement, escapeHtml } from './lib-html.mjs';
 import { editorialImages, photoAlt } from './editorial-images.mjs';
 import { readFileSync, existsSync } from 'node:fs';
-import { CAP_JUMPS, NAV, SECONDARY, MORE, GROWTH_LINK, LANG_SWITCH, CHROME, META, CONTACT_INFO, CONTACT_UI, SITE_URL } from './copy.mjs';
+import { CAP_JUMPS, NAV, SECONDARY, MORE, GROWTH_LINK, LANG_SWITCH, CHROME, META, CONTACT_INFO, CONTACT_UI, SITE_URL, HOME_MONO, PRICING, CAPABILITIES } from './copy.mjs';
 import { POSTS, BLOG_UI, postPath, coverSrc, faqEntities, wordCount } from './blog.mjs';
 import { OG, OS_ART, HOME_MOSAIC } from './replaceables.mjs';
 import { MENU_ART, menuTag } from './code-art-atmos.mjs';   // lane atmos: the side-menu card's harbour, drawn in code, and its tag
@@ -238,6 +238,22 @@ export const cleanUrl = (lang, page) => {
 const ORG_ID = `${SITE_URL}/#org`;
 const SITE_ID = `${SITE_URL}/#site`;
 
+/* Pages whose own questions and answers are printed on the page, as FAQPage
+   structured data (2026-12-08, AI audit): the same pairs the build places, in
+   page order, nothing added. Homepage: the four FAQ slots of HOME_MONO (each
+   question entry is followed by its answer). Pricing: the ten that
+   tools/build-site.mjs places (it fails on any other count). Capabilities: its
+   four. tools/verify-integrity.mjs checks the text against the visible page. */
+const HOME_FAQ = (() => {
+  const i = HOME_MONO.findIndex(([k]) => k === 'What services does your agency offer?');
+  const pairs = i < 0 ? [] : [0, 1, 2, 3].map((n) => [HOME_MONO[i + 2 * n]?.[1], HOME_MONO[i + 2 * n + 1]?.[1]]);
+  if (pairs.length !== 4 || pairs.some(([q, a]) => !/[？?]$/.test(q?.zh ?? '') || !/[？?]$/.test(q?.en ?? '') || !a?.zh || !a?.en)) throw new Error('chrome: the homepage FAQ is not four question/answer pairs in HOME_MONO');
+  return pairs;
+})();
+const PAGE_FAQ = { 'index.html': HOME_FAQ, 'pricing.html': PRICING.faq.slice(0, 10), 'capabilities.html': CAPABILITIES.faq };
+const plain = (s) => s.replace(/<[^>]+>/g, '');
+export const pageFaq = (current, lang) => (PAGE_FAQ[current] ?? []).map(([q, a]) => [plain(q[lang]), plain(a[lang])]);
+
 function head(html, lang, current) {
   const post = postOf(current);
   const meta = META[current] ?? (post && { title: post.title, description: post.description });
@@ -261,7 +277,25 @@ function head(html, lang, current) {
     { '@type': pageType, '@id': self, url: self, name: title, description, inLanguage, isPartOf: { '@id': SITE_ID }, ...(post ? { primaryImageOfPage: ogImage } : {}) },
   ];
   if (current === 'index.html') {
-    graph.push({ '@type': 'SoftwareApplication', name: BRAND[lang], applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: cleanUrl(lang, 'index.html'), description, offers: { '@type': 'AggregateOffer', priceCurrency: 'CNY', lowPrice: '10000', highPrice: '40000', offerCount: 4 }, provider: { '@id': ORG_ID } });
+    /* No `offers`: the site has published no prices since the owner's decision
+       of 2026-11-05 (every price slot reads 联系报价 / Ask us), so structured
+       data names none either. The CNY 10,000–40,000 range it still carried
+       dated from the 2026-09 price list. */
+    graph.push({ '@type': 'SoftwareApplication', name: BRAND[lang], applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: cleanUrl(lang, 'index.html'), description, provider: { '@id': ORG_ID } });
+  }
+  const faq = pageFaq(current, lang);
+  if (faq.length) {
+    graph.push({ '@type': 'FAQPage', '@id': `${self}#faq`, url: self, inLanguage, isPartOf: { '@id': self }, mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) });
+  }
+  /* Where a page sits: 首页 / Home › the page, as the articles already say
+     (首页 › 博客 › article, below). The homepage and the 404 page carry none. */
+  if (!post && current !== 'index.html' && current !== '404.html') {
+    graph.push({
+      '@type': 'BreadcrumbList', '@id': `${self}#breadcrumb`, itemListElement: [
+        { '@type': 'ListItem', position: 1, name: NAV[0].label[lang], item: cleanUrl(lang, 'index.html') },
+        { '@type': 'ListItem', position: 2, name: current === 'blog.html' ? BLOG_UI.section[lang] : meta.title[lang], item: self },
+      ],
+    });
   }
   if (current === 'blog.html') {
     graph.push({
