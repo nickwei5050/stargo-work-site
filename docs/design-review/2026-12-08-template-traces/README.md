@@ -288,7 +288,7 @@ Scott 在本线程回复：「stargowork 产品画面里的假客户名和金额
 2. **模板人像保留**：价格卡那 4 张模板人像放回（`tools/blocks/cn-price-card.mjs`，旁边不加任何说明），`pricing.html`、`en/pricing.html` 各 4 处 `client-avatar`。首页的模板 logo 墙（acme/Radius 等标志）不在这次决定里，仍是撤下状态，留给业主定。
 3. **「这个字全部都去掉」= 产品截图里的 DEMO**：14 张截图（加上各自的 480/768/1024 宽度版）里的 `DEMO` 字样从像素里拿掉，同一行后面的文字左移补位（胶囊标签整排一起左移，空出来的地方用上下行的底色补），型号写成 C300 / A100 / B200 / C3000。逐张做了前后对照截图核对，再用 OCR 复查，0 处 DEMO。登记表 `tools/imagegen/product-assets.json` 和 `tools/real-screens/*.json` 更新了字节数，并在这 14 条上加 `pixelEdit` 说明；`tools/real-screens.py` 遇到带 `pixelEdit` 的条目不再从原截图重切（重切会把 DEMO 带回来，`REAL_RECUT=1` 才重切）。
    - 改过的：live09-capabilities-inbox、live09-sales-desk-case-16x9 / 3x2 / 4x3、live09-theatre-case-wide、live11-capabilities-customers、live51-52-mobile-pair-16x9、live52-mobile-case-16x9 / needs / screen、live52-theatre-case-up、m02-panels-stage-inquiry-3x2、m05-capabilities-customers-up、m06-capabilities-account。
-   - 还没改：关于页的品牌片（`assets/stargo-film/`，业主 10-24 提供的 2 分钟视频）有 4 段画面带「DEMO C300」（约 0:04–0:05、0:39、1:31），是视频里的动态画面，单独处理。
+   - 关于页的品牌片（`assets/stargo-film/`，业主 10-24 提供的 2 分钟视频）：3 段画面共 118 帧（约 0:03–0:05、0:38–0:39、1:30–1:31）里的 DEMO 已逐帧去掉，型号写成 C300；顶栏的「合成数据」角标和「演示数据」同一类，一起去掉。4 个文件（1080/720 的 mp4 和 webm）只重编含改动帧的片段，其余帧逐帧与原片一致，时长、配乐、封面不变。做法、前后对照和核对结果见 `film-demo-removal/README.md`。
 4. **草稿**：本站「草稿」都是产品功能（回复草稿、报价草稿等），不是给内容打折扣的标注，保留。
 5. **模板署名 / 政策页**：许可、声明、隐私、条款页的文字里没有模板名或模板署名（新扫描只在 CSS 类名、脚本注释里见到 template 字样，属于代码，不改）。
 
