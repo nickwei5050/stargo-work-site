@@ -20,7 +20,7 @@ const descriptions = {
   'brand-glow-tall': ['盖章审批：关键文件由人拍板', 'Approval in ink: stamping a key document'],
   'brand-ontology': ['企业知识库：把经验存下来，以后直接复用', 'The company knowledge base: experience captured for reuse'],
   'brand-loop': ['环绕全球节点的协作轨道', 'Collaboration tracks orbiting global nodes'],
-  'brand-family-01': ['履约一线：仓库传送带上的 STARGO 货箱', 'The fulfillment line: STARGO cartons on the warehouse conveyor'],
+  'brand-family-01': ['履约现场：仓库传送带上的 STARGO 货箱', 'The fulfillment line: STARGO cartons on the warehouse conveyor'],
   'brand-family-02': ['ERP：生产、库存和履约状态一屏看清', 'ERP: production, inventory and fulfillment status on one screen'],
   'brand-family-03': ['专业分工与并行执行', 'Specialized roles and parallel execution'],
   'brand-family-04': ['团队围坐讨论，在交流中达成共识', 'A team in discussion: consensus forming through dialogue'],
