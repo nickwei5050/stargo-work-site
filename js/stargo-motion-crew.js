@@ -83,7 +83,7 @@
       kind = L.kind; W = L.w; H = L.h; R = { stage: stage }; TASK = TASK_BY[kind === 'phone' ? 1 : 0];
       stage.className = 'sg-mo-stage sgw sgw-roles is-' + kind;
       var ph = kind === 'phone', mid = kind === 'mid', pad = ph ? 12 : 18;
-      appBar(stage, T('数字员工', 'AI Staff'), ph ? null : T('岗位目录', 'Role directory'), ph ? T('演示数据', 'Demo data') : T('动态示意 · 演示数据', 'Illustrative motion · demo data'));
+      appBar(stage, T('数字员工', 'AI Staff'), ph ? null : T('岗位目录', 'Role directory'), ph ? '' : '');
       var top = ph ? 50 : mid ? 60 : 68;
       // the count and the task
       var head = box('sgw-head', stage, pad, top, W - 2 * pad, ph ? 34 : 44);
@@ -244,7 +244,7 @@
       var list = kind === 'phone' || W < 560;
       stage.className = 'sg-mo-stage sgw sgw-board is-' + kind + (list ? ' is-list' : '');
       var ph = kind === 'phone', pad = ph ? 12 : 18;
-      appBar(stage, T('数字员工', 'AI Staff'), ph ? null : T('任务看板', 'Task board'), ph ? T('演示数据', 'Demo data') : T('动态示意 · 演示数据', 'Illustrative motion · demo data'));
+      appBar(stage, T('数字员工', 'AI Staff'), ph ? null : T('任务看板', 'Task board'), ph ? '' : '');
       var top = ph ? 48 : kind === 'mid' ? 58 : 66;
       // the summary: what is moving, what needs you, what is done
       var sum = box('sgw-sum', stage, pad, top, W - 2 * pad, ph ? 26 : 30);

@@ -102,7 +102,7 @@
       if (ins) rl.style.width = rw + 'px';
       for (var i = 0; i < 6; i++) ico(ORDER[i], span('sgd-ri' + (ORDER[i] === app.key ? ' is-me' : ''), rl), 13);
     }
-    var tag = full ? T('动态示意 · 演示数据', 'Illustrative motion · demo data') : T('演示数据', 'Demo data');
+    var tag = full ? '' : '';
     var b = div('sgd-bar', stage);
     if (kind === 'land' || kind === 'mid') { var d = span('sgd-dots', b); el('i', '', d); el('i', '', d); el('i', '', d); }
     ico(app.key, span('sgd-mark', b), small ? 12 : 13);

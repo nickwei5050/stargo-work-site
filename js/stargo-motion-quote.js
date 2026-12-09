@@ -94,7 +94,7 @@
       var mk = el('span', 'sg-app-mark', b); K.icon('spark', mk, 12);
       el('b', '', b, T('报价', 'Quote') + ' Q-1042');
       if (!cust) el('span', 'sgs-crumb', b, 'Müller Handel');
-      el('span', 'sgs-tagline', b, L.full ? T('动态示意 · 演示数据', 'Illustrative motion · demo data') : T('演示数据', 'Demo data'));
+      el('span', 'sgs-tagline', b, L.full ? '' : '');
       R.status = card ? el('span', 'sgs-status', b) : null;
       // narrow: the three steps of the band (按规则起草 · 审批人批准 · 保留正式版本) over the panels
       R.steps = null;

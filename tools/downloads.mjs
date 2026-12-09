@@ -19,8 +19,9 @@
  *
  * iOS and the WeChat mini program are NOT installable yet (the v0.5.1 release
  * has only a simulator build and an unsigned archive, no IPA; the mini program
- * is a DevTools project, not published). They are listed as 即将上线 with no
- * button, never as a link that does not install.
+ * is a DevTools project, not published). Since 2026-12-08 they are not listed
+ * at all (owner: no "coming soon" on the site); add them back to PLATFORMS,
+ * with files, once they install.
  *
  * Icons: Apple, Android and WeChat paths are from Simple Icons 16.0.0 (CC0);
  * the Windows mark is the four-pane logo drawn here. All are shown in one
@@ -74,14 +75,6 @@ export const PLATFORMS = [
       { label: B('下载 APK', 'Download APK'), short: 'APK', file: 'STARGO-WORK-Android-0.5.1.apk', bytes: 5106421, sha: 'd01123fe5b94ae850f70bca4edfea5fa726c5b1e4474472f0ee73cd3d2d16697', base: LOCAL },
     ],
   },
-  {
-    os: 'ios', icon: 'apple', name: 'iPhone / iPad', soon: B('即将上架 App Store', 'Coming to the App Store'),
-    req: B('上架前，可先用 Safari 打开企业工作台', 'Meanwhile, open your company workspace in Safari'),
-  },
-  {
-    os: 'wechat', icon: 'wechat', name: B('微信小程序', 'WeChat Mini Program'), soon: B('即将上线', 'Coming soon'),
-    req: B('上线后微信搜索「STARGO WORK」', 'Search “STARGO WORK” in WeChat once live'),
-  },
 ];
 
 const COPY = {
@@ -109,8 +102,8 @@ const NOTES = B(`
 <p>M1 及以后的 Mac 选「Apple 芯片」，2020 年以前的 Mac 一般选「Intel 芯片」（左上角苹果菜单 →「关于本机」可以查看）。打开 DMG，把 STARGO WORK 拖进「应用程序」。Apple 开发者公证正在办理中，首次打开如果提示无法验证开发者，到「系统设置 → 隐私与安全性」点「仍要打开」。</p>
 <h3>Android</h3>
 <p>用手机浏览器下载 APK 后点开安装；如果系统提示，允许这个浏览器「安装未知应用」。以后升级直接安装新版本即可，账号设置会保留。</p>
-<h3>iPhone、iPad 与微信小程序</h3>
-<p>iOS 版正在准备上架 App Store，微信小程序正在准备上线，上线后会在本页更新。在此之前，用 Safari 或微信打开你企业的工作台地址，手机上也能处理询盘和审批。</p>
+<h3>iPhone 与 iPad</h3>
+<p>用 Safari 或微信打开你企业的工作台地址，在手机上也能处理询盘和审批。</p>
 <h3>核对安装包</h3>
 <p>每个安装包下面都列出了 SHA-256 校验值。只从本页下载；如果校验值对不上，请不要安装，并联系我们。</p>
 `, `
@@ -121,8 +114,8 @@ const NOTES = B(`
 <p>Choose Apple silicon for M1 or newer Macs and Intel for most Macs from before 2020 (Apple menu → About This Mac tells you which). Open the DMG and drag STARGO WORK into Applications. Apple notarization is still in progress, so if macOS says it cannot verify the developer, go to System Settings → Privacy &amp; Security and choose “Open Anyway”.</p>
 <h3>Android</h3>
 <p>Download the APK in your phone’s browser and open it; if asked, allow that browser to install unknown apps. To upgrade later, install the new version over the old one; your settings stay.</p>
-<h3>iPhone, iPad and WeChat</h3>
-<p>The iOS app is being prepared for the App Store and the WeChat Mini Program for launch; this page will say when they are live. Until then, open your company’s workspace address in Safari or WeChat to handle inquiries and approvals on the phone.</p>
+<h3>iPhone and iPad</h3>
+<p>Open your company’s workspace address in Safari or WeChat to handle inquiries and approvals on the phone.</p>
 <h3>Check what you downloaded</h3>
 <p>Every installer lists its SHA-256 checksum. Download only from this page; if a checksum does not match, do not install it and contact us.</p>
 `);

@@ -250,7 +250,7 @@ export function render(frag, ctx) {
   /* Since 2026-10-24 (the owner, 17:27 UTC: 「你现在也全是代码了，我系统的画面都没有了！我需要真实系统截图放在
      特定的地方」) `CAP_V6A.quote.real` comes first: the phone's quote list, Q-13D55F08-01 等你审批 with its
      amount and validity (tools/replaceables.mjs CAP_REAL.quote, tools/real-capabilities.mjs), with the
-     真实界面 · 演示数据 tag. The slot keeps the <img>'s class and inline blur and scale like the scene host,
+     真实界面 tag. The slot keeps the <img>'s class and inline blur and scale like the scene host,
      so renok's reveal plays on it as it did on the scene: the wrapper grows and the blur clears, while the 2×
      zoom stays held at 1 (css/stargo-real-capabilities.css), so the screen and its tag are whole throughout. */
   if (Q.real) {

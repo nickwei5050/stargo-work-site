@@ -89,7 +89,7 @@
   function fmt(n) { return Math.round(n).toLocaleString(K.ZH ? 'zh-CN' : 'en-US'); }
   function tone(e, name) { if (e.__tone === name) return; if (e.__tone) e.classList.remove('is-' + e.__tone); e.__tone = name; if (name) e.classList.add('is-' + name); }
 
-  var TAG = T('动态示意 · 演示数据', 'Illustrative motion · demo data'), TAG_S = T('演示数据', 'Demo data');
+  var TAG = '', TAG_S = '';
   var LAYOUTS = { card: { w: 336, h: 224 }, cards: { w: 272, h: 181 }, mini: { w: 180, h: 120 } };
   function pick(w, h) {
     // card from 330 px (scale 0.98+; --sg-fit covers the last 2%): the 316 px box at 1366 takes cards at 1.16,

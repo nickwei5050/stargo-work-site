@@ -1,0 +1,38 @@
+[
+  {
+    "index": 0,
+    "direction": "zh->en",
+    "source": "页面交互运行时（页面加载的 app 脚本及其分块），随网站所有者购买的设计素材从建站平台导出，按导出时附带的许可使用；jQuery 3.5.1（MIT）",
+    "cli_output": "Page interaction runtime (the app script loaded by the page and its chunks), exported from the site-building platform together with the design assets purchased by the site owner, used under the license included at the time of export; jQuery 3.5.1 (MIT)\n",
+    "cli": "cursor-agent",
+    "model": "grok-4.7-high",
+    "at": "2026-12-08T18:01:44.313Z"
+  },
+  {
+    "index": 1,
+    "direction": "zh->en",
+    "source": "首页中心视频是网站所有者购买的设计素材里的一段银色轨道动画，已压缩并自托管。",
+    "cli_output": "The center video on the homepage is a silver orbital animation from design assets purchased by the site owner, compressed and self-hosted.\n",
+    "cli": "cursor-agent",
+    "model": "grok-4.7-high",
+    "at": "2026-12-08T18:02:43.979Z"
+  },
+  {
+    "index": 2,
+    "direction": "zh->en",
+    "source": "本站使用的第三方授权设计素材、页面交互运行时、库与字体不属于上述所有权范围，其许可见“第三方声明”。",
+    "cli_output": "Third-party licensed design assets, the page interaction runtime, libraries, and fonts used on this site do not fall within the ownership scope described above. For their licenses, see the Notices page.\n",
+    "cli": "cursor-agent",
+    "model": "grok-4.7-high",
+    "at": "2026-12-08T18:02:54.402Z"
+  },
+  {
+    "index": 3,
+    "direction": "en->zh",
+    "source": "A Sales Desk conversation on the phone: Adventure Works asks for 8 units delivered to Houston, USA, CIF, with the model and quantity already picked out",
+    "cli_output": "一段成交工作台的手机端对话：Adventure Works 要求将 8 台交付至美国休斯敦，CIF，型号和数量已选定\n",
+    "cli": "cursor-agent",
+    "model": "grok-4.7-high",
+    "at": "2026-12-08T18:02:49.805Z"
+  }
+]

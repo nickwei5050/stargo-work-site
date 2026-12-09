@@ -80,7 +80,6 @@ export const PARENT_LINE = {
   zh: '由星启出海 Stargo Growth 开发，星启出海是外贸官网与 SEO/GEO 服务品牌（<a href="https://stargogrowth.com/" rel="noopener" style="color:inherit;text-decoration:underline">stargogrowth.com</a>）',
   en: 'Made by Stargo Growth 星启出海, an export website and SEO/GEO agency (<a href="https://stargogrowth.com/" rel="noopener" style="color:inherit;text-decoration:underline">stargogrowth.com</a>)',
 };
-
 /* The company's contact details, in ONE place. Everything the site prints or
    links — the footer, the side menu's and the about card's channel buttons,
    the contact page's 「直接联系」 list, the privacy and terms pages, the form's
@@ -237,7 +236,7 @@ export const META = {
   'pricing.html': { title: B('定价', 'Pricing: software and growth services'), description: B('对比 STARGO WORK 年度软件订阅，以及可选的建站、内容与获客服务包。', 'Compare the annual STARGO WORK subscription with optional website, content and customer-acquisition service packages.') },
   'enterprise.html': { title: B('企业管理与交付', 'Enterprise control and delivery'), description: B('看清经营重点、谁负责什么、预算、审批和结果；了解账号怎么接入、实施分几步、哪些关键环节由人把关。', 'Review priorities, task owners, budgets, approvals and outcomes. See how company accounts connect, how implementation works and where people stay in control.') },
   'contact.html': { title: B('预约企业演示', 'Book an enterprise demo'), description: B('拿一条具体业务流程来谈：需要哪些资料、账号、岗位和审批，做到什么样算验收合格，再定合适的配置和交付范围。', 'Walk us through one business workflow, the information it needs and what a good result looks like. Together we define the right setup and delivery scope.') },
-  'download.html': { title: B('下载客户端', 'Download the apps'), description: B('下载 STARGO WORK 的 Windows、macOS 和 Android 客户端，连接你企业自己的工作区；iOS 与微信小程序即将上线。', 'Download STARGO WORK for Windows, macOS and Android and connect to your company workspace. iOS and the WeChat Mini Program are coming soon.') },
+  'download.html': { title: B('下载客户端', 'Download the apps'), description: B('下载 STARGO WORK 的 Windows、macOS 和 Android 客户端，连接你企业自己的工作区。', 'Download STARGO WORK for Windows, macOS and Android and connect to your company workspace.') },
   'notices.html': { title: B('第三方声明', 'Third-party notices'), description: B('运行时库、字体、图片素材与上游软件的许可与署名。', 'Licenses and attribution for runtime libraries, fonts, imagery and upstream software.') },
   'about.html': { title: B('关于 · 从实际业务出发', 'About: built around real work'), description: B('STARGO WORK 从主动获客和外贸销售做起，连上企业经营、内容生产与数字员工。把工作交给 AI，把决定权留在企业。', 'Connect acquisition, trade sales, business operations, creative work and AI roles. Delegate the work while people retain decision authority.') },
   'blog.html': { title: B('业务实践与产品解读', 'Business practice and product guides'), description: B('讲清客户开发、销售报价、企业知识、数字员工协作和管理，用实际业务流程说明 AI 怎样参与日常工作。', 'Explore customer acquisition, sales, quotes, enterprise knowledge, AI teamwork and management through practical workflow explanations.') },
@@ -317,29 +316,29 @@ export const HOME_THEATRE = B('一个工作台，管好每天的生意。', 'One
 
 /** Mono homepage: [templateString, pair, opts]. Order matters. */
 export const HOME_MONO = [
-  /* sticky cards → four illustrative application scenarios (V5 H11, V6 §4.10:
-     business context, implementation, proactive prompts, improving from
-     outcomes). The template's testimonial design (portrait, gradient, card) is
-     kept; each card is a scenario line in an example trade company's voice,
-     and every speaker line says 示例场景 / illustrative scenario. They are not
-     customer reviews and claim no verified business result. The quote marks
-     stay: the pricing and About review bands read these four cards out of this
-     list and check that shape (tools/blocks/cn-reviews.mjs, cn-about-reviews.mjs). */
+  /* sticky cards → four working principles in STARGO WORK's own voice (V5
+     H11, V6 §4.10: business context, implementation, proactive prompts,
+     improving from outcomes). The template's testimonial card shape is kept,
+     but nothing in it is a person's quote: the byline is the company and its
+     wordmark, there is no portrait, and since 2026-12-08 the lines carry no
+     quotation marks. They claim no customer and no business result. The
+     pricing and About scenario sliders that used to read these cards were
+     withdrawn on 2026-12-08 (tools/build-site.mjs). */
   ['&quot;Working with Mōno™ felt like having an internal team rather than an external agency. They were proactive, detail-oriented, and genuinely invested in the outcome.&quot;',
-    B('「报价前，把客户历史、产品配置与企业价格政策放在一起核对。」', '“Check customer history, product configuration and approved pricing together before quoting.”')],
-  ['John Doe', B('外贸业务员 · 示例场景', 'Export sales rep · illustrative scenario')],
+    B('报价前，把客户历史、产品配置与企业价格政策放在一起核对。', 'Check customer history, product configuration and approved pricing together before quoting.')],
+  ['John Doe', B('STARGO WORK', 'STARGO WORK')],
   ['Head design at Circle®', B('读懂业务背景', 'Business context')],
   ['“We didn’t just get a website — we got a solid digital foundation. Mōno™ is the kind of partner you want when building something meant to last.”',
-    B('「先挑一条实际业务流程做起，把资料、负责人、审批和验收标准定清楚。」', '“Start with one real workflow and define context, owners, approvals and acceptance.”')],
-  ['Amantha Doe', B('外贸经理 · 示例场景', 'Trade manager · illustrative scenario')],
+    B('先挑一条实际业务流程做起，把资料、负责人、审批和验收标准定清楚。', 'Start with one real workflow and define context, owners, approvals and acceptance.')],
+  ['Amantha Doe', B('STARGO WORK', 'STARGO WORK')],
   ['Founder of Radius®', B('落地实施', 'Implementation')],
   ['“Their ability to listen, challenge assumptions, and translate ideas into a clean digital system.”',
-    B('「客户可能到了补货周期，先核实采购信号，再给出跟进建议。」', '“Review evidence for a possible reorder window before suggesting follow-up.”')],
-  ['Max Trump', B('销售总监 · 示例场景', 'Sales director · illustrative scenario')],
+    B('客户可能到了补货周期，先核实采购信号，再给出跟进建议。', 'Review evidence for a possible reorder window before suggesting follow-up.')],
+  ['Max Trump', B('STARGO WORK', 'STARGO WORK')],
   ['Founder of Light\u00a0Studio®', B('主动提醒', 'Proactive reminders')],
   ['“What stood out with Mōno™ was the balance between design quality and technical execution. Everything was thoughtful, scalable, and built with term use in mind.”',
-    B('「记下成败原因，对比新旧做法，改进先验证、再采用。」', '“Record outcomes, compare approaches and validate improvements before adoption.”')],
-  ['Camila Verga', B('总经理 · 示例场景', 'General manager · illustrative scenario')],
+    B('记下成败原因，对比新旧做法，改进先验证、再采用。', 'Record outcomes, compare approaches and validate improvements before adoption.')],
+  ['Camila Verga', B('STARGO WORK', 'STARGO WORK')],
   ['Head design at LogoIspum®', B('从结果改进', 'Improving from outcomes')],
   /* the image + quote card that closes the pricing ladder → Enterprise */
   ['&quot;Mōno™ helped us simplify complexity. They streamlined our product narrative, improved performance, and delivered a digital experience that truly reflects our brand. The results were immediate — higher engagement.&quot;',
@@ -419,7 +418,7 @@ export const HOME_MONO = [
   ['Page speed +78%,', B('批准≠已发送；', 'Approved ≠ sent.')],
   ['Bounce rate -13%', B('提交≠已完成。', 'Submitted ≠ done.')],
   ['View pricing', B('认识数字员工', 'AI Workforce')],   // short: at 768 a longer English label covered the two statements beside it
-  ['(Live collaboration)', B('(审批流程示意 · 非真实客户事件)', '(Illustrative approval workflow)')],
+  ['(Live collaboration)', B('(审批流程)', '(Approval workflow)')],
   ['Today 17:01', B('步骤 1', 'Step 1')],
   ['Today 17:02', B('步骤 2', 'Step 2')],
   ['Hey hey!', B('报价草稿已整理', 'Quote draft prepared')],
@@ -498,7 +497,7 @@ export const HOME_MONO = [
   ['(Services)', B('(五个业务阶段)', '(Five business stages)')],
   ['(Pricing)', B('(两种工作方式)', '(Two ways of working)')],
   ['(FAQ)', B('(常见问题)', '(FAQ)')],
-  ['(Testimonials)', B('(四个示例场景 · 非客户评价)', '(Four illustrative scenarios · not customer reviews)')],
+  ['(Testimonials)', B('(四个工作原则)', '(Four working principles)')],
   ['(Success stories)', B('(私有化定制)', '(Private custom)')],
   ['(Stats)', B('(定价 · AI 层级)', '(Pricing · the AI ladder)')],
   ['(Blog)', B('(博客)', '(Blog)')],
@@ -534,13 +533,9 @@ export const HOME_DUP_DESC = {
 
     The owner asked for the wall's two sample labels to go (2026-09-10):
     「不要写下面logo示例(合作伙伴墙 · 示例) 示意 Logo · 非真实客户这些全部删掉」.
-    So `captionSample` is empty — the wall carries no caption at all until real
-    logos are dropped in, at which point `caption` takes over. Empty rather than
-    a neutral word on purpose: with the template's own eight marks still in the
-    grid, any caption at all would be a claim about them, and the claim would
-    not be true. The disclosure on the notices page (tools/copy.mjs, the
-    imagery paragraph) still names the sample logo wall and is left alone —
-    that page is where it belongs. */
+    Since 2026-12-08 (owner: no template demo content) the wall is not drawn at
+    all until real logos are dropped in, at which point `caption` takes over
+    (tools/build-site.mjs); `captionSample` is no longer used. */
 export const HOME_BRAND_WALL = {
   caption: B('(我们服务过的品牌)', '(Brands we have served)'),
   captionSample: B('', ''),
@@ -650,7 +645,7 @@ export const HOME_SC_PRODUCTS = [
     B('客户需求直接对上产品物料、采购、库存、生产质检、订单和发票，销售能看清能不能交、什么时候交、还在等哪个环节。', 'Connect demand with products, materials, purchasing, inventory, production, quality, orders, invoices so sales knows what can ship, when, and what is still pending.')],
   ['Build workflows that connect your teams, data, and tools — without complex integrations.',
     B('用你们自己的产品和品牌资料，做主图、场景图、详情页、图册和多语言内容；一句话需求就能生成营销视频。生成内容经人工审核后再用，按开通的服务和额度计量。', 'Build product images, scenes, detail pages, catalogs and multilingual content from verified product and brand information; turn a brief into a marketing video. Generated content is reviewed before use and metered against the services and credits your company enables.')],
-  ['Dashbord Image', B('界面示意图', 'Interface illustration')],
+  ['Dashbord Image', B('产品界面', 'Product interface')],
 ];
 /* The channel band (V5 H09, V6 §4.8): three different uses — finding
    customers, carrying conversations, publishing content — and no promise
@@ -881,7 +876,7 @@ export const PRICING = {
      figure, then the sentence split at its first comma. Restored to the live
      wording on the owner's instruction of 2026-09-17; the enterprise page keeps
      its own line (ENTERPRISE.stats[0]). */
-  cardStat: { value: '288', text: B('个 AI 员工，在企业设定的权限范围内工作（人像为示意）。', 'AI employees, working inside the permissions the company sets (portraits are illustrative).') },
+  cardStat: { value: '288', text: B('个 AI 员工，在企业设定的权限范围内工作。', 'AI employees, working inside the permissions the company sets.') },
   /* 2026-11-05, Scott: 「官网不放价格」. The site names each plan and what it
      contains, and every price slot reads 联系报价 / Ask us (私有化定制 reads
      定制 / Custom). Plans follow the real price list: 核心版, 专业版, 旗舰版,
@@ -1335,20 +1330,20 @@ export const CONTACT = {
 /* ============================================================= notices === */
 
 export const NOTICES = {
-  date: B('2026 年 9 月 5 日更新', 'Updated 2026-09-05'),
+  date: B('2026 年 12 月 8 日更新', 'Updated 2026-12-08'),
   h1: B('第三方声明', 'Third-party notices'),
   body: B(`
 <h4>运行时库</h4>
 <ul>
-<li>Webflow 运行时与交互引擎（随模板导出），jQuery 3.5.1（MIT）</li>
+<li>页面交互运行时（页面加载的 app 脚本及其分块），随网站所有者购买的设计素材从建站平台导出，按导出时附带的许可使用；jQuery 3.5.1（MIT）</li>
 <li>GSAP 3.15 · SplitText · ScrollTrigger — GreenSock 标准“免费”许可。该许可允许用于网站（含商业用途），但许可方保留全部知识产权并可修改条款</li>
-<li>Lenis（MIT）— 平滑滚动；Lottie（随 Webflow 运行时加载，MIT）— 导航图标动画</li>
+<li>Lenis（MIT）— 平滑滚动；Lottie（MIT，由上述页面交互运行时加载）— 导航图标动画</li>
 </ul>
 <h4>字体</h4>
 <p>Inter、Inter Display、Inter Tight、Instrument Serif 与 42dot Sans，均按 SIL Open Font License 1.1 自托管，不向任何第三方字体服务发起请求。</p>
 <h4>图片素材</h4>
-<p>首页中心视频采用网站所有者提供的第四套模板 Fearless Vision Hero 中的银色轨道动画，已压缩并自托管。它用于品牌概念展示，不是 STARGO 产品操作录像或客户案例。</p>
-<p>本站图片分三类。一、产品界面示意：网站所有者提供的 STARGO WORK 界面图，画面中的工作区、任务、客户与金额均为演示数据，不是真实客户账户的截图，也不代表已完成的业务结果。二、概念视觉：业务场景、品牌雕塑与数字角色图像为 AI 生成，用于解释业务关系、协作和治理，不是产品截图或员工肖像，中英文页面共用同一套无文字图像。三、模板素材：人物照片、产品与场景照片、示例 Logo 墙与装饰图标，来自网站所有者购买的 Webflow 模板随附的已授权设计素材，已镜像到本站自托管，仅作版式示意，不代表真实客户、员工、合作伙伴或客户评价。STARGO 标识与字标为 STARGO 自有作品。</p>
+<p>首页中心视频是网站所有者购买的设计素材里的一段银色轨道动画，已压缩并自托管。它用于品牌展示，不是 STARGO 产品操作录像或客户案例。</p>
+<p>本站图片分三类。一、产品界面：网站所有者提供的 STARGO WORK 界面图，画面中的工作区、任务、公司名与金额用于展示产品功能，不是真实客户的账户，也不代表已完成的业务结果。二、概念视觉：业务场景、品牌雕塑与数字角色图像用于解释业务关系、协作和治理，不是产品截图或员工肖像，中英文页面共用同一套无文字图像。三、授权设计素材：人物照片、产品与场景照片与装饰图标为网站所有者购买的已授权商用设计素材，已镜像到本站自托管，不代表真实客户、员工、合作伙伴或客户评价。STARGO 标识与字标为 STARGO 自有作品。</p>
 <h4>上游软件</h4>
 <p>站内提到的 Activepieces、Chatwoot、Twenty CRM、WeKnora、Windmill、Playwright、Yente / OpenSanctions、Univer、Puter、Medusa、ERPNext、PostHog、Microsoft SkillOpt、Notion、Google、Reddit、LinkedIn、Facebook、YouTube、Alibaba、WhatsApp 等名称，均为各自所有者的商标或项目名。列出这些名称是为了注明上游来源，不代表相关项目为 STARGO 背书。</p>
 <h4>联系</h4>
@@ -1356,15 +1351,15 @@ export const NOTICES = {
   `
 <h4>Runtime libraries</h4>
 <ul>
-<li>Webflow runtime and interaction engine (exported with the templates), jQuery 3.5.1 (MIT)</li>
+<li>Page interaction runtime (the app script loaded by the page and its chunks), exported from the site-building platform together with the design assets purchased by the site owner, used under the license included at the time of export; jQuery 3.5.1 (MIT)</li>
 <li>GSAP 3.15 · SplitText · ScrollTrigger — GreenSock standard “no charge” license, which permits website implementation including commercial use while the licensor retains all intellectual property and may amend the terms</li>
-<li>Lenis (MIT) — smooth scrolling; Lottie (loaded by the Webflow runtime, MIT) — navigation icon animation</li>
+<li>Lenis (MIT) — smooth scrolling; Lottie (MIT, loaded by that interaction runtime) — navigation icon animation</li>
 </ul>
 <h4>Fonts</h4>
 <p>Inter, Inter Display, Inter Tight, Instrument Serif and 42dot Sans, all self-hosted under the SIL Open Font License 1.1. No request goes to a third-party font service.</p>
 <h4>Imagery</h4>
-<p>The film at the center of the homepage uses the silver orbital animation from the owner-supplied fourth template, Fearless Vision Hero. It is compressed and self-hosted as conceptual brand imagery, not footage of the STARGO product or a customer engagement.</p>
-<p>The pictures on this site fall into three kinds. First, illustrative product interfaces: screens of STARGO WORK supplied by the site owner, whose workspaces, tasks, customers and amounts are demonstration data — they are not screenshots of a real customer’s account and do not show completed business results. Second, conceptual visuals: the business scenes, brand sculptures and digital-role imagery are AI-generated, illustrating business relationships, collaboration and governance rather than product screens or employee portraits, and both languages share the same text-free set. Third, template assets: the people, product and scene photographs, the sample logo wall and the decorative icons are licensed design assets shipped with the Webflow templates the site owner purchased, mirrored and self-hosted here for layout illustration only; they do not depict real customers, employees, partners or customer reviews. The STARGO mark and wordmark are STARGO’s own work.</p>
+<p>The center video on the homepage is a silver orbital animation from design assets purchased by the site owner, compressed and self-hosted. It is not footage of the STARGO product or a customer engagement.</p>
+<p>The pictures on this site fall into three kinds. First, product interfaces: screens of STARGO WORK supplied by the site owner, whose workspaces, tasks, company names and amounts show how the product works — they are not a real customer’s account and do not show completed business results. Second, conceptual visuals: the business scenes, brand sculptures and digital-role imagery show business relationships, collaboration and governance rather than product screens or employee portraits, and both languages share the same text-free set. Third, licensed design assets: the people, product and scene photographs and the decorative icons are commercially licensed design assets the site owner purchased, mirrored and self-hosted here; they do not depict real customers, employees, partners or customer reviews. The STARGO mark and wordmark are STARGO’s own work.</p>
 <h4>Upstream software</h4>
 <p>Activepieces, Chatwoot, Twenty CRM, WeKnora, Windmill, Playwright, Yente / OpenSanctions, Univer, Puter, Medusa, ERPNext, PostHog, Microsoft SkillOpt, Notion, Google, Reddit, LinkedIn, Facebook, YouTube, Alibaba, WhatsApp and other names mentioned on this site are trademarks or project names of their respective owners. They are named so that each upstream source can be identified; naming them does not imply that any of them endorses STARGO.</p>
 <h4>Contact</h4>
@@ -1439,16 +1434,16 @@ export const LEGAL = {
 <p>When this policy changes, the effective date at the top of this page changes with it. Material changes are announced prominently on the site.</p>`),
   },
   terms: {
-    date: B('2026 年 10 月 23 日生效', 'Effective 2026-10-23'),
+    date: B('2026 年 12 月 8 日生效', 'Effective 2026-12-08'),
     h1: B('使用条款', 'Terms of use'),
     body: B(`
 <p>访问或使用 STARGO WORK 官方网站（以下简称“本站”），即表示你接受以下条款。本站由${LEGAL_ENTITY}（中国广西柳州）运营。</p>
 <h4>内容用途</h4>
-<p>本站内容用于介绍 STARGO WORK 产品与服务。页面中的界面图、公司名、人名与数字均为演示数据，用于说明产品工作方式，不构成对任何真实客户或结果的陈述。</p>
+<p>本站内容用于介绍 STARGO WORK 产品与服务。页面中的界面图、公司名、人名与数字用于说明产品工作方式，不构成对任何真实客户或结果的陈述。</p>
 <h4>价格与方案</h4>
 <p>本站列出的方案与价格为公开参考价，以人民币计。实际服务范围、续费价格、模型与第三方服务用量，以双方签署的合同或订单为准。我们可能在不另行通知的情况下调整本站的方案与价格。</p>
 <h4>知识产权</h4>
-<p>STARGO 标识、字标、产品名称（含 STARGO WORK、STARGO OS、Growth OS 等）以及本站的文字、界面图与品牌视觉，均归${LEGAL_ENTITY}所有。未经书面许可，不得复制、改编或用于商业用途。本站使用的第三方模板、库与字体，其许可见“第三方声明”。</p>
+<p>STARGO 标识、字标、产品名称（含 STARGO WORK、STARGO OS、Growth OS 等）以及本站的文字、界面图与品牌视觉，均归${LEGAL_ENTITY}所有。未经书面许可，不得复制、改编或用于商业用途。本站使用的第三方授权设计素材、页面交互运行时、库与字体不属于上述所有权范围，其许可见“第三方声明”。</p>
 <h4>第三方名称</h4>
 <p>站内提到的其他公司、产品与项目名称属于各自所有者，出现在本站是为了说明兼容性或来源，不表示相关方对 STARGO 的背书。</p>
 <h4>责任限制</h4>
@@ -1460,11 +1455,11 @@ export const LEGAL = {
     `
 <p>By accessing or using the STARGO WORK website (“this site”), you accept the terms below. The site is operated by ${LEGAL_ENTITY}, Liuzhou, Guangxi, China.</p>
 <h4>Purpose of the content</h4>
-<p>The site presents the STARGO WORK product and services. Interface images, company names, personal names and figures on these pages are demonstration data that illustrate how the product works; they make no statement about any real customer or result.</p>
+<p>The site presents the STARGO WORK product and services. Interface images, company names, personal names and figures on these pages show how the product works; they make no statement about any real customer or result.</p>
 <h4>Plans and prices</h4>
 <p>Plans and prices listed here are public reference prices in Chinese yuan. The actual scope of service, renewal price and allowance for model and third-party usage are set by the contract or order signed by both parties. Plans and prices on this site may change without notice.</p>
 <h4>Intellectual property</h4>
-<p>The STARGO mark, wordmark and product names (including STARGO WORK, STARGO OS and Growth OS), together with the text, interface images and brand visuals on this site, belong to ${LEGAL_ENTITY}. They may not be copied, adapted or used commercially without written permission. Third-party templates, libraries and fonts used by the site are licensed as described on the Notices page.</p>
+<p>The STARGO mark, wordmark and product names (including STARGO WORK, STARGO OS and Growth OS), together with the text, interface images and brand visuals on this site, belong to ${LEGAL_ENTITY}. They may not be copied, adapted or used commercially without written permission. Third-party licensed design assets, the page interaction runtime, libraries, and fonts used on this site do not fall within the ownership scope described above. For their licenses, see the Notices page.</p>
 <h4>Third-party names</h4>
 <p>Other company, product and project names mentioned on this site belong to their respective owners. They appear to explain compatibility or origin and imply no endorsement of STARGO.</p>
 <h4>Limitation of liability</h4>
@@ -1551,11 +1546,11 @@ export const LX_FEATURE_WORKFORCE = {
      the arrow to 22px wide at 768 (the template's widest row left 28px), so
      the operations cards say "Ops" in English. */
   roles: [
-    { name: B('市场研究 AI 员工', 'Market Research AI'), dept: B('岗位示例', 'Example'), owns: B('市场', 'Marketing') },
-    { name: B('销售跟进 AI 员工', 'Sales Follow-up AI'), dept: B('岗位示例', 'Example'), owns: B('销售', 'Sales') },
-    { name: B('产品规格 AI 员工', 'Product Spec AI'), dept: B('岗位示例', 'Example'), owns: B('产品', 'Product') },
-    { name: B('财务对账 AI 员工', 'Reconciliation AI'), dept: B('岗位示例', 'Example'), owns: B('财务', 'Finance') },
-    { name: B('统筹协调 AI 员工', 'Coordination AI'), dept: B('岗位示例', 'Example'), owns: B('运营', 'Ops') },
+    { name: B('市场研究 AI 员工', 'Market Research AI'), dept: B('岗位', 'Role'), owns: B('市场', 'Marketing') },
+    { name: B('销售跟进 AI 员工', 'Sales Follow-up AI'), dept: B('岗位', 'Role'), owns: B('销售', 'Sales') },
+    { name: B('产品规格 AI 员工', 'Product Spec AI'), dept: B('岗位', 'Role'), owns: B('产品', 'Product') },
+    { name: B('财务对账 AI 员工', 'Reconciliation AI'), dept: B('岗位', 'Role'), owns: B('财务', 'Finance') },
+    { name: B('统筹协调 AI 员工', 'Coordination AI'), dept: B('岗位', 'Role'), owns: B('运营', 'Ops') },
   ],
   /* The pink panel: what a role is, how work is handed to a team, and the
      desktop it happens in. The heading's three phrases are four characters
@@ -1602,7 +1597,7 @@ export const LX_FEATURE_WORKFORCE = {
      a person's decision. Each heading is two equal halves joined by a comma, so
      the balanced break lands on the comma at every width. `sceneLabel` sits
      above each heading with the card's step number. */
-  sceneLabel: B('协作场景示意', 'Illustrative scenario'),
+  sceneLabel: B('协作场景', 'Team scenario'),
   stackedCard: B('交办目标，分派岗位', 'Set the goal, assign the roles'),
   answersCards: [
     B('交流信息，并行处理', 'Share information, work in parallel'),
@@ -1623,7 +1618,7 @@ export const LX_FEATURE_WORKFORCE = {
      limits and the phase line. It is the only place the scenario is told as
      sentences. The column is ordinary text flow, so the paragraph grows with
      its copy (nothing clips it). */
-  answersBody: B('复杂的活，可以交给几位 AI 员工分工完成。关键看三点：信息传没传到，责任清不清楚，结果能不能交接。示例场景：开拓一个新市场。研究员工找到目标客户后，把待确认的规格交给产品员工；销售员工据此调整开发策略，创意员工准备配套的营销素材。统筹角色汇总结果和待定问题，交负责人确认。协作轮数、预算和能做的操作都有上限；关键操作要人批准，人也随时可以叫停、接手。', 'Complex work can be split across a team of AI employees. What matters is information exchange, clear ownership and reliable handoff, not the number of chat windows. Illustrative scenario: entering a new target market. Research can hand specification questions to a product specialist. Sales uses the findings to refine outreach, while creative specialists prepare relevant assets. A coordinator consolidates outputs and unresolved questions for the responsible person to review. Collaboration rounds, budgets and permitted actions are limited, and human approval, pause and takeover remain available.'),
+  answersBody: B('复杂的活，可以交给几位 AI 员工分工完成。关键看三点：信息传没传到，责任清不清楚，结果能不能交接。举个例子：开拓一个新市场。研究员工找到目标客户后，把待确认的规格交给产品员工；销售员工据此调整开发策略，创意员工准备配套的营销素材。统筹角色汇总结果和待定问题，交负责人确认。协作轮数、预算和能做的操作都有上限；关键操作要人批准，人也随时可以叫停、接手。', 'Complex work can be split across a team of AI employees. What matters is information exchange, clear ownership and reliable handoff, not the number of chat windows. For example: entering a new target market. Research can hand specification questions to a product specialist. Sales uses the findings to refine outreach, while creative specialists prepare relevant assets. A coordinator consolidates outputs and unresolved questions for the responsible person to review. Collaboration rounds, budgets and permitted actions are limited, and human approval, pause and takeover remain available.'),
   /* The statement under that paragraph (M11's headline). The Chinese is cut to
      「而是一起做完」 so each half is seven characters: at 768 the column holds
      8.6 characters of 40px type, and 「而是一起把事做完。」 is nine. The
@@ -2048,7 +2043,7 @@ export const CAP_V6A = {
         /* capareas: the 'crewBoard' scene where C10 was — tasks moving to 待你确认 and 已完成 with results attached. */
         href: '#g10', pill: B('员工能力组', 'AI workforce group'), motion: 'crewBoard' },
       { title: B(`团队分工、${ZW}交流、${ZW}并行与接力`, 'Roles, messaging, parallel work and handoffs'),
-        text: B('协作示意：市场研究员工找到目标客户，产品员工核对规格，销售员工制定开发计划，创意员工准备素材；员工之间直接交流、并行推进，统筹角色复核汇总后交负责人确认。图为示意，不是实时运行画面。', 'Illustrative: research finds target accounts, a product specialist checks specifications, sales plans outreach and creative prepares assets; the employees message each other and work in parallel, and a coordinator reviews and consolidates the package for the responsible person to confirm. The picture is an illustration, not a live view.'),
+        text: B('协作方式：市场研究员工找到目标客户，产品员工核对规格，销售员工制定开发计划，创意员工准备素材；员工之间直接交流、并行推进，统筹角色复核汇总后交负责人确认。', 'How it works: research finds target accounts, a product specialist checks specifications, sales plans outreach and creative prepares assets; the employees message each other and work in parallel, and a coordinator reviews and consolidates the package for the responsible person to confirm.'),
         /* The picture is the code-drawn 'team' scene (owner, 2026-10-23: no
            more AI composites; it replaces the Expert Teams composite,
            sw006-expert-teams.webp). It plays this card's own sentence with
@@ -2056,7 +2051,6 @@ export const CAP_V6A = {
            product engineer, sales and creative, who work in parallel and hand
            off to each other; one question waits for a person, and the
            coordinator gathers the results and stops at a human approval.
-           「图为示意」 stays true of it, and the scene says so on itself.
            `motion` names a scene in tools/motion-scenes.mjs; `image` would be
            an editorial id or an `assets/` path (tools/blocks/qx-projects.mjs). */
         href: 'workforce.html#lx-team', pill: B('看团队协作', 'See teamwork'), motion: 'team' },
@@ -2724,7 +2718,7 @@ export const CATALOGUE_DETAIL = {
             '协作轮数、预算和能做的操作都有上限，防止来回空转、重复执行和越权；人随时可以审批、暂停、接手和核对结果。',
             'Set limits on collaboration rounds, budgets and permitted actions to control looping discussions, duplicate work and unauthorized operations. People can always approve, pause, take over and check results.'),
         ],
-        value: B('场景示例：研究员工找客户，销售员工定策略，产品员工匹配规格，创意员工做素材，统筹角色汇总后交人确认。', 'Illustrative scenario: the research AI finds accounts, the sales AI plans outreach, the product AI checks fit, the creative AI prepares assets and the coordinator pulls it all together for a person to review.'),
+        value: B('举个例子：研究员工找客户，销售员工定策略，产品员工匹配规格，创意员工做素材，统筹角色汇总后交人确认。', 'For example: the research AI finds accounts, the sales AI plans outreach, the product AI checks fit, the creative AI prepares assets and the coordinator pulls it all together for a person to review.'),
         outputs: B('按分工汇总的成果、成员间的交接记录和分派清楚的下一步。', 'Results consolidated by owner, a record of handoffs between members and clearly assigned next steps.'),
         availability: B('团队协作已经可以用：AI 员工能组队、互发消息、分头并行，最后汇总交付。协作轮数、预算和能做的操作都有上限，随时能叫停。对外操作，仍要审批人批准。', 'Available: employees form teams, message each other, work in parallel and deliver one consolidated result. Collaboration rounds, budgets and permitted actions are capped, and work can be stopped at any time. External actions still need an approver’s sign-off.'),
       },

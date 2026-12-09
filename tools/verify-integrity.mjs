@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { SITE, req } from './paths.mjs';
 import { HERO, CAP_REAL } from './replaceables.mjs';
+import { OWNER_LABELS } from './owner-labels.mjs';
 const { chromium } = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
@@ -75,8 +76,8 @@ try {
   /* The capability page's real screens (2026-10-24). The owner, 17:27 UTC: 「你现在也全是代码了，我系统的画面都没有了！
      我需要真实系统截图放在特定的地方」. Since then the four area cards, the Sales Desk rows 1 and 3, the quote band, the
      图片 / 视频 portrait and the first AI-team card show crops of the system's own screens (tools/replaceables.mjs
-     CAP_REAL, tools/real-capabilities.mjs), each where its scene was, in that order, with the 真实界面 · 演示数据 tag
-     and an alt that says what the screen shows, then the demo-data caption once. The scenes they replaced
+     CAP_REAL, tools/real-capabilities.mjs), each where its scene was, in that order, with the 真实界面 tag
+     and an alt that says what the screen shows, with no label or note after it. The scenes they replaced
      (areaGrowth … areaTeam, inbox, account, quote, creative, crewRoles) must not come back beside them, nor
      their scripts; the Growth OS rows, the 每项工作 ring, crewBoard and the team card stay drawn in code. A merge
      that drops a slot or brings a scene back fails here. */
@@ -89,10 +90,9 @@ try {
     const errors = [];
     if (doc.slots.map(s=>s.id).join() !== capIds.join()) errors.push('real slots: '+doc.slots.map(s=>s.id).join(','));
     for (const s of doc.slots) {
-      if (!/^(真实界面 · 演示数据|Real screen · demo data)$/.test(s.tag)) errors.push(s.id+' tag: '+s.tag);
-      const cap = file.startsWith('en/') ? ' — product screenshot · demo data' : '。真实界面截图（演示数据）';   // the editorial pass adds it
-      const said = s.alt.endsWith(cap) ? s.alt.slice(0, -cap.length) : null;
-      if (said === null || said.length < 8 || /演示数据|demo data/i.test(said)) errors.push(s.id+' alt: '+s.alt);
+      if (s.tag !== (file.startsWith('en/') ? 'Real screen' : '真实界面')) errors.push(s.id+' tag: '+s.tag);
+      // 2026-12-08 (owner): no 示意 / 演示数据 label and no note about the names and figures; the alt describes the screen
+      if (s.alt.length < 8 || OWNER_LABELS.test(s.alt)) errors.push(s.id+' alt: '+s.alt);
       if (!s.w || !s.h || !s.srcset) errors.push(s.id+' img lacks width/height/srcset');
       for (const u of [s.src, ...s.sources]) if (!u || !existsSync(u.replace(/^(\.\.\/)+/,'').split('?')[0])) errors.push(s.id+' missing file: '+u);
       if (s.inScene) errors.push(s.id+' sits inside a scene host');

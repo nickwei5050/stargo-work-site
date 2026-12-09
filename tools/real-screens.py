@@ -86,6 +86,12 @@ def run(path):
     if len(set(ids)) != len(ids):
         raise SystemExit(f"{path}: an id is listed twice")
     for shot in spec["shots"]:
+        # 2026-12-09: a crop whose pixels were edited after the cut ("pixelEdit": the word DEMO taken
+        # out, owner 2026-12-08 23:25Z) keeps its files; cutting it again from the capture would put
+        # DEMO back. REAL_RECUT=1 cuts it anyway (then edit the pixels again).
+        if shot.get("pixelEdit") and not os.environ.get("REAL_RECUT"):
+            print(f"{shot['id']}: kept (pixelEdit)")
+            continue
         main = cut(shot)
         print(f"{shot['id']}: {main['width']}x{main['height']} {main['bytes'] // 1024} KB")
     with open(path, "w", encoding="utf-8") as f:

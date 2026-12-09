@@ -58,7 +58,7 @@
       var bar = el('div', 'sgi-bar', stage);
       var mk = el('span', 'sgi-mark', bar); ico('loop', mk, 13);
       el('b', '', bar, T('改进记录', 'Improvements'));
-      el('span', 'sg-tag sgi-tag', bar, name === 'square' || name === 'small' ? T('演示数据', 'Demo data') : T('动态示意 · 演示数据', 'Illustrative motion · demo data'));
+      el('span', 'sg-tag sgi-tag', bar, name === 'square' || name === 'small' ? '' : '');
       var body = el('div', 'sgi-body', stage);
 
       // the run log

@@ -78,7 +78,7 @@
   // the tag at the outer end of a corner, in full where it fits in `room`, else the short form
   function tagIn(stage, G, side, y, room) {
     var t = tag(stage, side === 'l' ? G.cl : G.cr, y, side);
-    if (t.offsetWidth > room) t.textContent = T('演示数据', 'Demo data');
+    if (t.offsetWidth > room) t.textContent = '';
     return t;
   }
   // a layer that keeps texture (orbits) inside row k's band
@@ -96,7 +96,7 @@
   }
   // the honesty tag, beside what it labels; a: 'l' its left edge at x, 'r' its right edge
   function tag(stage, x, y, a, short) {
-    var t = el('span', 'sg-tag sgg-tag', stage, short ? T('演示数据', 'Demo data') : T('动态示意 · 演示数据', 'Illustrative motion · demo data'));
+    var t = el('span', 'sg-tag sgg-tag', stage, short ? '' : '');
     t.style.left = Math.round(x) + 'px'; t.style.top = Math.round(y) + 'px';
     t.style.transform = a === 'r' ? 'translate(-100%, -50%)' : 'translateY(-50%)';
     return t;

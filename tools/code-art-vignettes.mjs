@@ -47,8 +47,9 @@
  * the card's own two boxes with fewer, larger words, every word >= 12px on
  * screen at every width and clear of the tag (RING, ringSprite, ringHost).
  *
- * Honesty: every host is role="img" with a short sentence that starts
- * 「示意：」/ "Illustration: ", and carries the 示意 / Illustration pill. The
+ * Honesty: every host is role="img" with a short sentence saying what it
+ * shows; since 2026-12-08 (owner: no 示意-type labels, nothing added about
+ * the names and figures) no tile carries a pill or a note. The
  * pictures claim nothing the pages around them do not; the products are the
  * site's own (AI 创作, 视频制作, 客户会话) and no third-party name appears.
  */
@@ -1017,13 +1018,10 @@ const LABEL = {
   video: ['视频制作：产品片的播放器和四个分镜。', 'Video Studio: the product film’s player and its four storyboard shots.'],
   fulfil: ['订单 SO-2041 的履约节点：下单、备货、质检已完成，今天装柜。', 'Order SO-2041’s milestones: ordered, stocked and inspected, loading today.'],
   refs: ['三张产品参考图经 AI 创作生成一张主图，等你确认。', 'Three reference pictures become one main image in AI Creative, waiting for your call.'],
-  floor: ['工厂 2 号车间平面图：每台设备的运行状态，B3 待料。', 'The floor plan of workshop 2 at the the plant: each machine’s state, B3 waiting for stock.'],
+  floor: ['工厂 2 号车间平面图：每台设备的运行状态，B3 待料。', 'The floor plan of workshop 2 at the plant: each machine’s state, B3 waiting for stock.'],
 };
 
-/* The drawings show the demo cast's business, so the tag says so: in full where
-   the tile is wide, '演示数据 / Demo data' on small tiles (css/stargo-vignettes.css). */
-const TAG = { zh: ['示意 · 演示数据', '演示数据'], en: ['Illustration · demo data', 'Demo data'] };
-const PREFIX = { zh: '示意（演示数据）：', en: 'Illustration (demo data): ' };
+const vLabel = (key, lang) => LABEL[key][lang === 'zh' ? 0 : 1];
 
 /** The shared paint every drawing refers to (ids are unique on the page). */
 const DEFS = '<pattern id="sgv-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,236,220,.045)" stroke-width="1"/></pattern>'
@@ -1064,14 +1062,14 @@ const ALT = {
   load: '430 120 300 380',    // the far end of the 40HQ, pallets still to load
 };
 
-/** One tile: the host, its windows onto the drawing, its tag. */
+/** One tile: the host and its windows onto the drawing (no tag since 2026-12-08). */
 export function vignetteHost(key, lang, cls = '') {
   if (!LABEL[key]) throw new Error(`vignettes: no label for ${key}`);
-  const label = PREFIX[lang] + LABEL[key][lang === 'zh' ? 0 : 1];
+  const label = vLabel(key, lang);
   const win = (c, vb) => `<svg class="${c}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#sgv-${key}"/></svg>`;
   const alt = /\bphoto-hero\b/.test(cls);
   if (alt && !ALT[key]) throw new Error(`vignettes: no second-column window for ${key}`);
-  return `<div class="sgv sgv-${key}${cls ? ` ${cls}` : ''}" role="img" aria-label="${esc(label)}">${win('sgv-far', '0 0 800 500')}${win('sgv-near', '190 60 420 380')}${alt ? win('sgv-alt', ALT[key]) : ''}<span class="sgv-tag" aria-hidden="true"><span class="sgv-tag-l">${TAG[lang][0]}</span><span class="sgv-tag-s">${TAG[lang][1]}</span></span></div>`;
+  return `<div class="sgv sgv-${key}${cls ? ` ${cls}` : ''}" role="img" aria-label="${esc(label)}">${win('sgv-far', '0 0 800 500')}${win('sgv-near', '190 60 420 380')}${alt ? win('sgv-alt', ALT[key]) : ''}</div>`;
 }
 /** For a preview page. */
 export const VIGNETTE_ALT = ALT;
@@ -1086,13 +1084,13 @@ export function ringSprite(lang, keys) {
   return `<svg class="sgv-sprite" aria-hidden="true" focusable="false" width="0" height="0"><defs>${DEFS}</defs>${groups}</svg>`;
 }
 
-/** One ring card: the host, its two drawings (css/stargo-vignettes.css shows
-    one by the card's width), its tag. Same name and tag as a mosaic tile. */
+/** One ring card: the host and its two drawings (css/stargo-vignettes.css shows
+    one by the card's width). Same name as a mosaic tile; no tag since 2026-12-08. */
 export function ringHost(key, lang) {
   if (!LABEL[key]) throw new Error(`vignettes: no label for ${key}`);
-  const label = PREFIX[lang] + LABEL[key][lang === 'zh' ? 0 : 1];
+  const label = vLabel(key, lang);
   const win = (c, id, [w, h]) => `<svg class="${c}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><use href="#${id}-${key}"/></svg>`;
-  return `<div class="sgv sgv-${key} sgv-card" role="img" aria-label="${esc(label)}">${win('sgv-ring-l', 'sgvr', RW.L)}${win('sgv-ring-s', 'sgvs', RW.S)}<span class="sgv-tag" aria-hidden="true"><span class="sgv-tag-l">${TAG[lang][0]}</span><span class="sgv-tag-s">${TAG[lang][1]}</span></span></div>`;
+  return `<div class="sgv sgv-${key} sgv-card" role="img" aria-label="${esc(label)}">${win('sgv-ring-l', 'sgvr', RW.L)}${win('sgv-ring-s', 'sgvs', RW.S)}</div>`;
 }
 
 /* ---------------------------------------------------- placing them -- */

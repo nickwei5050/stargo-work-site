@@ -374,8 +374,8 @@
         : { gx: 20, gy: v(60), gw: 660 - d, gh: Math.round(52 * f), sx: 32, lx: 46, lw: 634 - d, ly: v(126), lh: Math.round(62 * f), lg: Math.round(8 * f), t0: 232, t1: 460 - d };
       function top(i) { return g.ly + i * (g.lh + g.lg); }
       function cy(i) { return top(i) + g.lh / 2; }
-      appBar(stage, { mark: 14, crumb: true, pill: true, tag: wide ? null : T('动态示意 · 演示数据', 'Illustrative motion · demo data') });
-      if (wide) { var tag = el('div', 'sg-tag', stage, T('动态示意 · 演示数据', 'Illustrative motion · demo data')); tag.style.left = (W - 24) + 'px'; tag.style.top = (H - 13) + 'px'; }
+      appBar(stage, { mark: 14, crumb: true, pill: true, tag: wide ? null : '' });
+      if (wide) { var tag = el('div', 'sg-tag', stage, ''); tag.style.left = (W - 24) + 'px'; tag.style.top = (H - 13) + 'px'; }
       goalCard(stage, g.gx, g.gy, g.gw, g.gh, ASSIGN_T);
       R.lanes = ROLE.map(function (r, i) { return lane(stage, i, g.lx, top(i), g.lw, g.lh, { ico: wide ? 22 : 18, chip: 'two' }); });
       var svg = svgLayer(stage);
@@ -458,7 +458,7 @@
       var g = R.g = ph
         ? { pad: 12, gy: lp(38, 44), gh: lp(46, 48), ry: lp(89, 100), rh: lp(37, 42), rg: lp(4, 5), dy: lp(250, 290), dh: lp(44, 52) }
         : { pad: lerp(12, 14), gy: lerp(44, 48), gh: lerp(32, 36), ry: lerp(82, 92), rh: lerp(28, 32), rg: lerp(4, 6), dy: lerp(212, 246), dh: lerp(45, 51) };
-      appBar(stage, { mark: ph ? 12 : 13, crumb: !ph && W >= 520, pill: true, tag: ph ? T('演示数据', 'Demo data') : T('动态示意 · 演示数据', 'Illustrative motion · demo data') });
+      appBar(stage, { mark: ph ? 12 : 13, crumb: !ph && W >= 520, pill: true, tag: ph ? '' : '' });
       goalCard(stage, g.pad, g.gy, W - 2 * g.pad, g.gh, ph ? ASSIGN_S : ASSIGN_T);
       LIT = [2.55, 2.69, 2.83, 2.97];
       R.lanes = ROLE.map(function (r, i) { return lane(stage, i, g.pad, g.ry + i * (g.rh + g.rg), W - 2 * g.pad, g.rh, { ico: ph ? 15 : 13, chip: 'one', short: !ph && W < 520 }); });
@@ -479,7 +479,7 @@
       var k = c01((H - 157) / 17);
       function lp(a, b) { return Math.round(a + (b - a) * k); }
       var pad = 8, padB = lp(6, 8), cap = lp(26, 28), gy = lp(47, 54), rg = lp(4, 5), gd = lp(4, 5);
-      appBar(stage, { mark: 11, tag: T('演示数据', 'Demo data') });
+      appBar(stage, { mark: 11, tag: '' });
       goalCard(stage, pad, lp(26, 31), W - 2 * pad, lp(18, 20), null);
       LIT = [2.55, 2.69, 2.83, 2.97];
       var th = Math.floor((H - padB - cap - gd - gy - rg) / 2), tw = (W - 2 * pad - 5) / 2;

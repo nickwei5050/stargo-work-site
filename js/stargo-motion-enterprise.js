@@ -124,7 +124,7 @@
     sc.tick = function (u) { if (!off) t(u); };
     return sc;
   }
-  var TAG_FULL = T('动态示意 · 演示数据', 'Illustrative motion · demo data'), TAG_MINI = T('演示数据', 'Demo data');
+  var TAG_FULL = '', TAG_MINI = '';
   /* col and band are an app window: the app bar (mark, app name, where you are, a status pill) over the
      scene; phone has no chrome. The honesty tag sits in the band's bar, at the col's foot, and over the
      phone scene where its geometry says. */

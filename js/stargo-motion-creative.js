@@ -234,7 +234,7 @@
       var mk = el('span', 'sg-app-mark', bar); K.icon('spark', mk, big ? 14 : 12);
       el('b', '', bar, T('AI 创作', 'AI Creative'));
       if (big && L.w >= 520) el('span', 'sgc-crumb', bar, T('产品图与视频', 'Images & video'));
-      el('span', 'sgc-tagline', bar, big ? T('动态示意 · 演示数据', 'Illustrative motion · demo data') : T('演示数据', 'Demo data'));
+      el('span', 'sgc-tagline', bar, big ? '' : '');
       R.pane = el('div', 'sgc-pane', stage);
       // the references
       var refs = el('div', 'sgc-refs', R.pane);

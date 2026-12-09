@@ -105,13 +105,13 @@
    "max": 1050,
    "what": "stage 002 外贸销售: a customer conversation under the app bar, the header with the stage, the model and quantity picked out, and the buyer's message; the bottom stops before the next message",
    "alt": [
-    "成交工作台手机端的客户会话：Adventure Works 询价，已识别型号 DEMO B200、数量 8，客户原话是报 8 台 DEMO B200，运到美国休斯敦，CIF",
-    "A Sales Desk conversation on the phone: Adventure Works asks for 8 DEMO B200 units delivered to Houston, USA, CIF, with the model and quantity already picked out"
+    "一段成交工作台的手机端对话：Adventure Works 要求将 8 台交付至美国休斯敦，CIF，型号和数量已选定",
+    "A Sales Desk conversation on the phone: Adventure Works asks for 8 units delivered to Houston, USA, CIF, with the model and quantity already picked out"
    ],
    "out": {
     "width": 1050,
     "height": 700,
-    "bytes": 32152,
+    "bytes": 30186,
     "sourcePixels": [
      1050,
      700
@@ -122,22 +122,23 @@
       "src": "assets/stargo-product/m02-panels-stage-inquiry-3x2-480.webp",
       "width": 480,
       "height": 320,
-      "bytes": 14284
+      "bytes": 13460
      },
      {
       "src": "assets/stargo-product/m02-panels-stage-inquiry-3x2-768.webp",
       "width": 768,
       "height": 512,
-      "bytes": 23304
+      "bytes": 21990
      },
      {
       "src": "assets/stargo-product/m02-panels-stage-inquiry-3x2-1024.webp",
       "width": 1024,
       "height": 683,
-      "bytes": 31552
+      "bytes": 29604
      }
     ]
-   }
+   },
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "live23-panels-stage-items-3x2",

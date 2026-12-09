@@ -14,10 +14,9 @@
  *     scene (js/stargo-motion-rolecard.js), a mini web desktop where the 报告 AI 员工
  *     drafts the weekly report and stops at 待你确认.
  *
- * Every picture says what it is: the scenes carry the engine's tags
- * (动态示意 · 演示数据 / 演示数据), the static cards a 示意 · 演示数据 / Illustration ·
- * demo data tag (演示数据 / Demo data on the narrow cards).
- * Names and numbers are the site's one demo cast.
+ * Every picture says what it shows in its accessible name. Since 2026-12-08
+ * (owner: no 示意-type labels, nothing added about the names and figures)
+ * neither the scenes nor the static cards carry a tag or a note.
  */
 import { escapeHtml } from './lib-html.mjs';
 import { motionHost, motionAssets } from './motion-scenes.mjs';
@@ -101,26 +100,21 @@ const ROLES = [
     viz: (t) => `<div class="sg-rc-steps">${[B('研', 'R'), B('产', 'P'), B('销', 'S'), B('创', 'C'), B('统', 'L')].map((x, i) => `<i class="${i < 3 ? 'is-done' : i === 3 ? 'is-run' : ''}">${t(x)}</i>`).join('')}</div>`,
   },
 ];
-// the cards show demo data, so their tag says so: 示意 · 演示数据 on the wide cards, 演示数据 from 991px down;
-// English says 'Demo data' throughout ('Illustration · demo data' would wrap beside the glyph of a 208px card)
-const TAG = B('示意 · 演示数据', 'Demo data');
-const TAG_S = B('演示数据', 'Demo data');
-const LABEL = B('示意（演示数据）：', 'Illustration (demo data): ');
 
 /**
  * One marquee role card as code, in place of the card's `<img
  * class="lx-feature-hero-image">`. It keeps that class, so it fills the card's
  * 1 : 1.28 box exactly as the picture did, under the card's own name panel
- * and tag (which still slide in on hover). `i` is the role's index in
+ * (which still slides in on hover; the tag was removed on 2026-12-08). `i` is the role's index in
  * LX_FEATURE_WORKFORCE.roles; `roleName` is that role's full name.
  */
 export function roleCard(i, lang, roleName) {
   const r = ROLES[i];
   if (!r) throw new Error(`people: no role card ${i}`);
   const t = (p) => p[lang];
-  const label = `${t(LABEL)}${roleName}${lang === 'zh' ? '，' : ', '}${t(r.task)}${lang === 'zh' ? '，' : ' — '}${t(r.stl)}`;
+  const label = `${roleName}${lang === 'zh' ? '，' : ', '}${t(r.task)}${lang === 'zh' ? '，' : ' — '}${t(r.stl)}`;
   return `<div class="lx-feature-hero-image sg-rc sg-rc-${i + 1}" role="img" aria-label="${escapeHtml(label)}">`
-    + `<div class="sg-rc-head"><span class="sg-rc-ico">${svg(r.ico, 16)}</span><span class="sg-rc-tag"><span class="sg-rc-l">${t(TAG)}</span><span class="sg-rc-s">${t(TAG_S)}</span></span></div>`
+    + `<div class="sg-rc-head"><span class="sg-rc-ico">${svg(r.ico, 16)}</span></div>`
     + `<div class="sg-rc-name">${escapeHtml(t(r.name))}</div>`
     + `<div class="sg-rc-task"><span class="sg-rc-l">${escapeHtml(t(r.task))}</span><span class="sg-rc-s">${escapeHtml(t(r.ts))}</span></div>`
     + `<div class="sg-rc-app">${escapeHtml(t(r.app))}</div>`

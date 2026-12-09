@@ -75,7 +75,7 @@ const ROW_MOTION = ['inbox', null, 'account'];
 /* Since 2026-10-24 rows 01 and 03 show the system's own screens again (the owner, 17:27 UTC: 「你现在也全是代码了，
    我系统的画面都没有了！我需要真实系统截图放在特定的地方」): the inquiry column of a Sales Desk case and the phone's
    customer 360, cut from the owner's captures (tools/replaceables.mjs CAP_REAL, tools/real-capabilities.mjs), with
-   the 真实界面 · 演示数据 tag. A row's real screen comes before its scene; set its CAP_REAL entry to null and the
+   the 真实界面 tag. A row's real screen comes before its scene; set its CAP_REAL entry to null and the
    scene plays again. Like the scene hosts, the slot takes the <img>'s class and inline IX2 transform and keeps
    still on hover (css/stargo-real-capabilities.css): qubix's 1.1 zoom would push the tag out of the box. */
 const ROW_REAL = [CAP_REAL.inbox, null, CAP_REAL.account];

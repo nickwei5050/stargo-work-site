@@ -102,13 +102,13 @@
     if (L.tier === 'full') {
       el('span', 'sg-app-crumb', bar, crumb);
       R.live = el('span', 'sg-app-live', bar); el('i', '', R.live); R.liveText = el('span', '', R.live);
-    } else el('span', 'sg-tag', bar, T('演示数据', 'Demo data'));
+    } else el('span', 'sg-tag', bar, '');
     return R;
   }
   function foot(stage, tier) {
     if (tier === 'tab') return;
     var f = el('div', 'sg-ck-foot', stage);
-    el('span', 'sg-tag', f, tier === 'full' ? T('动态示意 · 演示数据', 'Illustrative motion · demo data') : T('演示数据', 'Demo data'));
+    el('span', 'sg-tag', f, tier === 'full' ? '' : '');
   }
   function head(parent, title, aside) {
     var h = el('div', 'sg-ck-th', parent);
