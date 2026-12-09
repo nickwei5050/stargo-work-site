@@ -85,7 +85,7 @@
     var plus = el('span', 'sgp-plus', bar);
     ico('plus', plus, 16, 'sgp-ico', 2.4);
   }
-  function tag(parent, mini) { return el('span', 'sg-tag', parent, mini ? T('演示数据', 'Demo data') : T('动态示意 · 演示数据', 'Illustrative motion · demo data')); }
+  function tag(parent, mini) { return el('span', 'sg-tag', parent, mini ? '' : ''); }
   function btn(parent, text, cls, icoName, icoSize) {
     var b = el('span', 'sgp-btn' + (cls ? ' ' + cls : ''), parent);
     if (icoName) ico(icoName, b, icoSize || 14, 'sgp-ico', 2.4);

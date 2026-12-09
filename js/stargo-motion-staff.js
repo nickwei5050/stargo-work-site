@@ -91,7 +91,7 @@
     var live = el('span', 'sg-app-live sg-crew-live', bar);
     var dot = el('i', '', live);
     var liveT = el('span', '', live);
-    var tag = el('div', 'sg-tag sg-crew-tag', stage, full ? T('动态示意 · 演示数据', 'Illustrative motion · demo data') : T('演示数据', 'Demo data'));
+    var tag = el('div', 'sg-tag sg-crew-tag', stage, full ? '' : '');
     tag.style.left = (W - (full ? 18 : 10)) + 'px';
     tag.style.top = (H - (full ? 12 : 5)) + 'px';
     var pad = full ? 20 : 10, top = bh + (full ? (mid ? 14 : 16) : 8), bottom = H - (full ? 34 : 22);

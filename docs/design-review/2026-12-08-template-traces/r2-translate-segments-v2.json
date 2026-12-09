@@ -1,0 +1,56 @@
+{
+ "note": "Round-2 translation queue, second attempt (2026-12-08). The first attempt (r2-translate-cli.json) ran without a glossary: it named the Notices page 'Third-Party Statement', called the orbital film a 'track animation', and read 手机端 as a phone call. Translate each item's source in its direction with this glossary; output only the translation.",
+ "glossary": {
+  "第三方声明": "the Notices page (nav label 'Notices', page title 'Third-party notices'); refer to it as 'the Notices page'",
+  "成交工作台": "Sales Desk (product module name)",
+  "手机端": "the phone (mobile) view of the product; NOT a phone call",
+  "银色轨道动画 / 银色轨道": "silver orbital animation / silver orbital forms (轨道 here = orbits, not a track)",
+  "网站所有者": "the site owner",
+  "页面交互运行时": "page interaction runtime",
+  "建站平台": "site-building platform",
+  "台（数量）": "units, e.g. 8 台 = 8 units; in Chinese keep 8 台",
+  "Adventure Works": "keep as is (fictitious company shown in the product screen; add no note)"
+ },
+ "items": [
+  {
+   "index": 0,
+   "direction": "zh->en",
+   "source": "页面交互运行时（页面加载的 app 脚本及其分块），随网站所有者购买的设计素材从建站平台导出，按导出时附带的许可使用；jQuery 3.5.1（MIT）",
+   "current": "The page interaction runtime (the app script each page loads, and its chunks), exported from the site-building platform with the design assets the site owner purchased and used under the licence that came with that export; jQuery 3.5.1 (MIT)",
+   "files": [
+    "tools/copy.mjs (notices, third-party list)"
+   ],
+   "note": "zh → en"
+  },
+  {
+   "index": 1,
+   "direction": "zh->en",
+   "source": "首页中心视频是网站所有者购买的设计素材里的一段银色轨道动画，已压缩并自托管。",
+   "current": "The film at the center of the homepage is a silver orbital animation from the design assets the site owner purchased, compressed and self-hosted as brand imagery.",
+   "files": [
+    "tools/copy.mjs (notices)"
+   ],
+   "note": "zh → en (first sentence; the rest of the English paragraph is unchanged)"
+  },
+  {
+   "index": 2,
+   "direction": "zh->en",
+   "source": "本站使用的第三方授权设计素材、页面交互运行时、库与字体不属于上述所有权范围，其许可见“第三方声明”。",
+   "current": "Third-party licensed design assets, the page interaction runtime, libraries and fonts used by the site are outside that ownership and are licensed as described on the Notices page.",
+   "files": [
+    "tools/copy.mjs (terms, intellectual property)"
+   ],
+   "note": "zh → en"
+  },
+  {
+   "index": 3,
+   "direction": "en->zh",
+   "source": "A Sales Desk conversation on the phone: Adventure Works asks for 8 units delivered to Houston, USA, CIF, with the model and quantity already picked out",
+   "current": "成交工作台手机端的客户会话：Adventure Works 询价 8 台，运到美国休斯敦，CIF，型号和数量已识别出来",
+   "files": [
+    "tools/real-screens/home-panels.json"
+   ],
+   "note": "Caption of a product screen on the homepage."
+  }
+ ]
+}

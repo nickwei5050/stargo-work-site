@@ -92,7 +92,7 @@
     var D = {
       app: T('报告', 'Reports'), title: T('第 43 周周报', 'Week 43 report'), short: T('周报', 'Weekly'),
       drafting: T('起草中', 'Drafting'), ask: T('待你确认', 'Needs your OK'), askS: T('待你确认', 'Your OK'),
-      tag: T('演示数据', 'Demo data')
+      tag: ''
     };
     var layouts = {}, R;
     function pick(w, h) {

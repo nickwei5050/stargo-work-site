@@ -19,7 +19,7 @@
    "out": {
     "width": 1600,
     "height": 835,
-    "bytes": 44198,
+    "bytes": 39776,
     "sourcePixels": [
      2300,
      1200
@@ -30,22 +30,23 @@
       "src": "assets/stargo-product/live11-capabilities-customers-480.webp",
       "width": 480,
       "height": 250,
-      "bytes": 6858
+      "bytes": 6576
      },
      {
       "src": "assets/stargo-product/live11-capabilities-customers-768.webp",
       "width": 768,
       "height": 401,
-      "bytes": 14556
+      "bytes": 13766
      },
      {
       "src": "assets/stargo-product/live11-capabilities-customers-1024.webp",
       "width": 1024,
       "height": 534,
-      "bytes": 22738
+      "bytes": 21116
      }
     ]
-   }
+   },
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "m05-capabilities-customers-up",
@@ -65,7 +66,7 @@
    "out": {
     "width": 1170,
     "height": 980,
-    "bytes": 28720,
+    "bytes": 27556,
     "sourcePixels": [
      1170,
      980
@@ -76,22 +77,23 @@
       "src": "assets/stargo-product/m05-capabilities-customers-up-480.webp",
       "width": 480,
       "height": 402,
-      "bytes": 11236
+      "bytes": 10766
      },
      {
       "src": "assets/stargo-product/m05-capabilities-customers-up-768.webp",
       "width": 768,
       "height": 643,
-      "bytes": 18716
+      "bytes": 17996
      },
      {
       "src": "assets/stargo-product/m05-capabilities-customers-up-1024.webp",
       "width": 1024,
       "height": 858,
-      "bytes": 24824
+      "bytes": 24412
      }
     ]
-   }
+   },
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "live23-capabilities-items",
@@ -283,7 +285,7 @@
    "out": {
     "width": 680,
     "height": 700,
-    "bytes": 25178,
+    "bytes": 23890,
     "sourcePixels": [
      680,
      700
@@ -294,10 +296,11 @@
       "src": "assets/stargo-product/live09-capabilities-inbox-480.webp",
       "width": 480,
       "height": 494,
-      "bytes": 17382
+      "bytes": 16674
      }
     ]
-   }
+   },
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "m06-capabilities-account",
@@ -317,7 +320,7 @@
    "out": {
     "width": 1170,
     "height": 1290,
-    "bytes": 37386,
+    "bytes": 35624,
     "sourcePixels": [
      1170,
      1290
@@ -328,22 +331,23 @@
       "src": "assets/stargo-product/m06-capabilities-account-480.webp",
       "width": 480,
       "height": 529,
-      "bytes": 13568
+      "bytes": 13100
      },
      {
       "src": "assets/stargo-product/m06-capabilities-account-768.webp",
       "width": 768,
       "height": 847,
-      "bytes": 24084
+      "bytes": 23290
      },
      {
       "src": "assets/stargo-product/m06-capabilities-account-1024.webp",
       "width": 1024,
       "height": 1129,
-      "bytes": 32926
+      "bytes": 32170
      }
     ]
-   }
+   },
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "m01-capabilities-quote",

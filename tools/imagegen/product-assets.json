@@ -351,7 +351,7 @@
    "src": "assets/stargo-product/live09-sales-desk-case-4x3.webp",
    "width": 1600,
    "height": 1200,
-   "bytes": 83262,
+   "bytes": 81028,
    "sourceFile": "site-images/screens-final/slot-crops/index-row294-09-sales-desk-customer-case.png",
    "sourceSha256": "91827205bcb124c1205b7c0f7ffb5495a89288d66313fc184fc92a436daaa058",
    "sourcePixels": [
@@ -364,19 +364,20 @@
     {
      "src": "assets/stargo-product/live09-sales-desk-case-4x3-480.webp",
      "width": 480,
-     "bytes": 14594
+     "bytes": 14488
     },
     {
      "src": "assets/stargo-product/live09-sales-desk-case-4x3-768.webp",
      "width": 768,
-     "bytes": 29740
+     "bytes": 28796
     },
     {
      "src": "assets/stargo-product/live09-sales-desk-case-4x3-1024.webp",
      "width": 1024,
-     "bytes": 46464
+     "bytes": 45410
     }
-   ]
+   ],
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "live23-erp-items-16x9",
@@ -483,7 +484,7 @@
    "src": "assets/stargo-product/live09-sales-desk-case-3x2.webp",
    "width": 1600,
    "height": 1067,
-   "bytes": 75112,
+   "bytes": 72682,
    "sourceFile": "site-images/screens-final/slot-crops/index-row27-09-sales-desk-customer-case.png",
    "sourceSha256": "0fea9a589cb0d647419d43992b661569904eb7d71df41852dae5ddb3217828b4",
    "sourcePixels": [
@@ -496,19 +497,20 @@
     {
      "src": "assets/stargo-product/live09-sales-desk-case-3x2-480.webp",
      "width": 480,
-     "bytes": 12918
+     "bytes": 12798
     },
     {
      "src": "assets/stargo-product/live09-sales-desk-case-3x2-768.webp",
      "width": 768,
-     "bytes": 26658
+     "bytes": 25792
     },
     {
      "src": "assets/stargo-product/live09-sales-desk-case-3x2-1024.webp",
      "width": 1024,
-     "bytes": 40548
+     "bytes": 39610
     }
-   ]
+   ],
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "live23-erp-items-3x2",
@@ -549,7 +551,7 @@
    "src": "assets/stargo-product/live52-mobile-case-needs.webp",
    "width": 1170,
    "height": 818,
-   "bytes": 42382,
+   "bytes": 39484,
    "sourceFile": "site-images/screens-final/slot-crops/capabilities-row112-52-mobile-sales-desk-case.png",
    "sourceSha256": "fc76fda4920dbc1eaf6dc889321c1f3c05b797d874b9e34584c15b758a6ef71b",
    "sourcePixels": [
@@ -562,19 +564,20 @@
     {
      "src": "assets/stargo-product/live52-mobile-case-needs-480.webp",
      "width": 480,
-     "bytes": 15840
+     "bytes": 15042
     },
     {
      "src": "assets/stargo-product/live52-mobile-case-needs-768.webp",
      "width": 768,
-     "bytes": 27788
+     "bytes": 26120
     },
     {
      "src": "assets/stargo-product/live52-mobile-case-needs-1024.webp",
      "width": 1024,
-     "bytes": 37210
+     "bytes": 34502
     }
-   ]
+   ],
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "live01-desktop-home-16x9",
@@ -615,7 +618,7 @@
    "src": "assets/stargo-product/live09-sales-desk-case-16x9.webp",
    "width": 1600,
    "height": 900,
-   "bytes": 72648,
+   "bytes": 70492,
    "sourceFile": "site-images/screens-final/clean/09-sales-desk-customer-case.png",
    "sourceSha256": "4e7e142a3c7c15b1233d2b55e02b7eaea3ac0cf063a0ef842e485170514e46c9",
    "sourcePixels": [
@@ -628,19 +631,20 @@
     {
      "src": "assets/stargo-product/live09-sales-desk-case-16x9-480.webp",
      "width": 480,
-     "bytes": 10596
+     "bytes": 10758
     },
     {
      "src": "assets/stargo-product/live09-sales-desk-case-16x9-768.webp",
      "width": 768,
-     "bytes": 23328
+     "bytes": 23084
     },
     {
      "src": "assets/stargo-product/live09-sales-desk-case-16x9-1024.webp",
      "width": 1024,
-     "bytes": 37374
+     "bytes": 36786
     }
-   ]
+   ],
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "live43-app-connections-16x9",
@@ -681,7 +685,7 @@
    "src": "assets/stargo-product/live52-mobile-case-16x9.webp",
    "width": 1170,
    "height": 658,
-   "bytes": 34774,
+   "bytes": 31900,
    "sourceFile": "site-images/screens-final/clean/52-mobile-sales-desk-case.png",
    "sourceSha256": "8a48f3687baeee7ffbfc69886e7501a5d7cf79c02ddd1caf0be5bfa586c64a55",
    "sourcePixels": [
@@ -694,19 +698,20 @@
     {
      "src": "assets/stargo-product/live52-mobile-case-16x9-480.webp",
      "width": 480,
-     "bytes": 12960
+     "bytes": 12060
     },
     {
      "src": "assets/stargo-product/live52-mobile-case-16x9-768.webp",
      "width": 768,
-     "bytes": 22460
+     "bytes": 21070
     },
     {
      "src": "assets/stargo-product/live52-mobile-case-16x9-1024.webp",
      "width": 1024,
-     "bytes": 30448
+     "bytes": 27748
     }
-   ]
+   ],
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "live51-52-mobile-pair-16x9",
@@ -714,7 +719,7 @@
    "src": "assets/stargo-product/live51-52-mobile-pair-16x9.webp",
    "width": 1170,
    "height": 658,
-   "bytes": 30466,
+   "bytes": 28560,
    "sourceFile": "site-images/screens-final/clean/51-mobile-sales-desk-board.png",
    "sourceSha256": "1e379c709b936e7f8049bb3b8ed2793c01910676cc68d14bf68f893ad51cbd89",
    "sourcePixels": [
@@ -727,19 +732,20 @@
     {
      "src": "assets/stargo-product/live51-52-mobile-pair-16x9-480.webp",
      "width": 480,
-     "bytes": 7280
+     "bytes": 7254
     },
     {
      "src": "assets/stargo-product/live51-52-mobile-pair-16x9-768.webp",
      "width": 768,
-     "bytes": 15116
+     "bytes": 14816
     },
     {
      "src": "assets/stargo-product/live51-52-mobile-pair-16x9-1024.webp",
      "width": 1024,
-     "bytes": 23056
+     "bytes": 22636
     }
-   ]
+   ],
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "live52-mobile-case-screen",
@@ -747,7 +753,7 @@
    "src": "assets/stargo-product/live52-mobile-case-screen.webp",
    "width": 1170,
    "height": 2672,
-   "bytes": 102842,
+   "bytes": 98416,
    "sourceFile": "site-images/screens-final/clean/52-mobile-sales-desk-case.png",
    "sourceSha256": "6e7511d5730c6c217b366d4210b469af54aacc273f1d8e55ef393077210f0356",
    "sourcePixels": [
@@ -760,19 +766,20 @@
     {
      "src": "assets/stargo-product/live52-mobile-case-screen-480.webp",
      "width": 480,
-     "bytes": 38364
+     "bytes": 37290
     },
     {
      "src": "assets/stargo-product/live52-mobile-case-screen-768.webp",
      "width": 768,
-     "bytes": 64568
+     "bytes": 62356
     },
     {
      "src": "assets/stargo-product/live52-mobile-case-screen-1024.webp",
      "width": 1024,
-     "bytes": 90352
+     "bytes": 86632
     }
-   ]
+   ],
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "live51-mobile-board-screen",

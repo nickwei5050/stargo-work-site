@@ -83,7 +83,7 @@
       var mk = el('span', 'sg-org-mark', bar); glyph('org', mk, full ? 14 : 12);
       el('b', '', bar, T('企业管理', 'Enterprise'));
       if (W >= (K.ZH ? 520 : 600)) el('span', 'sg-org-crumb', bar, T('组织与审批', 'Organization & approvals'));
-      el('span', 'sg-org-tag', bar, T('动态示意 · 演示数据', 'Illustrative motion · demo data'));
+      el('span', 'sg-org-tag', bar, '');
 
       // the private-deployment boundary, with one label
       var fence = el('div', 'sg-org-fence', stage);

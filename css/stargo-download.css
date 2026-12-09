@@ -91,7 +91,7 @@
 .sg-dl-all-title::before { content: "("; }
 .sg-dl-all-title::after { content: ")"; }
 #sg-dl-all { position: relative; top: -120px; }
-.sg-dl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.sg-dl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }   /* three platforms since 2026-12-08 */
 .sg-dl-card {
   position: relative; display: flex; flex-direction: column; gap: 14px; min-width: 0; opacity: 1;
   padding: 22px 20px 20px; border-radius: 22px;
@@ -134,20 +134,17 @@
 .sg-dl-foot a { color: var(--dl-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(159, 220, 255, .5); }
 .sg-dl-foot a:hover { color: var(--dl-accent); }
 
-@media (max-width: 1199px) {
-  .sg-dl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 991px) {
   .sg-dl-top { grid-template-columns: 1fr; gap: 40px; align-items: start; }
-  .sg-dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sg-dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* the three platform cards (each with its checksum) do not fit three across a tablet: two per row, the third on the next */
 }
 @media (max-width: 767px) {
   .sg-dl-qr { display: none; }   /* already on the phone */
+  .sg-dl-grid { grid-template-columns: 1fr; }
+  .sg-dl-card-head { flex-direction: row; align-items: center; }   /* one card per row: the header lies flat with it */
 }
 @media (max-width: 560px) {
   .sg-dl-inner { width: calc(100% - 32px); }
-  .sg-dl-grid { grid-template-columns: 1fr; }
-  .sg-dl-card-head { flex-direction: row; align-items: center; }
   .sg-dl-pick-actions .sg-dl-btn { flex: 1 1 100%; }
   .sg-dl-for strong { font-size: 22px; }
 }

@@ -7,7 +7,7 @@
  * the quote band 报价有依据，利润有边界，文件有版本, the 图片 / 视频 portrait and the first card of
  * 让 AI 团队把活干完 (288 个跨部门专业岗位). Which crop goes where is tools/replaceables.mjs CAP_REAL;
  * the crops are cut in tools/real-screens/capabilities.json; the slot markup is tools/real-screens.mjs
- * realShot(), with its 真实界面 · 演示数据 tag. This module adds what the page needs on top:
+ * realShot(), with its 真实界面 tag. This module adds what the page needs on top:
  *
  *   CAP_REAL_SIZES  each slot's sizes attribute, measured from the boxes at 1920, 1440, 1280, 1024,
  *                   768, 390 and 360 (the slots keep the boxes the scenes had, which were the photographs');

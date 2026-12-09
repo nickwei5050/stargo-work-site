@@ -21,7 +21,7 @@
  * 地方」. All four places now show crops of the system's own screens instead (tools/replaceables.mjs CAP_REAL,
  * tools/real-capabilities.mjs realFromImg, which keeps the picture's classes and style the way hostFromImg
  * does): the Sales Desk case inbox, the mobile customer 360, the mobile quote list and the reference-video
- * screen, each with the 真实界面 · 演示数据 tag. The scenes stay registered here and in their scripts; a block
+ * screen, each with the 真实界面 tag. The scenes stay registered here and in their scripts; a block
  * plays its scene again when its CAP_REAL entry is null, and build-site.mjs then loads the scene's script
  * again (CAPSALES_SCENES minus the slots that show a screen).
  */

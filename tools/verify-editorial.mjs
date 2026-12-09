@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from 
 import { createHash } from 'node:crypto';
 import { SITE, req } from './paths.mjs';
 import { REAL_ASSETS } from './real-screens.mjs';
+import { OWNER_LABELS } from './owner-labels.mjs';
 const { chromium } = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
@@ -143,22 +144,20 @@ for (const f of files) {
   for (const tag of html.matchAll(/<img\b[^>]*stargo-(?:editorial|product)[^>]*>/g)) {
     assert(/\balt="/.test(tag[0]) && /\bwidth="/.test(tag[0]) && /\bheight="/.test(tag[0]), `${f}: image metadata`);
   }
-  /* A product screenshot is a demonstration interface: its alt says so in the
-     page's language, so nothing reads as a real customer's screen. */
+  /* A product screenshot's alt says what the screen shows, in the page's language. Since 2026-12-08 (owner) it
+     carries no 示意-type label and no note about the names and figures in it. */
   for (const tag of html.matchAll(/<img\b[^>]*stargo-product[^>]*>/g)) {
     const alt = tag[0].match(/\balt="([^"]*)"/)?.[1] ?? '';
     /* Only the rotating gallery's tiles may be silent: they are 24 pictures in
-       a decorative wheel, and the page says in words what they are. Every other
-       product image must say it is a demonstration interface. */
-    assert(alt ? /演示数据|demo data/.test(alt) : /ro-home-header-img/.test(tag[0]),
-      `${f}: product image alt must say it is an illustrative interface with demo data — "${alt}"`);
+       a decorative wheel, and the page says in words what they are. */
+    assert(alt ? alt.length > 8 && !OWNER_LABELS.test(alt) : /ro-home-header-img/.test(tag[0]),
+      `${f}: product image alt must describe the screen without a 示意 / demo-data label or fiction note (2026-12-08) — "${alt}"`);
   }
   /* The side menu's 预约企业演示 card sits inside its link, so its photograph
      must stay silent: an alt there would become part of the link's name. */
   for (const tag of html.matchAll(/<img\b[^>]*stargo-menu-photo[^>]*>/g)) {
     assert(/\balt=""/.test(tag[0]) && /\baria-hidden="true"/.test(tag[0]), `${f}: the side-menu card photo must be alt="" aria-hidden="true" — ${tag[0].slice(0, 120)}`);
   }
-  const conceptCaption = f.startsWith('en/') ? ' (AI concept illustration)' : '（AI 概念图）';
   for (const tag of html.matchAll(/<img\b[^>]*stargo-photo[^>]*>/g)) {
     const alt = tag[0].match(/\balt="([^"]*)"/)?.[1];
     assert(alt !== undefined && /\bwidth="/.test(tag[0]) && /\bheight="/.test(tag[0]) && /\bsrcset="/.test(tag[0]) && /\bsizes="/.test(tag[0]), `${f}: photograph metadata`);
@@ -166,7 +165,8 @@ for (const f of files) {
       assert(/\baria-hidden="true"/.test(tag[0]), `${f}: a photograph with an empty alt must be a decorative backdrop (aria-hidden="true") — ${tag[0].slice(0, 120)}`);
       continue;
     }
-    assert(alt.endsWith(conceptCaption) && alt.indexOf(conceptCaption) === alt.length - conceptCaption.length && alt.length > conceptCaption.length + 8, `${f}: an owner photograph is AI-generated; its alt must describe the picture and end with "${conceptCaption}" once — "${alt}"`);
+    /* owner 2026-12-08 23:25Z: no AI label and no 概念图 / concept illustration caption on a picture */
+    assert(alt.length > 8 && !/AI 生成|AI-generated|概念图|concept illustration/i.test(alt), `${f}: an owner photograph's alt describes the picture, with no AI or 概念图 caption — "${alt}"`);
     assert(!/演示数据|demo data/i.test(alt), `${f}: a photograph is not a product interface; no demo-data caption — "${alt}"`);
   }
   /* Share cover: an article shares its own cover, every other page the share
@@ -181,9 +181,8 @@ for (const f of files) {
     assert.equal(html.match(/<meta name="twitter:image" content="([^"]*)"\/>/)?.[1], og, `${f}: twitter:image is the share cover`);
     if (!article) {
       const alt = html.match(/<meta property="og:image:alt" content="([^"]*)"\/>/)?.[1] ?? '';
-      /* The share card is one of the owner's AI-generated pictures, so its
-         alt ends with the same caption as theirs, once, and is not demo data. */
-      assert(alt && html.includes(`<meta name="twitter:image:alt" content="${alt}"/>`) && alt.endsWith(conceptCaption) && alt.indexOf(conceptCaption) === alt.length - conceptCaption.length && alt.length > conceptCaption.length + 8 && !/演示数据|demo data/i.test(alt), `${f}: the share card's alt must describe it and end with "${conceptCaption}" once — "${alt}"`);
+      /* The share card's alt describes it, with no AI label (owner 2026-12-08 23:25Z) and no demo-data caption. */
+      assert(alt && html.includes(`<meta name="twitter:image:alt" content="${alt}"/>`) && alt.length > 8 && !/AI 生成|AI-generated|概念图|concept illustration|演示数据|demo data/i.test(alt), `${f}: the share card's alt must describe it, with no AI or 概念图 caption — "${alt}"`);
     }
   }
   /* Runtime cache version: every local script and stylesheet the page loads

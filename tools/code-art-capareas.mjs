@@ -39,7 +39,7 @@ const AREA_KEYS = ['699b6466d5f19893993a4d79_work-1.webp', '699b6466d5f19893993a
 /* 真实截图 (2026-10-24, the owner at 17:27 UTC: 「你现在也全是代码了，我系统的画面都没有了！我需要真实
    系统截图放在特定的地方」): a card whose entry in tools/replaceables.mjs CAP_REAL.areas is set shows that
    crop of the system's own screen in place of its scene — Growth OS home, the Sales Desk customer list, the
-   ERP item list, the digital employees' open marketplace — with the 真实界面 · 演示数据 tag
+   ERP item list, the digital employees' open marketplace — with the 真实界面 tag
    (tools/real-capabilities.mjs). The slot fills the same picture box (css/stargo-real-capabilities.css) and,
    like the scene, is not the template's `.paralax-image`, so IX2's scroll drift does not slide the screen
    under the glass caption; on phones its picture (never its tag) takes the settle-in zoom the scenes'
@@ -111,9 +111,8 @@ export function orbitArt(file, lang, names) {
   const name = names?.[n];
   if (!name) throw new Error(`orbit art: step ${n} has no name in the step list`);
   const zh = lang === 'zh';
-  const label = zh ? `示意：第 ${n} 步「${name}」，${what[0]}。` : `Illustration: step ${n}, ${name}: ${what[1]}.`;
+  const label = zh ? `第 ${n} 步「${name}」，${what[0]}。` : `Step ${n}, ${name}: ${what[1]}.`;
   return `<div class="sg-ob" role="img" aria-label="${escapeHtml(label)}"><svg class="sg-ob-art" viewBox="0 0 148 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g transform="translate(0 7)">${svg}</g></svg>`
-    + `<span class="sg-ob-tag" aria-hidden="true">${zh ? '示意' : 'Illustration'}</span>`
     + `<span class="sg-ob-cap" aria-hidden="true"><b>${n}</b><em>${escapeHtml(name)}</em></span></div>`;
 }
 export const ORBIT_FILES = ORBIT.map((o) => o[0]);

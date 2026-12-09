@@ -289,7 +289,7 @@ export function render(frag, ctx) {
      rewritten, so an index is never carried across a replacement. */
 
   /* ---- the four portraits ------------------------------------------------
-     They stay: they are cinery's own photographs, mirrored into assets/cinery,
+     They stay (owner, 2026-12-08 23:25Z): they are cinery's own photographs, mirrored into assets/cinery,
      and the brief is a perfect port. Their WORDS do not. cinery announces each
      as "Image - Cinery Template" beside five stars and a customer count, and on
      this site a named portrait in that position asserts a customer that does
@@ -342,6 +342,8 @@ export function render(frag, ctx) {
     const withStars = row;
     row = row.replace(/<div class="cn-star-rating w-embed"><svg[\s\S]*?<\/svg><\/div>/g, '');
     if (row === withStars) throw new Error('cn-price-card: the rating stars were not removed');
+    /* The four faces stay: the owner keeps the template's portraits (2026-12-08 23:25Z, undoing the morning's
+       removal), with no caption beside them. */
     html = put(html, r, row);
   }
 

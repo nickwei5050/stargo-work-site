@@ -1,0 +1,539 @@
+{
+  "schemaVersion": "growthos.ai-cross-review.v1",
+  "reviewedAt": "2026-12-08T15:54:27.219Z",
+  "reviewer": "cursor",
+  "family": "xai",
+  "author": "claude",
+  "model": "grok-4.7-xhigh",
+  "range": "e495a9618aa9fe6f9b76f6c5016ba74c0ef77790...b051761647e1678ff4a99286824f1ec61960ac29",
+  "images": [],
+  "verdict": "request_changes",
+  "summary": "[1/7] The ship state strips the qualification off product screens and animations, so the fictional companies, people, order numbers, and amounts named in this note read as real customers and orders. The real-screen badge sits on frames that still show DEMO and unobtainium, and example-scene cards are re-signed as the brand's own principles.\n[2/7] This file is the archived round-1 review, and its own fix list disagrees with itself on the strings that decide a pass. Slice-2 fixes tell the author to put 「演示数据」 / 「Demo data」 back, while the verify-integrity and verify-editorial fixes in the same file say those strings fail the new gates and require different wording. The enterprise entry cites owner rule 2 as removal and then keeps the block.\n[3/7] This slice clears the on-canvas motion qualifier in every scene it touches, including 演示数据 / Demo data, which the owner list does not ban. Where the same hunk still shows a company, a document id, a model number, or a plant-line title, that walkthrough now reads as fact on both layouts.\n[4/7] Named customers and concrete figures stay in accessible names and on-screen UI after the demo-data labels were deleted or replaced with an empty string, so they read as real customers and real usage. Shared motion scenes still mount those empty tag nodes on the mini, mid, wide, and phone layouts.\n[5/7] Do not ship this slice. Motion and vignette text now states named companies, match scores, a 20-for-20 QC pass, 100% collection, and “loading today” as facts, and several honesty lines that are not banned words were deleted. The notices page also replaces the Webflow runtime attribution with a new license claim.\n[6/7] This slice strips the demo-data qualifier from product alts, the tour note, the real-screen badge, and motion aria-labels. Fictional customers and figures (Adventure Works, Alex Morgan, Müller Handel, Nordwerk Handel GmbH, euro totals, fit scores) are then stated as real beside “真实界面”. AI-image provenance is still appended. No new certification, customer, or date was added. The new .md filter is wider than its comment.\n[7/7] The new gates require capability crops to be tagged 真实界面 or Real screen and reject alts that disclose demo or fictitious data, while this slice still describes those crops as demo customers, example.com mail, and amounts × 0.87. The motion check ignores a hidden or twin-half label, and the partner-wall check no longer rejects a false customer caption.",
+  "findings": [
+    {
+      "severity": "blocker",
+      "file": "docs/design-review/2026-12-08-template-traces/README.md",
+      "line": "149-154",
+      "issue": "The 13:59 decision deletes every nearby statement that the company names, personal names, order numbers, and amounts in product screenshots and animations are not real: the per-page footer line, the accessible-name suffix on each scene and screenshot, the homepage tour sentence, the capabilities subtitle that these are not real customer events, and the collaboration-card sentence that the picture is not a live customer workspace. Line 75 already records that without those words the same frames (Müller Handel, Q-1042, A-200, and the other demo records) read as real customers and real orders. Accessible names go back to describing the picture only, so screen readers and answer engines receive the fictional names as the content. verify-editorial and verify-integrity are changed so alts that contain 虚构, 示意, or 演示数据 fail the build. The credits-page sentence that the product UI is not a real customer's account, and the terms sentence that the figures do not constitute a statement about any real customer, sit away from the pictures; the terms passage no longer says the figures are fictitious. That is misleading customer and transaction advertising under the PRC Advertising Law, and example amounts become readable as product facts.",
+      "fix": "Put one plain sentence back on the tour and at the end of each scene and screenshot accessible name: the company names, personal names, order numbers, and amounts shown are not real customers or orders. Use no corner sticker and do not use 示意 or 演示数据. If that sentence is refused, remove those names and figures from the scenes and screenshots. Keep the verify scripts forbidding 示意 and 演示数据, and allow this disclosure.",
+      "slice": 1
+    },
+    {
+      "severity": "major",
+      "file": "docs/design-review/2026-12-08-template-traces/README.md",
+      "line": "21",
+      "issue": "Homepage cards that were headed “四个示例场景 · 非客户评价” and signed “外贸业务员 · 示例场景” (and the other sample roles) stay on the page, retitled “四个工作原则” and signed “STARGO WORK”. The old heading and bylines marked example scenes. The new byline is a company attribution of that same copy. Rule 2 for this change says that when deleting the label would make placeholder material look real, the block comes out and nothing new is added. The about-page and pricing-page carousels of the same kind of scene cards were removed; these four were re-signed instead.",
+      "fix": "Remove the four cards, as with the about-page carousel. Keep a card only when its sentence is already a product principle and contains no sample role, customer, scene result, or invented speaker.",
+      "slice": 1
+    },
+    {
+      "severity": "major",
+      "file": "css/stargo-real.css",
+      "line": "22-27",
+      "issue": "The ≤210px theatre-cell rules that left the visible badge as 演示数据 / Demo data were removed. The replacement comment sets the only badge to 真实界面 / Real screen, while white-space:nowrap stays. The review note at line 143 says those same captures still show DEMO C300, DEMO B200, and unobtainium. The badge calls the frame a real screen while the pixels still show a demo model and a fictional material. The alt text was edited so it no longer quotes those model strings, so the accessible name and the image disagree. The visible word DEMO is also a demo label this cleanup was meant to remove.",
+      "fix": "Reshoot the frames without DEMO C300, DEMO B200, and unobtainium before leaving the 真实界面 / Real screen badge on them. Until the pixels are clean, drop that badge on those frames. If the English badge is wider than the phone theatre cell, keep a narrow-slot treatment so the nowrap label stays inside the cell.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "css/stargo-download.css",
+      "line": "141-148",
+      "issue": "The new max-width:767px rule makes .sg-dl-grid one column, but the one-column card header (flex-direction:row; align-items:center) stays inside max-width:560px only. From 561px through 767px the three platform cards are full width while .sg-dl-card-head keeps the two-column header layout. Chinese and English download pages share this stylesheet, and short-phone landscape falls in that band.",
+      "fix": "Move the .sg-dl-card-head row alignment into the same 767px breakpoint as the single-column grid.",
+      "slice": 1
+    },
+    {
+      "severity": "minor",
+      "file": "docs/design-review/2026-12-08-template-traces/README.md",
+      "line": "90-127",
+      "issue": "The r1 table still marks rows 0, 1, 4–8, 15–19, 25, and 31–33 as 已修 for adding FICTION_NOTE, the footer fiction line, and the “not a real customer event” wording. Line 158 says those edits were taken back out and the generated pages must not contain them. The table describes a different build from the one the last section says is shipping.",
+      "fix": "Mark those rows as reverted by the 13:59 decision so the record matches the pages.",
+      "slice": 1
+    },
+    {
+      "severity": "major",
+      "file": "docs/design-review/2026-12-08-template-traces/ai-cross-review-r1.json",
+      "line": "138,146,154,162,170,282,306",
+      "issue": "The fixes disagree on the disclosure that would pass the gates this file describes. Lines 138, 146, 154, 162, and 170 tell the author to restore 「演示数据」 / 「Demo data」 on the enterprise cards, motion labels, role cards, and vignettes. Line 282 says verify-integrity now rejects alts that contain 演示数据 or demo data, matches that English phrase case-sensitively so 「Demo data」 still passes, and requires the badge to be exactly 真实界面 / Real screen. Line 306 says verify-editorial forbids demo data and should require a different phrase that the names and figures are not live customer data. Following the earlier fixes as written puts Chinese 演示数据 back under a gate this file says will fail, and the recommended English 「Demo data」 is the capitalization line 282 says slips through.",
+      "fix": "Add one reconciliation on this record before it is used as the fix list: every finding must name the same disclosure sentence, and the verify-integrity and verify-editorial fixes must require that same sentence in both languages. If the sentence is 「演示数据」 / 「Demo data」, the two verify fixes must stop failing those strings, including Chinese and both English capitalizations. If the sentence is the later “not a live customer record” wording, replace the restore-「演示数据」 fixes so they require that wording instead.",
+      "slice": 2
+    },
+    {
+      "severity": "minor",
+      "file": "docs/design-review/2026-12-08-template-traces/ai-cross-review-r1.json",
+      "line": "137-138",
+      "issue": "The enterprise issue says owner rule 2 requires this block to be removed rather than left reading as real records. The fix on the next line keeps the five cards and restores a label. The tour finding at line 209 applies that same rule by deleting the named company and the document ids. The two findings prescribe opposite actions under one rule.",
+      "fix": "Make the enterprise issue and fix use one action. Either the fix deletes any card that still states a company, quote id, timestamp, or usage figure as a fact, matching line 209, or the issue stops saying rule 2 requires removal and states the disclosure that replaces it.",
+      "slice": 2
+    },
+    {
+      "severity": "nit",
+      "file": "docs/design-review/2026-12-08-template-traces/ai-cross-review-r1.json",
+      "line": "177,193",
+      "issue": "The blog finding at line 177 calls the line-302 reword 「常见场景」 an acceptable replacement for the banned label. The finding at line 193 says that same 「常见」 adds a frequency claim that the English 「Examples」 does not make and asks for it to be changed.",
+      "fix": "Use one conclusion for line 302 in both findings. If 「常见场景」 stays, delete the line-193 objection. If the frequency claim is a problem, remove “acceptable” from the line-177 issue and name one shared heading for both languages.",
+      "slice": 2
+    },
+    {
+      "severity": "blocker",
+      "file": "js/stargo-motion-quote.js",
+      "line": "95-97",
+      "issue": "The quote bar always renders 报价 Q-1042 / Quote Q-1042, and when no customer is passed it also renders Müller Handel. The tagline that was 动态示意 · 演示数据 / Illustrative motion · demo data on the full bar and 演示数据 / Demo data on the short bar is now an empty string in both branches, and the empty sgs-tagline span is still inserted. 示意 and illustrative are banned; 演示数据 / Demo data are not. The only remaining text is a named company and a quote id, with no nearby statement that this is not a customer record. Sighted readers, assistive tech, and any crawler that executes the scene all get those strings. That is the fake-customer case the stated rule said to remove rather than leave unlabeled, and it is a misleading commercial claim.",
+      "fix": "Remove Müller Handel and Q-1042 from the bar, or put a qualifier back in sgs-tagline for both languages and both the full and short layouts, such as 演示数据 / Demo data or a sentence that this is not a customer record and not an order. Drop the span if its text stays empty. Do not invent another company or document id.",
+      "slice": 3
+    },
+    {
+      "severity": "blocker",
+      "file": "js/stargo-motion-creative.js",
+      "line": "237-243",
+      "issue": "sgc-tagline is set to an empty string for both the long bar and the short bar, while the reference row still says 同一款 A-200 / One A-200 pack. That row is not viewport-gated in this hunk, so phone and desktop both show it. The model number was qualified only by the deleted tagline. It now reads as a real SKU in the product UI. The stated rule treats an unlabeled placeholder spec as content that must not ship, and it requires a worked example to keep a statement that the number is not a product spec.",
+      "fix": "Delete the A-200 reference label, or add a nearby line in both languages that the model number is a worked example and not a catalog spec, using 演示数据 / Demo data or equivalent wording that avoids 示意, 示例, illustrative, sample, and placeholder. Do not invent a replacement model number.",
+      "slice": 3
+    },
+    {
+      "severity": "major",
+      "file": "js/stargo-motion-atmos.js",
+      "line": "25, 348, 351, 365, 368",
+      "issue": "The shared on-canvas TAG becomes an empty string, and the plant scene still mounts that empty sg-tag on the wide stage (line 351) and on the strip layout (line 368). The visible title changes from 车间平面示意 / Floor plan to 工厂 + U 形产线 / the plant + U-shaped line on the wide stage (line 348) and on the strip when width is at least 560 (line 365). Below that width the subtitle is omitted, so the strip shows only 工厂 / the plant plus the empty tag. The file comments still describe this as line art of a floor plan and the night picture as Müller Handel's shipment, but that qualifier is not on the canvas. The caption now reads as the plant's actual U-shaped line. 演示数据 was the disclosure that should have stayed.",
+      "fix": "Set TAG to 演示数据 / Demo data and use it on both the wide and strip tags. Title the drawing as a line drawing of a line arrangement in both languages, and keep the wide and narrow titles in sync. Do not caption it as the plant's live line.",
+      "slice": 3
+    },
+    {
+      "severity": "major",
+      "file": "tools/code-art-enterprise.mjs",
+      "line": "63-128",
+      "issue": "The visible badge inside moduleCard is removed (line 128) and the aria-labels no longer carry any caveat. The accessible name and the drawn card still state present-tense facts: usage this month is at 97% of the budget limit (lines 63-64, meter text at line 72), quote Q-1042 is below the floor price and waiting on approval (lines 90-91), and Müller Handel’s quote is logged at 09:12–09:40 (lines 99-100 and the visible “报价 · Müller Handel” header around line 109). The permissions card (lines 76-77) states a specific access matrix as fact, and the accounts card (lines 114-115) states that logins are never shown and AI employees never see them. The graphic is aria-hidden, so the aria-label is what screen readers and text crawlers receive. A current-month percentage, a named customer, and an absolute credential claim with the old demo scope removed are fabricated advertising claims.",
+      "fix": "Put the same caveat on the visible card and in each aria-label, using wording outside the banned list, for example “画面里的公司、单号和百分比是举例，并非真实客户或本月用量” / “Company, quote id and percentage in this picture are a worked example, and are not a real customer or this month’s usage.” If the credential sentence is an actual product commitment, move it into real product copy and keep the example screen free of “never.”",
+      "slice": 4
+    },
+    {
+      "severity": "major",
+      "file": "tools/code-art-atmos.mjs",
+      "line": "27-32",
+      "issue": "MOTION_LABEL.night (lines 27-28) and MOTION_LABEL.board (lines 31-32) drop the caveat and keep a present-tense customer narrative. Night says Müller Handel’s inquiry travels to the plant, is craned aboard, and is shipped to Hamburg. Board says today’s priorities are live, PT Surya Niaga has reached its restock cycle, and that account has been moved to the top. These strings are the scenes’ accessible descriptions, so assistive tech and crawlers receive them as real events.",
+      "fix": "Lead both labels with a non-banned scope such as “画面举例：” / “Worked example:” and state that Müller Handel and PT Surya Niaga are not real customers, or delete those names from the accessible text.",
+      "slice": 4
+    },
+    {
+      "severity": "major",
+      "file": "js/stargo-motion-rolecard.js",
+      "line": "89-95",
+      "issue": "The scene disclaimer is set to an empty string (line 95) while the same object still titles the screen “第 43 周周报” / “Week 43 report” (line 93) and draws Orders with value 5 (line 89). The same empty-string replacement is applied to the shared tag used across layouts: js/stargo-motion.js still builds a .sg-tag and inserts it on the stage or into the app bar before the live pill (lines 482, 834, and 1183, covering mini versus compact/mid); js/stargo-motion-staff.js line 94 still creates .sg-tag.sg-crew-tag and positions it; js/stargo-motion-team.js lines 377-378, 461, and 482 still pass or mount an empty tag on wide, phone, and short tiles; js/stargo-motion-sales.js line 40 sets TAG_MINI to ''; js/stargo-motion-stages.js line 92 sets TAG and TAG_S to ''. Sample figures then read as the product’s own report, and a styled .sg-tag still occupies the bar or the corner on every viewport those scenes use.",
+      "fix": "Do not create a .sg-tag when the label is empty, on mini, mid, wide, and phone. Where a scene still shows figures such as the week-43 report and the orders count, add one visible line and an accessible name that those figures are a worked example, with none of the banned words.",
+      "slice": 4
+    },
+    {
+      "severity": "minor",
+      "file": "tools/blocks/qx-projects.mjs",
+      "line": "82-87",
+      "issue": "The comment at lines 82-84 still requires the teamwork card to say its picture is an illustration. The assertion at line 87 no longer checks for that disclosure or any replacement phrase; it only requires 直接交流 / “message each other.” A picture of employees working together can ship with no wording that the people are not real staff.",
+      "fix": "Require a remaining phrase that the teamwork picture is a drawing or a product scene, using allowed words, and make the comment match that phrase. If the picture is a stock portrait of people, drop the card.",
+      "slice": 4
+    },
+    {
+      "severity": "blocker",
+      "file": "tools/code-art-homemore.mjs",
+      "line": "26-47",
+      "issue": "MOTION_LABEL sentences now declare Nordwerk Handel GmbH at 94, Gulf Coast Trading at 91, three tenders in 90 days, Müller Handel GmbH’s 200-piece A-200 inquiry, quote Q-1042, order PI-1042 with production on 11/02, QC on 11/09 (“抽检 20 组全部合格” / “20 sampled packs all passed”), loading on 11/12, payment to 100%, and PT Surya Niaga’s 60-day reorder of A-260 × 120. Those are accessible names of the motion scenes. With the demo qualifier gone, answer engines and screen readers get named customers and measured outcomes, including an all-pass QC result and full collection. The terms purpose clause (tools/copy.mjs around 1442 and 1458) no longer says the figures are demonstration data; a notices/terms disclaimer does not keep this wording from reading as a customer result.",
+      "fix": "Rewrite each label as a workflow description with no company name, quote/order id, match score, pass count, date, or collection percent. If a figure must stay, put an adjacent sentence that these are not a customer and not a completed result, using words outside the banned list (for example “不是真实客户，也不是已发生的业务结果”).",
+      "slice": 5
+    },
+    {
+      "severity": "major",
+      "file": "tools/code-art-vignettes.mjs",
+      "line": "1015-1021, 1068, 1072, 1091, 1093",
+      "issue": "Vignette and ring hosts are role=img and their accessible names no longer carry any qualifier, and the visible pill was removed. The names still say today’s output and shipments, a 40HQ plan with 14 of 20 pallets loaded, order SO-2041 with QC done and loading today, and workshop 2 machine B3 waiting for stock. “今天/today” is stated as current factory status. SVG text inside the tiles is aria-hidden, so this aria-label is the accessible name.",
+      "fix": "Describe the UI capability (load plan, milestone list, floor plan) without an order id, pallet fraction, “today”, or a live machine state. Keep a short accessible clause that the drawing is not a live shop-floor view.",
+      "slice": 5
+    },
+    {
+      "severity": "major",
+      "file": "tools/code-art-people.mjs",
+      "line": "99, 115-117",
+      "issue": "Role cards dropped the demo tag and the aria-label prefix. The card still shows live-looking status, including “开拓巴西新市场” / “Brazil market” and “4 位协作中 · 3/5” / “4 at work · 3 of 5”, and the accessible name is only role, task, and that status. That reads as an engagement in progress and a real headcount, not a sample role card.",
+      "fix": "Remove the progress fraction and the specific market from the visible card and the aria-label, or add a non-banned note that the card is not a live project. The doc comment at line 108 still says the tag slides in on hover; the tag node is gone.",
+      "slice": 5
+    },
+    {
+      "severity": "major",
+      "file": "tools/copy.mjs",
+      "line": "323-326, 329, 333, 337, 341, 500",
+      "issue": "The four cards consumed by the pricing and About review bands (cn-reviews.mjs, cn-about-reviews.mjs, per the comment at 323-326) no longer say they are not customer reviews. The section label is now “四个工作原则” / “Four working principles”, and each byline is “STARGO WORK”, while the lines stay quoted speech in that review-band list. “非客户评价” / “not customer reviews” is not in the banned-word list. The comment above the array still says every speaker line says “示例场景” and that these are not customer reviews, which is now false. Repeated brand bylines in a review band are easy for a crawler to treat as reviews.",
+      "fix": "Stop rendering these four items in the review bands. Present them as an unquoted principle list with no byline. If a denial must stay on the section, use “不是客户评价” / “not customer reviews”, which does not use the banned words. Update the comment at 323-326 so it matches the strings.",
+      "slice": 5
+    },
+    {
+      "severity": "major",
+      "file": "tools/copy.mjs",
+      "line": "421",
+      "issue": "The approval-workflow label lost “非真实客户事件”. That phrase is not a banned word. The control now reads only “审批流程” / “Approval workflow” on a scripted collaboration thread (quote draft, terms over policy, approve this version).",
+      "fix": "Keep a plain denial such as “不是已发生的客户事件” / “not a customer event that has occurred”.",
+      "slice": 5
+    },
+    {
+      "severity": "major",
+      "file": "tools/copy.mjs",
+      "line": "879",
+      "issue": "The pricing-card line still leads with 288 AI employees, and the only adjacent portrait qualification (“人像为示意” / “portraits are illustrative”) was deleted. “示意” had to go; the fact that the portraits are not staff did not. On the card, the faces now sit with an unqualified headcount.",
+      "fix": "If the portraits remain, replace the parenthetical with “人像不是员工照片” / “portraits are not photographs of staff”. If the portraits were removed, delete any remaining portrait wording so the stat does not imply faces.",
+      "slice": 5
+    },
+    {
+      "severity": "major",
+      "file": "tools/copy.mjs",
+      "line": "2046",
+      "issue": "The teamwork capability sentence is now “协作方式” / “How it works” and no longer says the picture is not a live view. “不是实时运行画面” / “not a live view” does not use a banned word. The comment under it still says the scene plays that sentence with demo data, so the page text and the implementation disagree. A rendered team scene can be read as a live product screen.",
+      "fix": "Keep the method description and add that the figure is not a live screen, without using 示意/illustrative.",
+      "slice": 5
+    },
+    {
+      "severity": "major",
+      "file": "tools/copy.mjs",
+      "line": "1333-1346, 1355-1363, 1437, 1442, 1446, 1458, 1462",
+      "issue": "Notices and terms changed legal meaning. The runtime line no longer names the Webflow runtime exported with the templates, or that Lottie is loaded by it, and instead claims the page interaction runtime is licensed together with the purchased design assets. The homepage film no longer identifies its source and is described only as a licensed silver orbital animation. Imagery copy no longer calls interface names and amounts demonstration data. Terms (effective date moved from 2026-10-23 to 2026-12-08) drop “均为演示数据” / “demonstration data” and replace “第三方模板” / “third-party templates” with “授权设计素材” / “licensed design assets”, while the ownership sentence still assigns the site’s interface images and brand visuals to the company. That is a different attribution and a new license claim, and it leaves template code poorly separated from assets the company claims to own.",
+      "fix": "On the notices page, identify the runtime and the film by their actual licenses, without marketplace marketing names. Do not state that the runtime is licensed as a design asset unless that is the grant. In the terms, carve template code and runtime out of the ownership sentence the same way as libraries and fonts, and keep a clear statement that company names and figures on the pages are not customer results.",
+      "slice": 5
+    },
+    {
+      "severity": "minor",
+      "file": "tools/downloads.mjs",
+      "line": "105-106, 117-118",
+      "issue": "After the unreleased iOS and WeChat Mini Program rows were removed, the leftover note is headed “iPhone、iPad 与其他手机” / “iPhone, iPad and other phones”. Android already has an APK section directly above, so “other phones” covers a platform that has an installer and tells those users to use Safari or WeChat instead.",
+      "fix": "Title the note “iPhone 与 iPad” / “iPhone and iPad” and keep the workspace-in-the-browser instruction limited to devices that have no installer.",
+      "slice": 5
+    },
+    {
+      "severity": "nit",
+      "file": "tools/code-art-vignettes.mjs",
+      "line": "1065, 1087-1088",
+      "issue": "vignetteHost and ringHost comments still say each tile has a tag and the same tag as the mosaic. The tag markup was removed, so the comments describe a control that is no longer rendered.",
+      "fix": "Update those comments to match the tagless markup.",
+      "slice": 5
+    },
+    {
+      "severity": "major",
+      "file": "tools/editorial-images.mjs",
+      "line": "479",
+      "issue": "Product and tour alts lose the demo/illustrative suffix. productSuffix only adds a Chinese full stop, and PRODUCT_CAPTION (line 134) is rewritten to the affirmative “STARGO WORK 产品界面” / “STARGO WORK product interface” and is not applied. Published alts now state, with no qualifier, figures the old caption marked as demo data: 1,568 connectable services and 18,345 local actions (line 120), quantity 4 (line 124), and the m01/m04 quote and follow-up descriptions whose own “演示数据” / “demo data” sentences were deleted (lines 129–130). Those alts are what screen readers, image SEO, and AI crawlers receive. The on-screen real-screen badge is aria-hidden, so assistive tech no longer hears any demo-data qualification.",
+      "fix": "Append a factual qualifier on every product and sg-tour-img/sg-real-img alt, including m01 and m04, that the names and figures are not real customers, orders, or product specs. Keep that qualifier out of the banned 示意/示例/placeholder wording. Do not substitute an unqualified “STARGO WORK product interface” claim.",
+      "slice": 6
+    },
+    {
+      "severity": "major",
+      "file": "tools/product-tour.mjs",
+      "line": "33",
+      "issue": "The tour note no longer says the customer names and figures are demo data. Chinese is only “点截图可放大看。” English keeps the Chinese-interface remark and drops the demo-data clause. The eyebrow still says “(真实界面)” / “(The real product)” (line 25) and the lead still says every picture is a real STARGO WORK screenshot of one deal (line 28). real-screens.mjs still records that these crops use demo customers, example.com mail, and amounts × 0.87. A named inquiry next to “真实界面”, with that sentence gone, reads as a real customer and real order (PRC Advertising Law false or misleading advertising).",
+      "fix": "Restore a visible sentence in both languages that the people, company names, and figures in the screenshots are not real customers or real orders. Keep “真实界面” for the UI shell only.",
+      "slice": 6
+    },
+    {
+      "severity": "major",
+      "file": "tools/real-screens.mjs",
+      "line": "105",
+      "issue": "The visible badge is only “真实界面” / “Real screen” (REAL_TAG, line 83). The “演示数据” / “demo data” half is removed, and the span stays aria-hidden. REAL_TEXT is used as the alt with nothing added (comment at line 13). The shot check (line 46) now rejects alts containing 演示数据, demo data, 虚构, or fictitious, so the alt cannot say the crop is fictional either. The file header still says these images contain demo customers and amounts multiplied by 0.87. Sighted users see a real-interface badge on masked demo data; the accessible name carries neither the real-UI status nor the demo-data fact.",
+      "fix": "Allow a truthfulness sentence in the alt and actually append it. Do not leave “真实界面” as the only badge on crops whose names and amounts are masked demo data, and do not hide the only status in an aria-hidden span when the alt does not repeat it.",
+      "slice": 6
+    },
+    {
+      "severity": "major",
+      "file": "tools/real-screens/home-panels.json",
+      "line": "108",
+      "issue": "The alt still names Adventure Works and a concrete inquiry: 8 units, Houston, CIF. The Chinese sentence calls that text 客户原话, but the edit rewrote the quoted words by deleting “DEMO B200”, so the quotation no longer matches the old buyer line or a clean model/quantity split (“已识别型号和数量 8”). theatre.json does the same for Alex Morgan, 4 units, DAP Stockholm (lines 16 and 62). With the tour note and the alt suffix gone, these read as real customers.",
+      "fix": "Drop the personal and company names and the route, incoterm, and quantity from the published alts, or say in the alt that the inquiry is not a real customer. Keep Chinese and English on the same facts. Do not present an edited line as 客户原话.",
+      "slice": 6
+    },
+    {
+      "severity": "major",
+      "file": "tools/motion-scenes.mjs",
+      "line": "148",
+      "issue": "MOTION_LABEL is the aria-label on role=img hosts. Removing “动态示意（演示数据）” / “Illustrative motion with demo data” leaves code-drawn scenes in the indicative: Müller Handel quote Q-1042, A-200 × 200, DAP Hamburg, total €150,550, unit €735 under a €750 floor (line 148); Müller Handel GmbH’s account (line 144); Nordwerk Handel GmbH’s buying committee (line 131); PT Surya Niaga ordering about every 60 days (line 127); Nordwerk Handel fit 94 and Gulf Coast Trading fit 91 (line 212); Ahmed Al-Rashid quote Q-1046 (line 191). The same strings feed the phone to-do label (line 80). No new names or amounts were added; the accessible name now states the old demo cast as real commercial events. The English crewQuote label still contains “sample” (line 192); the Chinese line has no 样品/示例.",
+      "fix": "Describe the capability without demo company names, people, quote ids, or money. Where a worked example must stay, say the names and figures are not a real customer or a real quote. Remove “sample” from the crewQuote English label.",
+      "slice": 6
+    },
+    {
+      "severity": "minor",
+      "file": "tools/real-screens/theatre.json",
+      "line": "16",
+      "issue": "The Chinese alt now says “4 台设备” while the English alt says “4 units”. The previous alt named the model code DEMO C300, not a product category. The phone crop repeats “设备” (line 62). The edit adds a goods category.",
+      "fix": "Use the same facts in both languages, such as “4 台” and “4 units”, without adding 设备.",
+      "slice": 6
+    },
+    {
+      "severity": "minor",
+      "file": "tools/make-dist.mjs",
+      "line": "37",
+      "issue": "The walk now skips every .md file. The comment limits that to provenance notes under assets/. Existing publish callers use the default all=false, and the prune walk passes all=true (line 232), so any previously published markdown that is not in the wanted set is deleted from dist. A licence or other .md outside assets/ would leave the site.",
+      "fix": "Skip and prune markdown only on the provenance paths under assets/.",
+      "slice": 6
+    },
+    {
+      "severity": "blocker",
+      "file": "tools/verify-integrity.mjs",
+      "line": "92-94",
+      "issue": "Every capabilities real-screen slot must now have the tag exactly 真实界面 or Real screen, and the build fails if the alt contains 演示数据, demo data, 示意, illustrat, 虚构, or fictitious. tools/replaceables.mjs line 236 still says those crops are the masked 2026-10-21 captures containing demo customers, example.com mail, and amounts × 0.87; lines 85-86 and tools/real-theatre.mjs line 14 still call the theatre crops demo data while the visible tag is only 真实界面. 真实界面 / Real screen is an affirmative claim, so demo names, example.com addresses, and scaled amounts read as real customers and real figures (misleading advertising content). The deleted assert required a language-specific suffix, 。真实界面截图（演示数据） or — product screenshot · demo data. The new tag regex also accepts the Chinese tag on en/capabilities.html and the English tag on capabilities.html. The alt pattern is case-sensitive, so Demo data, FICTITIOUS, and ILLUSTRATIVE pass, and 示例, placeholder, sample, TBD, coming soon, 仅供参考, 效果图, 待补充, and 占位 are not rejected.",
+      "fix": "Keep a visible disclosure that the names, addresses, and amounts are demonstration data, or remove those crops until the pixels have no demo customers or example figures. Stop requiring the tag 真实界面/Real screen on demo-data shots. Bind 真实界面 to capabilities.html and Real screen to en/capabilities.html. Match the full owner label list case-insensitively.",
+      "slice": 7
+    },
+    {
+      "severity": "blocker",
+      "file": "tools/verify-editorial.mjs",
+      "line": "148-156",
+      "issue": "The comment on lines 148-153 still says product-image alts exist so nothing reads as a real customer's screen and that every product image must say it is a demonstration interface. The new comment and assert require the opposite treatment: no note about the names and figures, and any alt longer than 8 characters passes unless it contains 演示数据, demo data, 示意, illustrat, 虚构, or fictitious. Screen readers, search snippets, and AI crawlers will take those alts as descriptions of real screens. The pattern is case-sensitive and does not cover 示例, 仅供参考, 效果图, 待补充, 占位, placeholder, sample, coming soon, or TBD.",
+      "fix": "Require a demonstration-data disclosure on any product image that still shows names or figures, or drop the image. Reject alts that state customer or money facts the capture does not substantiate. Do not treat length > 8 as sufficient. Use one case-insensitive list of the owner labels.",
+      "slice": 7
+    },
+    {
+      "severity": "major",
+      "file": "tools/verify-restore.mjs",
+      "line": "312-313",
+      "issue": "Card 3 is a code-drawn scene (data-sg-scene=board) with role=img. The assert now requires an aria-label longer than 20 characters and rejects 演示数据, demo data, 示意, and illustrat. A drawing can be exposed to assistive tech as a picture of a real board, and the gate no longer requires any non-photo disclosure. An aria-label that states example tasks or amounts still passes when it avoids those substrings.",
+      "fix": "Require the aria-label to identify a drawn diagram, and reject labels that state customer, money, or metric facts. Allow an honest diagram disclosure; do not ban every illustration wording on this role=img scene.",
+      "slice": 7
+    },
+    {
+      "severity": "major",
+      "file": "tools/verify-motion.mjs",
+      "line": "270",
+      "issue": "The header now says a scene must carry no 示意 / 演示数据 tag, including homepage doors by either half. The check only fails when m.tag.op >= 0.05. A label with lower opacity still passes, and line 276 only warns when that tag is under 12px. The deleted twinTag() call is gone, so a label on the other door half is never read. m.label is checked only for presence, so 示意 or demo-data text in the host aria-label passes.",
+      "fix": "Fail when 示意, 演示数据, demo data, illustrative, or the other owner labels appear in the host, its twin, or its aria-label, at any opacity. Delete the size warning that treats a present tag as non-failing.",
+      "slice": 7
+    },
+    {
+      "severity": "major",
+      "file": "tools/verify-restore.mjs",
+      "line": "303-305",
+      "issue": "The partner-wall gate now only asserts .partner-grid count is 0. The deleted assert required .bottom-grid._1.grd .top-text to be empty so the page could not fall back to (Partners) or 我们服务过的品牌, which the removed comment calls a statement about customers this site does not have. That header sits outside .partner-grid, and nothing in the new test searches for those strings.",
+      "fix": "Assert those customer-claim strings are absent on the page, including .bottom-grid._1.grd .top-text. Keep the .partner-grid count at 0 until real logos exist.",
+      "slice": 7
+    },
+    {
+      "severity": "minor",
+      "file": "tools/verify-restore.mjs",
+      "line": "316-318",
+      "issue": "labels.every(...) is true when no .card-author .top-text:not(.sml) nodes exist, so missing bylines pass as STARGO WORK's own words. The quote body is never read. The new heading read uses innerText before the testimonials section is scrolled into view; this file documents that innerText is empty for scroll-revealed text, so a correct hidden heading fails the run. The regex accepts 四个工作原则 or Four working principles on either language.",
+      "fix": "Require four bylines, read the quote text with textContent, and require the heading language to match the page under test.",
+      "slice": 7
+    },
+    {
+      "severity": "minor",
+      "file": "tools/verify-restore.mjs",
+      "line": "382",
+      "issue": "The cinery check still selects .cn-about, .cn-about-projects, and .cn-about-reviews and only expects a combined count of 2. .cn-about-reviews can remain while another of the three is missing, and the scenario slider named in the message is never required to be absent. The following lines only require .cn-about-projects to exist.",
+      "fix": "Assert the withdrawn node's count is 0, and assert the two bands that should remain are the ones present.",
+      "slice": 7
+    },
+    {
+      "severity": "nit",
+      "file": "tools/verify-restore.mjs",
+      "line": "534",
+      "issue": "mono-partners is left in an if (false) branch that still calls secTop(page, '.partner-grid'). Enabling it throws because that section is required to be gone. The comment on line 329 still says the blog cover says it is an illustration, while line 332 requires the tag text to be empty.",
+      "fix": "Delete the dead mono-partners pair. Update the blog-cover comment so it matches the empty-tag assert.",
+      "slice": 7
+    }
+  ],
+  "blocking": 28,
+  "pass": false,
+  "truncated": false,
+  "slices": [
+    {
+      "verdict": "request_changes",
+      "blocking": 3,
+      "pass": false,
+      "index": 1,
+      "files": [
+        "css/stargo-download.css",
+        "css/stargo-motion.css",
+        "css/stargo-real.css",
+        "docs/design-review/2026-12-08-template-traces/README.md",
+        "docs/design-review/2026-12-08-template-traces/after-about-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/after-about-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/after-download-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/after-download-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/after-en_about-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/after-en_about-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/after-en_download-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/after-en_download-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/after-en_pricing-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/after-en_pricing-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/after-pricing-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/after-pricing-390.jpg"
+      ],
+      "chars": 21081,
+      "sha256": "ff025336c9b3ef2aca38f00a0ffba35023a717f857b0b3b2e748b813af0aae38",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 5
+    },
+    {
+      "verdict": "request_changes",
+      "blocking": 1,
+      "pass": false,
+      "index": 2,
+      "files": [
+        "docs/design-review/2026-12-08-template-traces/ai-cross-review-r1.json"
+      ],
+      "chars": 40236,
+      "sha256": "05e3d7f5ca47567382d7b1d9fc0ec41551d658a0bb9eb36075211e6b3b975b65",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 3
+    },
+    {
+      "verdict": "request_changes",
+      "blocking": 3,
+      "pass": false,
+      "index": 3,
+      "files": [
+        "docs/design-review/2026-12-08-template-traces/ai-cross-review-r1.md",
+        "docs/design-review/2026-12-08-template-traces/before-about-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/before-about-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/before-download-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/before-download-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/before-en_about-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/before-en_about-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/before-en_download-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/before-en_download-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/before-en_pricing-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/before-en_pricing-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/before-pricing-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/before-pricing-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/owner-nofiction-footer-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/owner-nofiction-tour-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/r1fix-download-768.jpg",
+        "docs/design-review/2026-12-08-template-traces/r1fix-footer-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/r1fix-footer-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/r1fix-footer-pricing-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/r1fix-home-after-wall-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/r1fix-home-after-wall-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/r1fix-pricing-card-1440.jpg",
+        "docs/design-review/2026-12-08-template-traces/r1fix-pricing-card-390.jpg",
+        "docs/design-review/2026-12-08-template-traces/r1fix-tour-note-1440.jpg",
+        "js/stargo-motion-areas.js",
+        "js/stargo-motion-atmos-cards.js",
+        "js/stargo-motion-atmos.js",
+        "js/stargo-motion-cockpit.js",
+        "js/stargo-motion-creative.js",
+        "js/stargo-motion-crew.js",
+        "js/stargo-motion-desk.js",
+        "js/stargo-motion-enterprise.js",
+        "js/stargo-motion-growth.js",
+        "js/stargo-motion-improve.js",
+        "js/stargo-motion-org.js",
+        "js/stargo-motion-pain.js",
+        "js/stargo-motion-phone.js",
+        "js/stargo-motion-quote.js"
+      ],
+      "chars": 59456,
+      "sha256": "ce89cb3fe97ee5f83a7f6d9495daf70198d586cefb67d03056818fd93ac7c9fe",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 3
+    },
+    {
+      "verdict": "request_changes",
+      "blocking": 3,
+      "pass": false,
+      "index": 4,
+      "files": [
+        "js/stargo-motion-rolecard.js",
+        "js/stargo-motion-sales.js",
+        "js/stargo-motion-staff.js",
+        "js/stargo-motion-stages.js",
+        "js/stargo-motion-team.js",
+        "js/stargo-motion.js",
+        "tools/blocks/cn-faq.mjs",
+        "tools/blocks/cn-price-card.mjs",
+        "tools/blocks/qx-news.mjs",
+        "tools/blocks/qx-orbit.mjs",
+        "tools/blocks/qx-projects.mjs",
+        "tools/blocks/rk-stats.mjs",
+        "tools/blog-art.mjs",
+        "tools/blog.mjs",
+        "tools/build-site.mjs",
+        "tools/code-art-atmos.mjs",
+        "tools/code-art-capareas.mjs",
+        "tools/code-art-enterprise.mjs"
+      ],
+      "chars": 57648,
+      "sha256": "3720df5302a579ad94f0627ab98fc4736ca634c0b28e2df306dac7dd226d9f0d",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 4
+    },
+    {
+      "verdict": "request_changes",
+      "blocking": 8,
+      "pass": false,
+      "index": 5,
+      "files": [
+        "tools/code-art-homemore.mjs",
+        "tools/code-art-people.mjs",
+        "tools/code-art-vignettes.mjs",
+        "tools/copy.mjs",
+        "tools/data/page-dates.json",
+        "tools/downloads.mjs"
+      ],
+      "chars": 57134,
+      "sha256": "3b7e2d984e1bece4e2e8fa6c502a25202d9453d5f4db726a996511d350a6b1b8",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 10
+    },
+    {
+      "verdict": "request_changes",
+      "blocking": 5,
+      "pass": false,
+      "index": 6,
+      "files": [
+        "tools/editorial-images.mjs",
+        "tools/make-dist.mjs",
+        "tools/motion-capsales.mjs",
+        "tools/motion-scenes.mjs",
+        "tools/product-tour.mjs",
+        "tools/real-capabilities.mjs",
+        "tools/real-screens.mjs",
+        "tools/real-screens/home-panels.json",
+        "tools/real-screens/theatre.json"
+      ],
+      "chars": 59206,
+      "sha256": "7b45b81dcfe19fb188d826628085ec7f19675d39a5c4989e89131ce71071f11c",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 7
+    },
+    {
+      "verdict": "request_changes",
+      "blocking": 5,
+      "pass": false,
+      "index": 7,
+      "files": [
+        "tools/real-theatre.mjs",
+        "tools/replaceables.mjs",
+        "tools/verify-editorial.mjs",
+        "tools/verify-integrity.mjs",
+        "tools/verify-motion.mjs",
+        "tools/verify-restore.mjs"
+      ],
+      "chars": 27286,
+      "sha256": "073a5285c0b45a9d5c8830a591d27d010001c5863efbe2eb07f90fc9e1abe015",
+      "truncated": false,
+      "reviewer": "cursor",
+      "model": "grok-4.7-xhigh",
+      "failedFirst": [],
+      "findings": 8
+    }
+  ],
+  "demoted": []
+}

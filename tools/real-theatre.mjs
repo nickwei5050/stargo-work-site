@@ -11,7 +11,7 @@
  * A cell that shows the product shows the product's own screen, so since that
  * day each of the six is a slot with a crop of his captures
  * (tools/real-screens/theatre.json, tools/real-screens.mjs realShot), and its
- * tag says 真实界面 · 演示数据. tools/replaceables.mjs HERO.real records which
+ * tag says 真实界面. tools/replaceables.mjs HERO.real records which
  * crop each cell shows; HERO keeps the windows and the photographs as history.
  *
  * The slot goes where the still went — inside the cell's `.w-background-video`

@@ -111,7 +111,7 @@
         A.links.forEach(function (l) { var o = R.win[l.a] && R.win[l.b] ? link(stage, l) : null; if (o) R.links.push(o); });
         // the sticky stack's veil over the picture, and the tag above it (recede())
         stage.sgaVeil = box('sga-veil', stage, 0, 0, W, H);
-        var tag = stage.sgaTag = el('div', 'sg-tag sga-tag', stage, T('动态示意 · 演示数据', 'Illustrative motion · demo data'));
+        var tag = stage.sgaTag = el('div', 'sg-tag sga-tag', stage, '');
         tag.style.left = (W - m) + 'px'; tag.style.top = (m + 8) + 'px';
       }
       function win(stage, d, x, y, w, h) {
@@ -290,9 +290,9 @@
           var line = box('sga-pline', stage, pad, Math.round(cb + (gb - 22) / 2), W - 2 * pad, 22);
           R.pdot = el('i', '', line);
           R.ptext = el('span', 'sga-ptext', line);
-          el('span', 'sg-tag', line, T('演示数据', 'Demo data'));
+          el('span', 'sg-tag', line, '');
         } else {
-          var tg = el('div', 'sg-tag sga-ptag', stage, T('演示数据', 'Demo data'));
+          var tg = el('div', 'sg-tag sga-ptag', stage, '');
           tg.style.left = (W - pad) + 'px'; tg.style.top = (tagTop ? Math.max(15, Math.round(gt / 2 + 7)) : Math.round(H - (gb - 15) / 2)) + 'px';
         }
       }
