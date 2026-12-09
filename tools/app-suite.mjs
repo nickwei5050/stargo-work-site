@@ -71,7 +71,7 @@ export const APPS = [
   { slug: 'due-diligence', cat: 'business', group: '04', name: { zh: '合规尽调', en: 'Due Diligence' }, role: { zh: '对照合规名单筛查贸易伙伴，结果由人复核（取得数据商用许可前暂不对客户开放）', en: 'Screens partners against compliance lists, with a person reviewing every result (not yet open to customers until the data licence is in place)' } },
   { slug: 'cockpit', cat: 'business', group: '01', name: { zh: '经营驾驶舱', en: 'Business Cockpit' }, role: { zh: '公司现在在做什么，一屏看完', en: 'What the business is doing right now, on one screen' } },
   // 视觉与创作
-  { slug: 'canvas', cat: 'creative', group: '09', name: { zh: '万能画布', en: 'Canvas' }, role: { zh: 'AI 创意白板：草图、思维导图与局部重绘', en: 'An AI whiteboard for sketches, mind maps and partial redraws' } },
+  { slug: 'canvas', cat: 'creative', group: '09', name: { zh: '创意画布', en: 'Canvas' }, role: { zh: 'AI 创意白板：草图、思维导图与局部重绘', en: 'An AI whiteboard for sketches, mind maps and partial redraws' } },
   { slug: 'video-editor', cat: 'creative', group: '09', name: { zh: '视频编辑', en: 'Video Editor' }, role: { zh: '把产品素材剪成适合社媒发布的短视频', en: 'Cuts product footage into short clips ready for social media' } },
   { slug: 'reference-video', cat: 'creative', group: '09', name: { zh: '参考视频', en: 'Reference Videos' }, role: { zh: '拆解参考视频的结构做原创改编（取得商业授权前暂不对客户开放）', en: 'Borrows a reference video’s structure for an original video (not yet open to customers until the commercial licence is in place)' } },
   { slug: 'video-studio', cat: 'creative', group: '09', name: { zh: '视频中心', en: 'Video Center' }, role: { zh: '按脚本和产品资料生成营销视频', en: 'Makes marketing videos from a script and your product material' } },

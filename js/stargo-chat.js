@@ -18,9 +18,12 @@
   window.__stargoChat = true;
 
   var zh = (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('zh') === 0;
+  /* The button's spoken name contains its printed words (WCAG 2.5.3), so a
+     visitor who says "Chat with us" to voice control finds it. 'Open chat'
+     did not (axe label-content-name-mismatch, 2026-12-08 AI audit). */
   var T = zh
     ? { open: '在线咨询', aria: '打开在线咨询', busy: '正在连接…', retry: '暂时连不上，点击重试', locale: 'zh_CN' }
-    : { open: 'Chat with us', aria: 'Open chat', busy: 'Connecting…', retry: 'Could not connect. Try again', locale: 'en' };
+    : { open: 'Chat with us', aria: 'Chat with us', busy: 'Connecting…', retry: 'Could not connect. Try again', locale: 'en' };
   var TIMEOUT_MS = 15000;
   var btn = null, text = null, script = null, ran = false, timer = 0;
 

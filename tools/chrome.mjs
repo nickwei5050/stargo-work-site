@@ -17,7 +17,7 @@
 import { makeSub, findByClass, extractElement, escapeHtml } from './lib-html.mjs';
 import { editorialImages, photoAlt } from './editorial-images.mjs';
 import { readFileSync, existsSync } from 'node:fs';
-import { CAP_JUMPS, NAV, SECONDARY, MORE, GROWTH_LINK, LANG_SWITCH, CHROME, META, CONTACT_INFO, CONTACT_UI, SITE_URL } from './copy.mjs';
+import { CAP_JUMPS, NAV, SECONDARY, MORE, GROWTH_LINK, LANG_SWITCH, CHROME, META, CONTACT_INFO, CONTACT_UI, SITE_URL, HOME_MONO, PRICING, CAPABILITIES } from './copy.mjs';
 import { POSTS, BLOG_UI, postPath, coverSrc, faqEntities, wordCount } from './blog.mjs';
 import { OG, OS_ART, HOME_MOSAIC } from './replaceables.mjs';
 import { MENU_ART, menuTag } from './code-art-atmos.mjs';   // lane atmos: the side-menu card's harbour, drawn in code, and its tag
@@ -238,6 +238,31 @@ export const cleanUrl = (lang, page) => {
 const ORG_ID = `${SITE_URL}/#org`;
 const SITE_ID = `${SITE_URL}/#site`;
 
+/* Pages whose own questions and answers are printed on the page, as FAQPage
+   structured data (2026-12-08, AI audit): the same pairs the build places, in
+   page order, nothing added. Homepage: the template's four FAQ questions, each
+   named below, with the HOME_MONO entry right after it as its answer (the
+   template prints each answer under its question). Pricing: the first ten of
+   PRICING.faq, the ten slots tools/build-site.mjs fills (it throws on any
+   other count; the eleventh entry is not printed). Capabilities: its four.
+   tools/verify-integrity.mjs checks every string against the visible page. */
+const HOME_FAQ_SLOTS = ['What services does your agency offer?', 'How do you determine the right strategy?', 'How long does a typical project take?', 'Do you work with businesses in any industry?'];
+const HOME_FAQ = HOME_FAQ_SLOTS.map((slot) => {
+  const at = HOME_MONO.flatMap(([k], i) => (k === slot ? [i] : []));
+  const q = HOME_MONO[at[0]]?.[1];
+  const [key, a] = HOME_MONO[at[0] + 1] ?? [];
+  const isQ = (s) => /[？?]$/.test(String(s ?? '').trim());
+  if (at.length !== 1 || !isQ(q?.zh) || !isQ(q?.en) || isQ(key) || isQ(a?.zh) || isQ(a?.en) || !a?.zh?.trim() || !a?.en?.trim()) {
+    throw new Error(`chrome: homepage FAQ slot "${slot}" is not one question followed by its answer in HOME_MONO`);
+  }
+  return [q, a];
+});
+if (PRICING.faq.length < 10) throw new Error(`chrome: pricing prints ten FAQ entries, PRICING.faq has ${PRICING.faq.length}`);
+if (CAPABILITIES.faq.length !== 4) throw new Error(`chrome: capabilities prints four FAQ entries, CAPABILITIES.faq has ${CAPABILITIES.faq.length}`);
+const PAGE_FAQ = { 'index.html': HOME_FAQ, 'pricing.html': PRICING.faq.slice(0, 10), 'capabilities.html': CAPABILITIES.faq };
+const plain = (s) => s.replace(/<[^>]+>/g, '');
+export const pageFaq = (current, lang) => (PAGE_FAQ[current] ?? []).map(([q, a]) => [plain(q[lang]), plain(a[lang])]);
+
 function head(html, lang, current) {
   const post = postOf(current);
   const meta = META[current] ?? (post && { title: post.title, description: post.description });
@@ -261,7 +286,25 @@ function head(html, lang, current) {
     { '@type': pageType, '@id': self, url: self, name: title, description, inLanguage, isPartOf: { '@id': SITE_ID }, ...(post ? { primaryImageOfPage: ogImage } : {}) },
   ];
   if (current === 'index.html') {
-    graph.push({ '@type': 'SoftwareApplication', name: BRAND[lang], applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: cleanUrl(lang, 'index.html'), description, offers: { '@type': 'AggregateOffer', priceCurrency: 'CNY', lowPrice: '10000', highPrice: '40000', offerCount: 4 }, provider: { '@id': ORG_ID } });
+    /* No `offers`: the site has published no prices since the owner's decision
+       of 2026-11-05 (every price slot reads 联系报价 / Ask us), so structured
+       data names none either. The CNY 10,000–40,000 range it still carried
+       dated from the 2026-09 price list. */
+    graph.push({ '@type': 'SoftwareApplication', name: BRAND[lang], applicationCategory: 'BusinessApplication', operatingSystem: 'Web', url: cleanUrl(lang, 'index.html'), description, provider: { '@id': ORG_ID } });
+  }
+  const faq = pageFaq(current, lang);
+  if (faq.length) {
+    graph.push({ '@type': 'FAQPage', '@id': `${self}#faq`, url: self, inLanguage, isPartOf: { '@id': self }, mainEntity: faq.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) });
+  }
+  /* Where a page sits: 首页 / Home › the page, as the articles already say
+     (首页 › 博客 › article, below). The homepage and the 404 page carry none. */
+  if (!post && current !== 'index.html' && current !== '404.html') {
+    graph.push({
+      '@type': 'BreadcrumbList', '@id': `${self}#breadcrumb`, itemListElement: [
+        { '@type': 'ListItem', position: 1, name: NAV[0].label[lang], item: cleanUrl(lang, 'index.html') },
+        { '@type': 'ListItem', position: 2, name: current === 'blog.html' ? BLOG_UI.section[lang] : meta.title[lang], item: self },
+      ],
+    });
   }
   if (current === 'blog.html') {
     graph.push({
