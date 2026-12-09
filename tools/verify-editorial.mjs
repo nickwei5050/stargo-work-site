@@ -4,7 +4,6 @@ import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from 
 import { createHash } from 'node:crypto';
 import { SITE, req } from './paths.mjs';
 import { REAL_ASSETS } from './real-screens.mjs';
-import { CONCEPT_CAPTION } from './editorial-images.mjs';
 import { OWNER_LABELS } from './owner-labels.mjs';
 const { chromium } = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
@@ -166,9 +165,8 @@ for (const f of files) {
       assert(/\baria-hidden="true"/.test(tag[0]), `${f}: a photograph with an empty alt must be a decorative backdrop (aria-hidden="true") — ${tag[0].slice(0, 120)}`);
       continue;
     }
-    /* 2026-12-08: the provenance caption stays, without 概念图 / concept illustration */
-    const cap = CONCEPT_CAPTION[f.startsWith('en/') ? 'en' : 'zh'];
-    assert(alt.endsWith(cap) && alt.indexOf(cap) === alt.length - cap.length && alt.length > cap.length + 8 && !/概念图|concept illustration/i.test(alt), `${f}: an owner photograph's alt describes the picture and ends with "${cap}" once, with no 概念图 caption — "${alt}"`);
+    /* owner 2026-12-08 23:25Z: no AI label and no 概念图 / concept illustration caption on a picture */
+    assert(alt.length > 8 && !/AI 生成|AI-generated|概念图|concept illustration/i.test(alt), `${f}: an owner photograph's alt describes the picture, with no AI or 概念图 caption — "${alt}"`);
     assert(!/演示数据|demo data/i.test(alt), `${f}: a photograph is not a product interface; no demo-data caption — "${alt}"`);
   }
   /* Share cover: an article shares its own cover, every other page the share
@@ -183,10 +181,8 @@ for (const f of files) {
     assert.equal(html.match(/<meta name="twitter:image" content="([^"]*)"\/>/)?.[1], og, `${f}: twitter:image is the share cover`);
     if (!article) {
       const alt = html.match(/<meta property="og:image:alt" content="([^"]*)"\/>/)?.[1] ?? '';
-      /* The share card is one of the owner's AI-generated pictures, so its
-         alt ends with the same caption as theirs, once, and is not demo data. */
-      const cap = CONCEPT_CAPTION[f.startsWith('en/') ? 'en' : 'zh'];
-      assert(alt && html.includes(`<meta name="twitter:image:alt" content="${alt}"/>`) && alt.endsWith(cap) && alt.indexOf(cap) === alt.length - cap.length && alt.length > cap.length + 8 && !/概念图|concept illustration|演示数据|demo data/i.test(alt), `${f}: the share card's alt must describe it and end with "${cap}" once, with no 概念图 caption — "${alt}"`);
+      /* The share card's alt describes it, with no AI label (owner 2026-12-08 23:25Z) and no demo-data caption. */
+      assert(alt && html.includes(`<meta name="twitter:image:alt" content="${alt}"/>`) && alt.length > 8 && !/AI 生成|AI-generated|概念图|concept illustration|演示数据|demo data/i.test(alt), `${f}: the share card's alt must describe it, with no AI or 概念图 caption — "${alt}"`);
     }
   }
   /* Runtime cache version: every local script and stylesheet the page loads

@@ -289,8 +289,7 @@ export function render(frag, ctx) {
      rewritten, so an index is never carried across a replacement. */
 
   /* ---- the four portraits ------------------------------------------------
-     (Since 2026-12-08 they are taken out below, with the rating row; their alts are still emptied here
-     first so the count check keeps guarding the donor markup.) They stayed until then: they are cinery's own photographs, mirrored into assets/cinery,
+     They stay (owner, 2026-12-08 23:25Z): they are cinery's own photographs, mirrored into assets/cinery,
      and the brief is a perfect port. Their WORDS do not. cinery announces each
      as "Image - Cinery Template" beside five stars and a customer count, and on
      this site a named portrait in that position asserts a customer that does
@@ -343,13 +342,8 @@ export function render(frag, ctx) {
     const withStars = row;
     row = row.replace(/<div class="cn-star-rating w-embed"><svg[\s\S]*?<\/svg><\/div>/g, '');
     if (row === withStars) throw new Error('cn-price-card: the rating stars were not removed');
-    /* 2026-12-08 (owner: no template demo content, no stock-portrait scenes): the four faces are the
-       template's own "client" photographs; beside 288 AI employees they read as staff or customers, and the
-       caveat that said they were not (人像为示意) is gone with the 示意 labels. So the faces go too; the figure
-       and its qualifier stay. */
-    const faces = /<div class="cn-client-rating-block">(?:<img [^>]*class="cn-client-avatar[^"]*"\/>){4}<\/div>/;
-    if (!faces.test(row)) throw new Error('cn-price-card: the four portraits are not where cinery put them');
-    row = row.replace(faces, '');
+    /* The four faces stay: the owner keeps the template's portraits (2026-12-08 23:25Z, undoing the morning's
+       removal), with no caption beside them. */
     html = put(html, r, row);
   }
 

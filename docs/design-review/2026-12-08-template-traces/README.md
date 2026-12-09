@@ -279,3 +279,17 @@ Scott 在本线程回复：「stargowork 产品画面里的假客户名和金额
 已修 3 条（#3、#16、#39），其余反驳或未改（minor）。
 
 检查：`build:pages → build:dates → build:google-tag`（42 页）后 `npm run dist`；`verify:site` 通过，`verify:integrity` 通过，`verify:editorial` 60/60 通过，`check:google-tag`、`check:dates` 通过。新扫描（public-copy-hygiene.md §5）在 `dist/` 命中 30 条，都是产品用词：「草稿」22（回复草稿等功能）、「参考图」6（产品参考图作为 AI 创作输入）、「待确认」2（产品界面里的「贸易术语 待确认」）。`verify:motion`、`verify:restore` 在自托管 CI 上跑（云端的 Google 标签请求被代理拦住，结果不作数）。
+
+## 业主 12-08 23:25Z 决定后的改动（第 4 批）
+
+业主原话（2026-12-08 23:25:15Z）：「所有的图片不标注AI生成模板人像全部都保留，你改了的全部还原巨石的25个产品保留模板，这个字全部都去掉，草稿也全部都去掉模板全部不写公开署名」；23:25:45Z：「所有的模板在饮食政策里面都不要提到」（饮食 = 隐私）。本站按这几条改：
+
+1. **图片不标 AI 生成**：业务场景照片的 alt 和图注不再接「（AI 生成）」/「(AI-generated)」（`tools/editorial-images.mjs` 的 `CONCEPT_CAPTION` 置空）；声明页那句改成「业务场景、品牌雕塑与数字角色图像用于解释……」，英文同样去掉 "are AI-generated"（`tools/copy.mjs`）。来源仍记在 `tools/imagegen/photo-assets.json` 等登记表里。`tools/verify-editorial.mjs` 的断言改成：照片 alt 要有内容，且不含「AI 生成 / AI-generated / 概念图 / concept illustration」。
+2. **模板人像保留**：价格卡那 4 张模板人像放回（`tools/blocks/cn-price-card.mjs`，旁边不加任何说明），`pricing.html`、`en/pricing.html` 各 4 处 `client-avatar`。首页的模板 logo 墙（acme/Radius 等标志）不在这次决定里，仍是撤下状态，留给业主定。
+3. **「这个字全部都去掉」= 产品截图里的 DEMO**：14 张截图（加上各自的 480/768/1024 宽度版）里的 `DEMO` 字样从像素里拿掉，同一行后面的文字左移补位（胶囊标签整排一起左移，空出来的地方用上下行的底色补），型号写成 C300 / A100 / B200 / C3000。逐张做了前后对照截图核对，再用 OCR 复查，0 处 DEMO。登记表 `tools/imagegen/product-assets.json` 和 `tools/real-screens/*.json` 更新了字节数，并在这 14 条上加 `pixelEdit` 说明；`tools/real-screens.py` 遇到带 `pixelEdit` 的条目不再从原截图重切（重切会把 DEMO 带回来，`REAL_RECUT=1` 才重切）。
+   - 改过的：live09-capabilities-inbox、live09-sales-desk-case-16x9 / 3x2 / 4x3、live09-theatre-case-wide、live11-capabilities-customers、live51-52-mobile-pair-16x9、live52-mobile-case-16x9 / needs / screen、live52-theatre-case-up、m02-panels-stage-inquiry-3x2、m05-capabilities-customers-up、m06-capabilities-account。
+   - 还没改：关于页的品牌片（`assets/stargo-film/`，业主 10-24 提供的 2 分钟视频）有 4 段画面带「DEMO C300」（约 0:04–0:05、0:39、1:31），是视频里的动态画面，单独处理。
+4. **草稿**：本站「草稿」都是产品功能（回复草稿、报价草稿等），不是给内容打折扣的标注，保留。
+5. **模板署名 / 政策页**：许可、声明、隐私、条款页的文字里没有模板名或模板署名（新扫描只在 CSS 类名、脚本注释里见到 template 字样，属于代码，不改）。
+
+检查：`build:pages → build:dates → build:google-tag`（42 页），`npm run dist`（2271 个文件）；`verify:site`、`verify:integrity`、`verify:editorial`（60/60）、`check:google-tag`、`check:dates` 全部通过。新词扫描（AI 生成 / 模板 / 草稿 / draft 等）在 `dist/` 剩 136 行，全是产品功能用词（合同模板、报价草稿、AI-assisted spreadsheets 等），「AI 生成」0 处。

@@ -111,7 +111,7 @@
    "out": {
     "width": 1050,
     "height": 700,
-    "bytes": 32152,
+    "bytes": 30186,
     "sourcePixels": [
      1050,
      700
@@ -122,22 +122,23 @@
       "src": "assets/stargo-product/m02-panels-stage-inquiry-3x2-480.webp",
       "width": 480,
       "height": 320,
-      "bytes": 14284
+      "bytes": 13460
      },
      {
       "src": "assets/stargo-product/m02-panels-stage-inquiry-3x2-768.webp",
       "width": 768,
       "height": 512,
-      "bytes": 23304
+      "bytes": 21990
      },
      {
       "src": "assets/stargo-product/m02-panels-stage-inquiry-3x2-1024.webp",
       "width": 1024,
       "height": 683,
-      "bytes": 31552
+      "bytes": 29604
      }
     ]
-   }
+   },
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "live23-panels-stage-items-3x2",

@@ -19,7 +19,7 @@
    "out": {
     "width": 1600,
     "height": 670,
-    "bytes": 53274,
+    "bytes": 52338,
     "sourcePixels": [
      2340,
      980
@@ -30,22 +30,23 @@
       "src": "assets/stargo-product/live09-theatre-case-wide-480.webp",
       "width": 480,
       "height": 201,
-      "bytes": 8882
+      "bytes": 8840
      },
      {
       "src": "assets/stargo-product/live09-theatre-case-wide-768.webp",
       "width": 768,
       "height": 322,
-      "bytes": 18612
+      "bytes": 18218
      },
      {
       "src": "assets/stargo-product/live09-theatre-case-wide-1024.webp",
       "width": 1024,
       "height": 429,
-      "bytes": 29120
+      "bytes": 28936
      }
     ]
-   }
+   },
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "live52-theatre-case-up",
@@ -65,7 +66,7 @@
    "out": {
     "width": 1128,
     "height": 1253,
-    "bytes": 47568,
+    "bytes": 45576,
     "sourcePixels": [
      1128,
      1253
@@ -76,22 +77,23 @@
       "src": "assets/stargo-product/live52-theatre-case-up-480.webp",
       "width": 480,
       "height": 533,
-      "bytes": 18156
+      "bytes": 17528
      },
      {
       "src": "assets/stargo-product/live52-theatre-case-up-768.webp",
       "width": 768,
       "height": 853,
-      "bytes": 31164
+      "bytes": 30124
      },
      {
       "src": "assets/stargo-product/live52-theatre-case-up-1024.webp",
       "width": 1024,
       "height": 1137,
-      "bytes": 43310
+      "bytes": 42304
      }
     ]
-   }
+   },
+   "pixelEdit": "2026-12-09: the word DEMO was taken out of the pixels (owner 2026-12-08 23:25Z 「这个字全部都去掉」); the rest of each line moved left into its place. Width variants are cut from the edited file. Recutting from the capture brings DEMO back."
   },
   {
    "id": "live10-theatre-board-wide",

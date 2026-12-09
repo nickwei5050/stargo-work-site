@@ -132,12 +132,11 @@ const productText = {
 };
 Object.assign(productText, REAL_TEXT);
 export const PRODUCT_CAPTION = { zh: 'STARGO WORK 产品界面', en: 'STARGO WORK product interface' };
-/* The caption every AI-generated picture on this site ends its alt with: the
-   generated editorial set below and the owner's photographs. The notices page
-   (tools/copy.mjs) says the business scenes are AI-generated; this is how a
-   reader who hears the alt learns it too. Since 2026-12-08 it states the
-   provenance only (owner: no 示意 / 概念图-type labels; provenance stays). */
-export const CONCEPT_CAPTION = { zh: '（AI 生成）', en: ' (AI-generated)' };
+/* What the generated editorial set and the owner's photographs add after their alt sentence: nothing.
+   Owner 2026-12-08 23:25Z: no picture on the site is labelled as AI-generated (the provenance stays in
+   tools/imagegen/photo-assets.json and the editorial registry, not on the page). Kept as a named constant so
+   every place that used to append the caption keeps one switch. */
+export const CONCEPT_CAPTION = { zh: '', en: '' };
 /* A product screen's alt says what the screen shows; since 2026-12-08 (owner)
    nothing is added about the names and figures in it. */
 const productSuffix = (text, lang) => (lang === 'zh' && !/[。！？]$/.test(text) ? '。' : '');
