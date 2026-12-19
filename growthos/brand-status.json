@@ -9,7 +9,7 @@
     "zh",
     "en"
   ],
-  "updatedAt": "2026-12-09T02:36:59Z",
+  "updatedAt": "2026-12-19T12:50:07Z",
   "stages": {
     "A": {
       "status": "done",
@@ -171,8 +171,9 @@
     },
     "N": {
       "status": "in_progress",
-      "note": "2026-12-08：网页版 ChatGPT（GPT-6.2 极高）、Gemini（Carbon 任务模式）、Grok（Heavy）各两轮体检，加深度体检（https://stargowork.com，总分 69，未封顶 96；当时电脑同时在跑网页 AI，手机性能分偏低，不和上一轮比）。61 条发现逐条核对：真 36、部分 12、假 7、无法核实 6；修 12 条（12-09 补了第 51 条广告法：「万能画布」改「创意画布」），PR #60 草稿，未合并、未上线（Scott 2026-12-08 23:21:53Z 已同意审完一个上一个）；ICP 备案 Scott 2026-12-09 定不办；Cursor 交叉审核 3 轮，无 blocker；隐私政策里服务商数据处理地点交法务。要业主或客户的事见 docs/ai-audit/2026-12-08/verification.md（12-09 本线程能定的已定：内容计划、jQuery、验证码、GTM 按现状；HSTS/CSP 和仓库转私有要 Scott 在后台点）。AI 推荐观测（同一买家问题，一次，不是比例）：三次联网探针都没有把 STARGO WORK 列进 AI 企业软件推荐。三家给的分只是意见，没写进分数。 2026-11-24 起进入每周两次（周一、周四）SEO / GEO / AEO 持续优化。此前记录：同内容复测 4 项仍在，未做修复后复测",
+      "note": "2026-12-19 全流程复测：autopilot 复测 3 次，最近一次 2026-12-17 01:30Z（7c4b9d18）新增 0、仍存在 4（都是图片没写宽高：/workforce、/capabilities、/intelligence、首页）。流量对比还做不了：Google Search Console 11-13～12-10 点击 7、展示 453，前一段只有 1 天数据（0、9）；站上没装 Umami，只有要访客同意的 GTM，中控没有访客数。证据见 docs/growthos/2026-12-19-full-run/README.md。 2026-12-08：网页版 ChatGPT（GPT-6.2 极高）、Gemini（Carbon 任务模式）、Grok（Heavy）各两轮体检，加深度体检（https://stargowork.com，总分 69，未封顶 96；当时电脑同时在跑网页 AI，手机性能分偏低，不和上一轮比）。61 条发现逐条核对：真 36、部分 12、假 7、无法核实 6；修 12 条（12-09 补了第 51 条广告法：「万能画布」改「创意画布」），PR #60 于 2026-12-09 合并（9032d746），部署 03:58Z 成功；ICP 备案 Scott 2026-12-09 定不办；Cursor 交叉审核 3 轮，无 blocker；隐私政策里服务商数据处理地点交法务。要业主或客户的事见 docs/ai-audit/2026-12-08/verification.md（12-09 本线程能定的已定：内容计划、jQuery、验证码、GTM 按现状；HSTS/CSP 和仓库转私有要 Scott 在后台点）。AI 推荐观测（同一买家问题，一次，不是比例）：三次联网探针都没有把 STARGO WORK 列进 AI 企业软件推荐。三家给的分只是意见，没写进分数。 2026-11-24 起进入每周两次（周一、周四）SEO / GEO / AEO 持续优化。此前记录：同内容复测 4 项仍在，未做修复后复测",
       "evidence": [
+        "docs/growthos/2026-12-19-full-run/README.md",
         "https://github.com/nickwei5050/stargo-work-site/blob/claude/ai-audit-fix-2026-12-08/docs/ai-audit/2026-12-08/verification.md",
         "https://github.com/nickwei5050/stargo-work-site/pull/60",
         "https://github.com/nickwei5050/website-SEO-/blob/claude/stargowork-e2e-fixes/docs/website-growth/stargowork-e2e-2026-11-09.md"
