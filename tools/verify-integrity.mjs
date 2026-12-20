@@ -50,14 +50,14 @@ try {
       for (const [file, h] of sources) {
         const d = new DOMParser().parseFromString(h, 'text/html');
         const at = u => new URL(u, base+'/'+file).href;
-        const list = v => (v || '').split(/,\s+/).map(s => s.trim().split(/\s+/)[0]).filter(Boolean).map(at);
+        const list = v => (v || '').split(/(?:\s+(?:\d+w|[\d.]+x))?\s*,\s*(?=(?:https?:|data:image|\.{0,2}\/|assets\/))/i).map(s => s.trim().split(/\s+/)[0]).filter(Boolean).map(at);
         for (const root of [d, ...[...d.querySelectorAll('template')].map(t => t.content)]) for (const e of root.querySelectorAll('img, picture > source')) {
           const [w, h2] = ['width', 'height'].map(k => e.getAttribute(k) || '');
           // data-sg-src / data-sg-srcset: the side menu's slides, loaded when it opens (tools/speed.mjs)
           const src = e.getAttribute('src') || e.getAttribute('data-sg-src');
           const urls = [...(src ? [at(src)] : []), ...list(e.getAttribute('srcset') || e.getAttribute('data-sg-srcset'))];
           const name = (urls[0] || e.outerHTML).replace(base+'/', '').split('?')[0].slice(0, 120);
-          if (!/^[1-9]\d*$/.test(w) || !/^[1-9]\d*$/.test(h2)) none.push(file+': '+name+' (width="'+w+'" height="'+h2+'")');
+          if (!urls.length || !/^[1-9]\d*$/.test(w) || !/^[1-9]\d*$/.test(h2)) none.push(file+': '+name+' (width="'+w+'" height="'+h2+'")');
           else tags.push({ file, name, w: +w, h: +h2, urls });
         }
       }

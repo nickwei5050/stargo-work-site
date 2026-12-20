@@ -54,7 +54,11 @@ export function headerRules(text) {
     const set = line.match(/^\s+([^:\s]+):\s*(.*?)\s*$/);
     if (!rules.length || !(clear || set)) throw new Error(`_headers: cannot read the line ${JSON.stringify(line)}`);
     if (clear) rules.at(-1).clear.push(clear[1].toLowerCase());
-    else rules.at(-1).set[set[1].toLowerCase()] = set[2];
+    else {
+      const key = set[1].toLowerCase();
+      if (Object.hasOwn(rules.at(-1).set, key)) throw new Error('_headers: duplicate ' + key);
+      rules.at(-1).set[key] = set[2];
+    }
   }
   return rules;
 }

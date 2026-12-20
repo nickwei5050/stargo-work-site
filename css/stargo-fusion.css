@@ -6465,3 +6465,7 @@ a.contact-info.for-button .gsap_split_letter { transform: none !important; trans
   .nav-menu.first.w-nav-menu { gap: 2px; }
   .nav-menu.first.w-nav-menu .button-link { font-size: 15px; }
 }
+
+/* The template sets this typing indicator to 30px wide. Keep its original
+   display size independent of the larger dimensions of the source SVG. */
+img[src*="_three-dots.svg"] { width: 30px; height: auto; }

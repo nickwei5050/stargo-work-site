@@ -41,6 +41,7 @@ export function imagePixels(b, name = 'image') {
   if (ascii(b, 0, 3) === 'GIF') return [b.readUInt16LE(6), b.readUInt16LE(8)];
   if (b[0] === 0xff && b[1] === 0xd8) {
     for (let i = 2; i < b.length - 8 && b[i] === 0xff; i += 2 + b.readUInt16BE(i + 2)) {
+      while (b[i + 1] === 0xff) i++;
       const m = b[i + 1];
       if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
     }
@@ -49,6 +50,7 @@ export function imagePixels(b, name = 'image') {
     // AVIF: one `ispe` box per coded picture (a grid's tiles, the alpha plane); the whole picture's is the largest.
     let best = null;
     for (let at = b.indexOf('ispe', 0, 'latin1'); at > -1 && at + 16 <= b.length; at = b.indexOf('ispe', at + 4, 'latin1')) {
+      if (at < 4 || b.readUInt32BE(at - 4) !== 20 || b.readUInt32BE(at + 4) !== 0) continue;
       const size = [b.readUInt32BE(at + 8), b.readUInt32BE(at + 12)];
       if (!best || size[0] * size[1] > best[0] * best[1]) best = size;
     }
@@ -67,7 +69,7 @@ export function imagePixels(b, name = 'image') {
 
 const cache = new Map();
 function bytesOf(src) {
-  const inline = src.match(/^data:image\/[\w.+-]+(;base64)?,([\s\S]*)$/);
+  const inline = src.match(/^data:image\/[\w.+-]+(?:;[\w-]+=[^;,]+)*(;base64)?,([\s\S]*)$/);
   if (inline) return inline[1] ? Buffer.from(inline[2], 'base64') : Buffer.from(decodeURIComponent(inline[2]));
   const path = src.split(/[?#]/)[0];
   const file = [path, decodeURIComponent(path)].map((p) => `${SITE}/${p}`).find((p) => existsSync(p));
@@ -80,7 +82,18 @@ function pixelsOf(src) {
 }
 
 const whole = (n) => Math.max(1, Math.round(n));
-const attr = (tag, key) => tag.match(new RegExp(`\\s${key}="([^"]*)"`))?.[1];
+// Keep quoted strings intact: neither a '>' in alt text nor a width mentioned
+// in a title may be mistaken for the end of the tag or a size attribute.
+const attributes = /\s+([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
+function dimensions(tag) {
+  const values = new Map();
+  const bare = tag.replace(attributes, (whole, name, d, q, plain) => {
+    const key = name.toLowerCase();
+    if (!values.has(key)) values.set(key, d ?? q ?? plain);
+    return key === 'width' || key === 'height' ? '' : whole;
+  });
+  return { bare, src: values.get('src'), w: values.get('width'), h: values.get('height') };
+}
 const isSize = (v) => /^[1-9]\d*$/.test(v ?? '');
 
 /**
@@ -90,16 +103,14 @@ const isSize = (v) => /^[1-9]\d*$/.test(v ?? '');
  * they are.
  */
 export function imageSizes(html, label = '') {
-  return html.replace(/<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<img\b[^>]*>/g, (tag) => {
-    if (!tag.startsWith('<img')) return tag;
-    const [w, h] = [attr(tag, 'width'), attr(tag, 'height')];
+  return html.replace(/<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<img\b(?:"[^"]*"|'[^']*'|[^>"'])*>/gi, (tag) => {
+    if (!/^<img\b/i.test(tag)) return tag;
+    const { w, h, src, bare } = dimensions(tag);
     if (isSize(w) && isSize(h)) return tag;
-    const src = attr(tag, 'src');
     if (!src) throw new Error(`image-size: [${label}] an <img> without a src: ${tag.slice(0, 160)}`);
     const [pw, ph] = pixelsOf(src);
     const width = isSize(w) ? Number(w) : isSize(h) ? whole((Number(h) * pw) / ph) : whole(pw);
     const height = isSize(h) ? Number(h) : whole((width * ph) / pw);
-    const bare = tag.replace(/\s(?:width|height)="[^"]*"/g, '');
     return bare.replace(/\s*\/?>$/, ` width="${width}" height="${height}"/>`);
   });
 }
