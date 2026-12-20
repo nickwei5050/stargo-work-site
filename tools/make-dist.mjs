@@ -24,6 +24,7 @@ import { SITE_PAGES, cleanUrl } from './chrome.mjs';
 import { POSTS, postPath } from './blog.mjs';
 import { readPageDates, pageDateFor } from './page-dates.mjs';
 import { pages as tagPages, problems as tagProblems } from './google-tag.mjs';
+import { HEADERS } from './headers.mjs';
 
 import { SITE } from './paths.mjs';
 const DIST = `${SITE}/dist`;
@@ -65,35 +66,7 @@ for (const rel of wanted) {
   else copyFileSync(`${SITE}/${rel}`, to);
 }
 
-// Long cache for the hashed template assets, short for pages; the specific
-// rule clears the general one first, otherwise Pages appends both values.
-writeFileSync(`${DIST}/_headers`, [
-  '/*',
-  '  Cache-Control: public, max-age=600',
-  '  X-Content-Type-Options: nosniff',
-  '  Referrer-Policy: strict-origin-when-cross-origin',
-  '  X-Frame-Options: SAMEORIGIN',
-  '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
-  '/assets/*',
-  '  ! Cache-Control',
-  '  Cache-Control: public, max-age=31536000, immutable',
-  // Every page links its stylesheets and scripts with a content hash (?v=…), so
-  // a changed file is a new URL and the old one can be kept for good.
-  '/css/*',
-  '  ! Cache-Control',
-  '  Cache-Control: public, max-age=31536000, immutable',
-  '/js/*',
-  '  ! Cache-Control',
-  '  Cache-Control: public, max-age=31536000, immutable',
-  '/api/*',
-  '  ! Cache-Control',
-  '  Cache-Control: no-store',
-  '  X-Robots-Tag: noindex',
-  // llms.txt carries Chinese as well as English: say it is UTF-8 text.
-  '/llms.txt',
-  '  Content-Type: text/plain; charset=utf-8',
-  '',
-].join('\n'));
+writeFileSync(`${DIST}/_headers`, HEADERS);   // tools/headers.mjs
 
 // The pages stargowork.com served before this site, sent to the page that now
 // covers the same ground, so old links and search results do not end in a 404.

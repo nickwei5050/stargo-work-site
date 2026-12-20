@@ -6,8 +6,9 @@
  * Checks, per page: JavaScript errors, failed requests, requests that leave
  * the origin (this site must make none — its audience is behind the GFW and
  * a blocked CDN means a broken page; the one exception is the async Google tag,
- * stubbed here and required exactly once), internal links that resolve to
- * nothing, and Latin text that survived localisation. Also takes a full-page
+ * stubbed here and required exactly once), pictures stretched by their size
+ * attributes, internal links that resolve to nothing, and Latin text that
+ * survived localisation. Also takes a full-page
  * screenshot for the human pass.
  *
  * Exits non-zero if any page could not be loaded: "nothing verified" is a
@@ -65,6 +66,23 @@ for (const page of PAGES) {
   await p.evaluate(() => scrollTo(0, 0));
   await p.waitForTimeout(800);
   await p.screenshot({ path: `${SHOTS}/${page.replace('.html', '').replace(/\//g, '-')}.png`, fullPage: true });
+
+  // The width and height on an <img> (tools/image-size.mjs) keep its room while it loads; they must not
+  // change how it is drawn. They do where a class sets only one side and the other is not `auto`
+  // (css/stargo-fusion.css, "Intrinsic image dimensions"). So: no picture is out of its own shape that would
+  // be in shape without the two attributes. A class that sets both sides itself is the template's business.
+  errors.push(...await p.evaluate(() => {
+    const size = (i) => { const c = getComputedStyle(i); return [parseFloat(c.width), parseFloat(c.height)]; };
+    const off = (i, [w, h] = size(i)) => Math.min(Math.abs(h - (w * i.naturalHeight) / i.naturalWidth), Math.abs(w - (h * i.naturalWidth) / i.naturalHeight)) > 1.5;
+    return [...new Set([...document.images].filter((i) => i.offsetWidth && i.naturalWidth && getComputedStyle(i).objectFit === 'fill' && off(i)).flatMap((i) => {
+      const drawn = size(i).map(Math.round).join('x');
+      const own = ['width', 'height'].map((k) => [k, i.getAttribute(k)]).filter(([, v]) => v !== null);
+      own.forEach(([k]) => i.removeAttribute(k));
+      const still = off(i);
+      own.forEach(([k, v]) => i.setAttribute(k, v));
+      return still ? [] : [`width/height stretch a picture: .${i.className} ${i.currentSrc.replace(/^.*\/|\?.*$/g, '')} (${i.naturalWidth}x${i.naturalHeight}) is drawn ${drawn}`];
+    }))];
+  }));
 
   // Rendered text that still carries Latin words.
   const latin = await p.evaluate(() => {

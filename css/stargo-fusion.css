@@ -600,6 +600,14 @@ button.toggle-header { width: 100%; border: 0; border-radius: 0; background: tra
    (.work-image-cover, .team-image children, the sticky card art) still wins. */
 :where(img[width][height]) { height: auto; }
 
+/* The other way round (2026-12-20, when every <img> got its size,
+   tools/image-size.mjs): these two classes set a height and leave the width to
+   the picture. With a width attribute the picture would be drawn at the file's
+   own width, so the about page's row of wordmarks would run across the whole
+   card; `auto` gives the width that belongs to the height, as before.
+   tools/verify-site.mjs fails when the attributes stretch a picture. */
+:where(.cn-case-logo, .cn-star-icon) { width: auto; }
+
 /* The wordmark is a fixed-height logo dropped into containers the template
    sized for its own square mark. Let it letterbox instead of squashing. */
 .stargo-wordmark,

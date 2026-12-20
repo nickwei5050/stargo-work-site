@@ -40,6 +40,7 @@ import { realShot, withRealCss } from './real-screens.mjs';   // 真实截图 (2
 import { sceneLeft, withCapRealCss } from './real-capabilities.mjs'; // capabilities: 真实截图 in the scenes' slots
 import { roleCard, roleChip, ROLE_CARDS, withSceneAssets } from './code-art-people.mjs'; // lane people
 import { webpPage } from './image-refs.mjs';
+import { imageSizes } from './image-size.mjs';
 import { enterpriseArt } from './code-art-enterprise.mjs';   // enterprise lane: code-drawn pictures
 import { a11yPage } from './a11y.mjs';
 import { filmSection, FILM_CSS, FILM_JS } from './about-film.mjs';   // the about page's brand film (2026-10-24)
@@ -2765,6 +2766,7 @@ for (const lang of C.LANGS) {
     html = a11yPage(html, { lang, name });   // Z15: landmarks, skip link, heading semantics, names
     html = remapLinks(html);
     html = webpPage(html);
+    html = imageSizes(html, `${lang}/${name}`);   // tools/image-size.mjs: width and height on every <img>
     html = speedPage(html, `${lang}/${name}`);   // tools/speed.mjs: first screen before the scripts
     assertInternalLinks(html, `${lang}/${name}`);
     const body = html.slice(html.indexOf('<body'));
