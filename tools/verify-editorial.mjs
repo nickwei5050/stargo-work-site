@@ -1,3 +1,4 @@
+import { changedImageBoxes } from './image-layout.mjs';
 /** Static asset coverage + real-browser responsive/image/navigation regression. */
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -237,12 +238,14 @@ async function worker() {
       const logo = page.locator('a.logo-first').first();
       assert.equal(await logo.getAttribute('href'), `/${lang}`);
       await page.screenshot({ path: `${OUT}/${id}-hero.png` });
+      assert.deepEqual(await page.evaluate(changedImageBoxes), []);
       if (width < 992) {
         const menu = page.locator('.menu-button');
         await menu.click();
         await page.waitForTimeout(650);
         assert.equal(await menu.getAttribute('aria-expanded'), 'true');
         assert(await switcher.isVisible(), 'mobile menu language link visible');
+        assert.deepEqual(await page.evaluate(changedImageBoxes), []);
         await page.keyboard.press('Escape');
         // Wait for the close rather than a fixed 500 ms: on the busy CI runner the heavy intelligence page
         // sometimes needs longer, and a fixed sleep failed it although Escape does close the menu.

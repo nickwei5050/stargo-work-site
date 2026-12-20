@@ -1,3 +1,4 @@
+import { changedImageBoxes } from './image-layout.mjs';
 /**
  * Load every built page in a real browser and report what actually happened.
  *
@@ -6,8 +7,9 @@
  * Checks, per page: JavaScript errors, failed requests, requests that leave
  * the origin (this site must make none — its audience is behind the GFW and
  * a blocked CDN means a broken page; the one exception is the async Google tag,
- * stubbed here and required exactly once), internal links that resolve to
- * nothing, and Latin text that survived localisation. Also takes a full-page
+ * stubbed here and required exactly once), pictures stretched by their size
+ * attributes, internal links that resolve to nothing, and Latin text that
+ * survived localisation. Also takes a full-page
  * screenshot for the human pass.
  *
  * Exits non-zero if any page could not be loaded: "nothing verified" is a
@@ -65,6 +67,8 @@ for (const page of PAGES) {
   await p.evaluate(() => scrollTo(0, 0));
   await p.waitForTimeout(800);
   await p.screenshot({ path: `${SHOTS}/${page.replace('.html', '').replace(/\//g, '-')}.png`, fullPage: true });
+
+  errors.push(...await p.evaluate(changedImageBoxes));
 
   // Rendered text that still carries Latin words.
   const latin = await p.evaluate(() => {

@@ -4,6 +4,7 @@ import { SITE, req } from './paths.mjs';
 import { HERO, CAP_REAL } from './replaceables.mjs';
 import { LD_FIXTURES } from './structured-data-fixtures.mjs';
 import { OWNER_LABELS } from './owner-labels.mjs';
+import { HEADERS, headerRules } from './headers.mjs';
 const { chromium } = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
@@ -38,6 +39,52 @@ try {
   for(const file of files) {
     const missing = [...readFileSync(file,'utf8').matchAll(/href="((?:\.\.\/)*assets\/[^"?#]+\.(?:apk|zip|dmg|exe))"/g)].map(m => m[1].replace(/^(\.\.\/)+/, '')).filter(f => !existsSync(decodeURIComponent(f)));
     if(missing.length) { results.push({ name:file+' downloads',pass:false,errors:missing }); console.log('FAIL',file,'download files missing:',missing.join('; ')); }
+  }
+  /* Every picture says its size (tools/image-size.mjs, 2026-12-20), so the room it needs is kept before its
+     file arrives and nothing below it moves. Each <img> of every built page carries whole numbers in width and
+     height (a <source> that swaps in another crop too), and the pair has the shape of the picture itself as
+     this browser decodes it, one pixel of rounding allowed, for every file of its srcset. */
+  {
+    const r = await p.evaluate(async ({ sources, base }) => {
+      const tags = [], none = [];
+      for (const [file, h] of sources) {
+        const d = new DOMParser().parseFromString(h, 'text/html');
+        const at = u => new URL(u, base+'/'+file).href;
+        const list = v => (v || '').split(/(?:\s+(?:\d+w|[\d.]+x))?\s*,\s*(?=(?:https?:|data:image|\.{0,2}\/|assets\/))/i).map(s => s.trim().split(/\s+/)[0]).filter(Boolean).map(at);
+        for (const root of [d, ...[...d.querySelectorAll('template')].map(t => t.content)]) for (const e of root.querySelectorAll('img, picture > source')) {
+          const [w, h2] = ['width', 'height'].map(k => e.getAttribute(k) || '');
+          // data-sg-src / data-sg-srcset: the side menu's slides, loaded when it opens (tools/speed.mjs)
+          const src = e.getAttribute('src') || e.getAttribute('data-sg-src');
+          const urls = [...(src ? [at(src)] : []), ...list(e.getAttribute('srcset') || e.getAttribute('data-sg-srcset'))];
+          const name = (urls[0] || e.outerHTML).replace(base+'/', '').split('?')[0].slice(0, 120);
+          if (!urls.length || !/^[1-9]\d*$/.test(w) || !/^[1-9]\d*$/.test(h2)) none.push(file+': '+name+' (width="'+w+'" height="'+h2+'")');
+          else tags.push({ file, name, w: +w, h: +h2, urls });
+        }
+      }
+      const urls = [...new Set(tags.flatMap(t => t.urls))], size = new Map();
+      await Promise.all(Array.from({ length: 8 }, async () => {
+        for (let u; (u = urls.pop());) { const i = new Image(); i.src = u; await i.decode().catch(() => {}); size.set(u, [i.naturalWidth, i.naturalHeight]); }
+      }));
+      const wrong = [];
+      for (const t of tags) for (const u of t.urls) {
+        const [nw, nh] = size.get(u), small = Math.min(1, nw / t.w);   // a srcset file is the same picture, smaller: compare at its own scale
+        const off = nw && nh ? Math.min(Math.abs(t.h * small - t.w * small * nh / nw), Math.abs(t.w * small - t.h * small * nw / nh)) : Infinity;
+        if (off > 1) wrong.push(t.file+': '+u.replace(base+'/', '').split('?')[0].slice(0, 120)+' is '+nw+'x'+nh+', the tag says '+t.w+'x'+t.h);
+      }
+      return { none, wrong, tags: tags.length, files: size.size };
+    }, { sources: files.map(f => [f, readFileSync(f,'utf8')]), base: BASE });
+    const errors = [...new Set([...r.none.map(e => 'no size: '+e), ...r.wrong.map(e => 'wrong shape: '+e)])];
+    results.push({ name:'every picture has its size',pass:errors.length===0,errors });
+    console.log(errors.length?'FAIL':'PASS','every picture has its size',errors.length ? `${r.none.length} tag(s) without a size, ${r.wrong.length} with a wrong shape: ${errors.slice(0,12).join('; ')}` : `(${r.tags} tags, ${r.files} files)`);
+  }
+  { /* Strict-Transport-Security (2026-12-20): every page is sent with it, a year, this host only. The text is
+       the `_headers` file tools/make-dist.mjs writes; tools/verify-worker.mjs checks the answer itself. */
+    const rules = headerRules(HEADERS), name = 'strict-transport-security';
+    const set = rules.filter(r => name in r.set).map(r => r.path+' '+r.set[name]);
+    const errors = [];
+    if (set.join('; ') !== '/* max-age=31536000') errors.push('Strict-Transport-Security is '+(set.join('; ')||'not sent')+', expected one rule: /* max-age=31536000');
+    if (rules.some(r => r.clear.includes(name))) errors.push('a later rule clears Strict-Transport-Security');
+    results.push({ name:'Strict-Transport-Security on every page',pass:errors.length===0,errors }); console.log(errors.length?'FAIL':'PASS','Strict-Transport-Security on every page',errors.join('; '));
   }
   /* The homepage theatre: the brand film in the centre and, round it, six slots with the system's own
      screens (tools/real-theatre.mjs; tools/replaceables.mjs HERO.real records which crop each cell
