@@ -238,6 +238,7 @@ async function worker() {
       const logo = page.locator('a.logo-first').first();
       assert.equal(await logo.getAttribute('href'), `/${lang}`);
       await page.screenshot({ path: `${OUT}/${id}-hero.png` });
+      assert.deepEqual(await page.evaluate(changedImageBoxes), []);
       if (width < 992) {
         const menu = page.locator('.menu-button');
         await menu.click();
