@@ -11,26 +11,31 @@ const results=[]; const OUT='.wrangler/fix-qa-20260905';mkdirSync(OUT,{recursive
    is shared with other repos' jobs, so a check that fails is run once more before it counts as a
    failure. A real regression fails both times; the first error is kept in the result. */
 async function check(name,fn){let first;for(let attempt=1;attempt<=2;attempt++){try{await fn();console.log('PASS',name+(first?' (on retry)':''));results.push(first?{name,pass:true,retried:true,firstError:first}:{name,pass:true});return;}catch(e){if(attempt===1){first=e.message;console.log('RETRY',name,e.message);continue;}console.log('FAIL',name,e.message);results.push({name,pass:false,error:e.message,firstError:first});}}}
+/* The pause after a click or a key is as long as the page needs on a free machine. A busy one needs longer: an answer
+   was closed, or 20px high, later than 650 ms after the key (CI runs 51041631456 and 51044201990). So what is waited
+   for is looked at again, 5 s at most, and then it is judged. Each check loads its own page, because a second attempt
+   would otherwise start with the question the first one left open. */
+const until=async(p,there)=>{for(let i=0;i<100&&!await there();i++)await p.waitForTimeout(50);};
+const says=async(q,open)=>{const want=String(open);await until(q.page(),async()=>await q.getAttribute('aria-expanded')===want);assert.equal(await q.getAttribute('aria-expanded'),want,'aria-expanded, waited for 5 s');};
 try {
  for(const lang of ['', 'en/']) for(const width of [390,1440]){
   const p=await browser.newPage({viewport:{width,height:900}});p.setDefaultTimeout(10000);
-  await p.goto(BASE+'/'+lang+'index.html',{waitUntil:'load'});await p.waitForTimeout(5500);
   await check(`${lang}home ${width} FAQ keyboard`,async()=>{
+   await p.goto(BASE+'/'+lang+'index.html',{waitUntil:'load'});await p.waitForTimeout(5500);
    const buttons=p.locator('.toggle-header');assert.equal(await buttons.count(),4);
    for(let i=0;i<4;i++){
-    const button=buttons.nth(i);await button.scrollIntoViewIfNeeded();await button.focus();await p.keyboard.press('Enter');await p.waitForTimeout(650);
-    assert.equal(await button.getAttribute('aria-expanded'),'true');
-    const id=await button.getAttribute('aria-controls');assert((await p.locator('#'+id).boundingBox()).height>20);
-    await p.keyboard.press('Space');await p.waitForTimeout(650);assert.equal(await button.getAttribute('aria-expanded'),'false');
+    const button=buttons.nth(i);await button.scrollIntoViewIfNeeded();await button.focus();await p.keyboard.press('Enter');await p.waitForTimeout(650);await says(button,true);
+    const answer=p.locator('#'+await button.getAttribute('aria-controls'));const height=async()=>(await answer.boundingBox()).height;await until(p,async()=>await height()>20);assert(await height()>20,'the answer is open');
+    await p.keyboard.press('Space');await p.waitForTimeout(650);await says(button,false);
    }
   });
-  await p.goto(BASE+'/'+lang+'pricing.html',{waitUntil:'load'});await p.waitForTimeout(1200);
   await check(`${lang}pricing ${width} ten FAQs`,async()=>{
+   await p.goto(BASE+'/'+lang+'pricing.html',{waitUntil:'load'});await p.waitForTimeout(1200);
    const qs=p.locator('.faq-question-block');assert.equal(await qs.count(),10);
-   for(let i=0;i<10;i++){const q=qs.nth(i);await q.scrollIntoViewIfNeeded();await q.focus();await p.keyboard.press('Enter');await p.waitForTimeout(500);assert.equal(await q.getAttribute('aria-expanded'),'true');await p.keyboard.press('Escape');await p.waitForTimeout(500);assert.equal(await q.getAttribute('aria-expanded'),'false');}
+   for(let i=0;i<10;i++){const q=qs.nth(i);await q.scrollIntoViewIfNeeded();await q.focus();await p.keyboard.press('Enter');await p.waitForTimeout(500);await says(q,true);await p.keyboard.press('Escape');await p.waitForTimeout(500);await says(q,false);}
   });
   if(width===390) await check(`${lang}dark mobile menu open/close/language`,async()=>{
-   await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(500);
+   await p.goto(BASE+'/'+lang+'pricing.html',{waitUntil:'load'});await p.waitForTimeout(1200);
    /* Until the menu says it is open, not for a fixed time (tools/verify-editorial.mjs tells why). */
    const menu=p.locator('.menu-button');await menu.click();
    await p.waitForFunction(()=>{const e=document.querySelector('.menu-button');return e?.getAttribute('aria-expanded')==='true'&&getComputedStyle(e).backgroundColor==='rgb(244, 244, 244)';},null,{timeout:5000}).catch(async()=>{
@@ -57,8 +62,8 @@ try {
     handled: Chromium does not start a navigation while a held request is still open. Returns each
     pointerdown as the page saw it (stamp and handling, in ms from the opening's first frame;
     whether the overlay was still in the document), how long after the first of them the overlay
-    left the document (`gone`, in ms), whether the button was followed, if not whether the opening's
-    class is still on the page (`playing`), and — with `again` — whether one more, ordinary click on
+    left the document (`gone`, in ms), whether the button was followed, if not where the
+    page is (`path`) and whether the opening's class is still on it (`playing`), and — with `again` — whether one more, ordinary click on
     the button a second later is followed. */
  const lateClicksOnce=async(home,{until,at,again=false})=>{
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});const p=await ctx.newPage();const downs=[];
@@ -103,7 +108,7 @@ try {
    await Promise.all(sent);for(const r of held.splice(0))r.abort().catch(()=>{});await p.unroute(/\.(webp|jpe?g|png|avif|gif|svg)(\?|$)/);
    const followed=await p.waitForURL(/\/contact(?:\.html)?$/,{timeout:2500,waitUntil:'commit'}).then(()=>true,()=>false);
    const res={ready,followed,gone,downs:downs.map(([stamp,handled,inDom])=>({stamp:Math.round(stamp-o.start),handled:Math.round(handled-o.start),inDom}))};
-   if(!followed)res.playing=await p.evaluate(()=>document.documentElement.classList.contains('og-intro-play'));
+   if(!followed)Object.assign(res,await p.evaluate(()=>({path:location.pathname,playing:document.documentElement.classList.contains('og-intro-play')})));
    if(again&&!followed){await p.waitForTimeout(1000);await p.mouse.click(o.x,o.y);res.again=await p.waitForURL(/\/contact(?:\.html)?$/,{timeout:2500,waitUntil:'commit'}).then(()=>true,()=>false);}
    return res;
   }finally{await p.unrouteAll({behavior:'ignoreErrors'});await ctx.close();}
@@ -112,15 +117,19 @@ try {
     on busy local runs; never when the machine was idle). So one run is given 60 s, far more than the ~10 s it
     needs; if it hangs it is abandoned and repeated once on a fresh context, and a second hang fails the check.
     A run whose presses missed their moment, because the machine was too busy, says nothing about the page either:
-    whatever it shows, right or wrong, is not a result. `premise` throws for such a run; it is repeated too, twice
-    at most, and then the check fails with the times it measured. What the page did with presses that came at
+    whatever it shows, right or wrong, is not a result. `premise` throws for such a run; so does a page that was too
+    slow to play its opening at all, which is how the opening is meant to behave. Both are repeated, twice at most
+    together, and then the check fails with the times it measured. What the page did with presses that came at
     their moment is never repeated here. */
  const lateClicks=async(home,opts,premise)=>{
   for(let hangs=0,misses=0;;){
    let timer,r;const hung=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Object.assign(new Error('the late-click run hung for 60 s'),{hung:true})),60000);});
    const run=lateClicksOnce(home,opts);run.catch(()=>{});
    try{r=await Promise.race([run,hung]);}
-   catch(e){if(!e.hung||hangs++)throw e;console.log('RETRY on a fresh context: '+e.message);continue;}
+   catch(e){
+    if(/did not start within 3s/.test(e.message)&&misses++<2){console.log('RETRY on a fresh context: '+e.message.split('\n')[0]);continue;}
+    if(!e.hung||hangs++)throw e;console.log('RETRY on a fresh context: '+e.message);continue;
+   }
    finally{clearTimeout(timer);}
    try{premise(r);return r;}
    catch(e){if(misses++>=2)throw e;console.log('RETRY on a fresh context, the presses missed their moment: '+e.message);}
@@ -151,7 +160,7 @@ try {
       runner: on a loaded one the opening had ended by itself, and the page was right to follow the link (CI run 51036665243). */
    const r=await lateClicks(home,{until:0,at:[1200]},(r)=>{const d=r.downs[0];assert(d&&d.inDom&&d.stamp<3905,'tapped while the opening covered the page '+JSON.stringify(r));});
    assert(r.gone!==null&&r.gone<1000,'the opening goes within a second of the tap '+JSON.stringify(r));
-   assert.equal(r.followed,false,'the skipping tap did not follow the link '+JSON.stringify(r));
+   assert.equal(r.followed,false,'the skipping tap did not follow the link '+JSON.stringify(r));assert.equal(r.path,new URL(home).pathname,'still on the home page '+JSON.stringify(r));
    assert.equal(r.playing,false,'class removed when it goes '+JSON.stringify(r));
   });
   /* The opening never takes the pointer itself (og-intro.css); og-intro.js judges a press by its
@@ -199,9 +208,9 @@ try {
     if(cta&&document.documentElement.classList.contains('w-mod-ix3')){s.started=true;s.minCta=Math.min(s.minCta,+getComputedStyle(cta).opacity);s.split=Math.max(s.split,document.querySelectorAll('.hero h1 div, .hero h2 div, .hero .top-text.big div').length);const d=document.querySelector('.hero .circle-divider');if(d&&getComputedStyle(d).transform!=='none')s.dots=getComputedStyle(d).transform;}setTimeout(f,25);};f();};
    const ctx=await browser.newContext({viewport:{width:1440,height:900}});await ctx.addInitScript(watch);const p=await ctx.newPage();
    try{
-    await p.goto(home,{waitUntil:'load'});await p.waitForTimeout(3500);const s=await p.evaluate(()=>window.__hero);
+    await p.goto(home,{waitUntil:'load'});await until(p,()=>p.evaluate(()=>window.__hero.started));await p.waitForTimeout(3500);const s=await p.evaluate(()=>window.__hero);
     assert(s.started&&s.minCta===1&&s.split===0&&s.dots==='none','homepage hero untouched '+JSON.stringify(s));
-    await p.goto(BASE+'/'+lang+'about.html',{waitUntil:'load'});await p.waitForTimeout(3500);const t=await p.evaluate(()=>window.__hero);
+    await p.goto(BASE+'/'+lang+'about.html',{waitUntil:'load'});await until(p,()=>p.evaluate(()=>window.__hero.started));await p.waitForTimeout(3500);const t=await p.evaluate(()=>window.__hero);
     /* Unless Webflow started more than a second after the first paint: then the hero has been
        readable for a second and its load timeline is put at its end, not hidden and replayed
        (tools/speed.mjs, js/stargo-splittext-cjk.js). */
@@ -226,7 +235,9 @@ try {
   await check(`${lang}intelligence anchor lands`,async()=>{
    await p.goto(BASE+'/'+lang+'intelligence.html');await p.waitForTimeout(1000);
    await p.locator('a[href="#lx-ontology"]').click();await p.waitForTimeout(1800);
-   const y=await p.locator('#lx-ontology').evaluate(e=>e.getBoundingClientRect().top);assert(y>=-5&&y<250,`target y=${y}`);
+   /* judged where the page comes to rest, not where it is passing */
+   const top=()=>p.locator('#lx-ontology').evaluate(e=>e.getBoundingClientRect().top);let y=await top(),last;
+   await until(p,async()=>{last=y;await p.waitForTimeout(200);y=await top();return y===last;});assert(y>=-5&&y<250,`target y=${y}`);
   });
   await check(`${lang}workforce hero cta`,async()=>{
    await p.goto(BASE+'/'+lang+'workforce.html');await p.waitForTimeout(1200);
@@ -240,8 +251,8 @@ try {
    await p.route('**/api/contact',async route=>{const req=route.request();const r=await onRequestPost({request:new Request(req.url(),{method:'POST',headers:req.headers(),body:req.postData()}),env:{RESEND_API_KEY:'fixture'}});await route.fulfill({status:r.status,contentType:'application/json',body:await r.text()});});
    try{
     await p.goto(BASE+'/'+lang+'enterprise.html');await p.waitForTimeout(1200);
-    const f=p.locator('#email-form');await f.locator('[name=Name]').fill('QA not delivered');await f.locator('[type=email]').fill('qa@example.invalid');await f.evaluate(e=>e.requestSubmit());await p.waitForTimeout(500);assert.equal(mails.length,1);assert.equal(await f.isVisible(),false);
-    const n=p.locator('#Subscribe-Footer');await n.locator('[type=email]').fill('qa@example.invalid');await n.evaluate(e=>e.requestSubmit());await p.waitForTimeout(500);assert.equal(mails.length,2);assert.equal(await n.isVisible(),false);assert.match(mails[1].subject,/Newsletter request/);
+    const f=p.locator('#email-form');await f.locator('[name=Name]').fill('QA not delivered');await f.locator('[type=email]').fill('qa@example.invalid');await f.evaluate(e=>e.requestSubmit());await p.waitForTimeout(500);await until(p,async()=>mails.length&&!await f.isVisible());assert.equal(mails.length,1);assert.equal(await f.isVisible(),false);
+    const n=p.locator('#Subscribe-Footer');await n.locator('[type=email]').fill('qa@example.invalid');await n.evaluate(e=>e.requestSubmit());await p.waitForTimeout(500);await until(p,async()=>mails.length>1&&!await n.isVisible());assert.equal(mails.length,2);assert.equal(await n.isVisible(),false);assert.match(mails[1].subject,/Newsletter request/);
    }finally{globalThis.fetch=original;await p.unroute('**/api/contact');}
   });await p.close();
  }

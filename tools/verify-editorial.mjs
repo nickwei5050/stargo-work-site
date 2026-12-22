@@ -246,7 +246,7 @@ async function worker() {
         // there twice running (CI run 51029144106), and a fixed 500 ms had failed the close before that, although the
         // menu does open and Escape does close it.
         const menuSays = expanded => page.waitForFunction(expanded => document.querySelector('.menu-button')?.getAttribute('aria-expanded') === expanded, expanded, { timeout: 5000 })
-          .catch(() => { throw new Error(`the menu did not say aria-expanded="${expanded}" within 5 s`); });
+          .catch(e => { throw new Error(`the menu did not say aria-expanded="${expanded}" within 5 s: ${e.message.split('\n')[0]}`); });
         await menu.click();
         await menuSays('true');
         await page.waitForTimeout(200);
