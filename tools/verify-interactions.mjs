@@ -32,9 +32,9 @@ try {
   if(width===390) await check(`${lang}dark mobile menu open/close/language`,async()=>{
    await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(500);
    /* Until the menu says it is open, not for a fixed time (tools/verify-editorial.mjs tells why). */
-   const menu=p.locator('.menu-button');await menu.click();await p.waitForFunction(()=>document.querySelector('.menu-button')?.getAttribute('aria-expanded')==='true',null,{timeout:5000}).catch(()=>{});await p.waitForTimeout(150);
-   assert.equal(await menu.getAttribute('aria-expanded'),'true');
-   assert.equal(await menu.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(244, 244, 244)');
+   const menu=p.locator('.menu-button');await menu.click();
+   await p.waitForFunction(()=>{const e=document.querySelector('.menu-button');return e?.getAttribute('aria-expanded')==='true'&&getComputedStyle(e).backgroundColor==='rgb(244, 244, 244)';},null,{timeout:5000}).catch(async()=>{
+    throw new Error('the menu did not open in its light colour within 5 s: '+await menu.evaluate(e=>e.getAttribute('aria-expanded')+' '+getComputedStyle(e).backgroundColor));});
    await p.screenshot({path:`${OUT}/${lang?'en':'zh'}-pricing-mobile-menu.png`});
    await p.locator('.nav-menu a[hreflang]').first().click();await p.waitForURL(lang?'**/pricing':'**/en/pricing');
    assert.equal(await p.locator('html').getAttribute('lang'),lang?'zh-CN':'en');
@@ -56,13 +56,18 @@ try {
     it, cannot land somewhere else in the sequence by chance, and let go once the presses have been
     handled: Chromium does not start a navigation while a held request is still open. Returns each
     pointerdown as the page saw it (stamp and handling, in ms from the opening's first frame;
-    whether the overlay was still in the document), whether the button was followed, and — with
-    `again` — whether one more, ordinary click on it a second later is. */
+    whether the overlay was still in the document), how long after the first of them the overlay
+    left the document (`gone`, in ms), whether the button was followed, if not whether the opening's
+    class is still on the page (`playing`), and — with `again` — whether one more, ordinary click on
+    the button a second later is followed. */
  const lateClicksOnce=async(home,{until,at,again=false})=>{
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});const p=await ctx.newPage();const downs=[];
-  await ctx.addInitScript(()=>addEventListener('pointerdown',(e)=>console.debug('__og '+JSON.stringify([e.timeStamp,performance.now(),!!document.querySelector('[data-og-intro]')])),{capture:true,passive:true}));
-  let busy=false;
-  p.on('console',(m)=>{const t=m.text();if(t.startsWith('__og '))downs.push(JSON.parse(t.slice(5)));else if(t==='__og_busy')busy=true;});
+  await ctx.addInitScript(()=>addEventListener('pointerdown',(e)=>{
+   const at=performance.now(),there=()=>!!document.querySelector('[data-og-intro]');console.debug('__og '+JSON.stringify([e.timeStamp,at,there()]));
+   if(there())new MutationObserver((_,o)=>{if(!there()){o.disconnect();console.debug('__og_gone '+(performance.now()-at));}}).observe(document,{childList:true,subtree:true});
+  },{capture:true,passive:true}));
+  let busy=false,gone=null;
+  p.on('console',(m)=>{const t=m.text();if(t.startsWith('__og '))downs.push(JSON.parse(t.slice(5)));else if(t==='__og_busy')busy=true;else if(t.startsWith('__og_gone '))gone??=Math.round(+t.slice(10));});
   const held=[];await p.route(/\.(webp|jpe?g|png|avif|gif|svg)(\?|$)/,(r)=>held.push(r));
   /* Opened before the page, so that no round trip is left between the opening's first frame and the first press. */
   const cdp=await ctx.newCDPSession(p);
@@ -97,7 +102,8 @@ try {
    }
    await Promise.all(sent);for(const r of held.splice(0))r.abort().catch(()=>{});await p.unroute(/\.(webp|jpe?g|png|avif|gif|svg)(\?|$)/);
    const followed=await p.waitForURL(/\/contact(?:\.html)?$/,{timeout:2500,waitUntil:'commit'}).then(()=>true,()=>false);
-   const res={ready,followed,downs:downs.map(([stamp,handled,inDom])=>({stamp:Math.round(stamp-o.start),handled:Math.round(handled-o.start),inDom}))};
+   const res={ready,followed,gone,downs:downs.map(([stamp,handled,inDom])=>({stamp:Math.round(stamp-o.start),handled:Math.round(handled-o.start),inDom}))};
+   if(!followed)res.playing=await p.evaluate(()=>document.documentElement.classList.contains('og-intro-play'));
    if(again&&!followed){await p.waitForTimeout(1000);await p.mouse.click(o.x,o.y);res.again=await p.waitForURL(/\/contact(?:\.html)?$/,{timeout:2500,waitUntil:'commit'}).then(()=>true,()=>false);}
    return res;
   }finally{await p.unrouteAll({behavior:'ignoreErrors'});await ctx.close();}
@@ -139,25 +145,14 @@ try {
    try{await q.goto(home,{waitUntil:'domcontentloaded'});const s=await og(q);assert(s.play&&s.shown>0,'a new session plays it again '+JSON.stringify(s));}finally{await again.close();}
   });
   await check(`${lang}home opening ends at the first tap`,async()=>{
-   const ctx=await browser.newContext({viewport:{width:1440,height:900}});await ctx.addInitScript(seen);const p=await ctx.newPage();
-   /* Hold the page's images, so the window `load` — and Webflow's start-up task after it, seconds of
-      busy main thread on a slow machine — waits until the tap is done. The tap then lands while the
-      opening is certainly still playing, rather than queued behind that task until it has ended.
-      They are let go once the tap is in: Chromium does not start a navigation while a held request
-      is still open, so a followed link would only show seconds later. */
-   const held=[];await p.route(/\.(webp|jpe?g|png|avif|gif|svg)(\?|$)/,(r)=>held.push(r));
-   try{
-    await p.goto(home,{waitUntil:'domcontentloaded'});await p.waitForTimeout(1000);
-    assert.equal((await og(p)).inDom,true,'still playing at 1s');
-    /* Tap where the hero's own button lies under the overlay: the opening goes, the
-       button is not followed. */
-    const box=await p.evaluate(()=>{const a=[...document.querySelectorAll('a.contact-info.for-button')].find(a=>!a.closest('[data-og-intro]'));const r=a.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2};});
-    const t0=Date.now();await p.mouse.click(box.x,box.y);
-    await p.waitForFunction(()=>!document.querySelector('[data-og-intro]'),null,{timeout:1000});assert(Date.now()-t0<1000);
-    for(const r of held.splice(0))r.abort().catch(()=>{});await p.unroute(/\.(webp|jpe?g|png|avif|gif|svg)(\?|$)/);
-    await p.waitForTimeout(1500);assert.match(p.url(),/\/index\.html$/,'the skipping tap did not follow the link');
-    assert.equal(await p.evaluate(()=>document.documentElement.classList.contains('og-intro-play')),false);
-   }finally{await p.unrouteAll({behavior:'ignoreErrors'});await ctx.close();}
+   /* A tap at 1.2s, while the headline plays, where the hero's own button lies under the overlay: the opening goes
+      at once and the button is not followed. On a busy machine the tap comes later; what counts is that the page was
+      still covered then, up to the lift at 3905. This check used to tap 1s after DOMContentLoaded by the clock of the
+      runner: on a loaded one the opening had ended by itself, and the page was right to follow the link (CI run 51036665243). */
+   const r=await lateClicks(home,{until:0,at:[1200]},(r)=>{const d=r.downs[0];assert(d&&d.inDom&&d.stamp<3905,'tapped while the opening covered the page '+JSON.stringify(r));});
+   assert(r.gone!==null&&r.gone<1000,'the opening goes within a second of the tap '+JSON.stringify(r));
+   assert.equal(r.followed,false,'the skipping tap did not follow the link '+JSON.stringify(r));
+   assert.equal(r.playing,false,'class removed when it goes '+JSON.stringify(r));
   });
   /* The opening never takes the pointer itself (og-intro.css); og-intro.js judges a press by its
      own timeStamp, so how late a busy main thread handles it must not change what it does. */
@@ -180,6 +175,7 @@ try {
    const r=await lateClicks(home,{until:6600,at:[5600]},(r)=>{const d=r.downs[0];
     assert(d&&d.stamp>=5110,'pressed after the end '+JSON.stringify(r));
     assert.equal(d.inDom,true,'handled before the overlay\'s timer could take it out '+JSON.stringify(r));
+    assert(d.handled-d.stamp>=300,'handled late, behind the busy main thread '+JSON.stringify(r));
    });
    assert.equal(r.followed,true,'the visible button was followed '+JSON.stringify(r));
   });
