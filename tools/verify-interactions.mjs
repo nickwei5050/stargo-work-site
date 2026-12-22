@@ -48,8 +48,8 @@ try {
  const seen=()=>{const s=window.__og={play:false,shown:0};const look=()=>{const h=document.documentElement;if(h.classList.contains('og-intro-play'))s.play=true;const o=document.querySelector('[data-og-intro]');if(o&&getComputedStyle(o).display!=='none')s.shown++;};new MutationObserver(look).observe(document,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});const f=()=>{look();requestAnimationFrame(f);};requestAnimationFrame(f);};
  const og=(p)=>p.evaluate(()=>({...window.__og,inDom:!!document.querySelector('[data-og-intro]'),stored:sessionStorage.getItem('stargo-intro')}));
  /* Presses on the hero's own button at given moments of the opening (ms from its first frame),
-    while the page's main thread is held busy from `from` for `ms` — as Webflow's start-up task holds
-    it for seconds on a slow machine — so they wait in the queue and are handled late. They are sent
+    while the page's main thread is held busy until `until` — as Webflow's start-up task holds it for
+    seconds on a slow machine — so they wait in the queue and are handled late (0: left free). They are sent
     over CDP, which stamps each with the moment it is sent, as a real press is stamped with the
     moment it happens. Images are held so that the window `load`, and Webflow's own start-up after
     it, cannot land somewhere else in the sequence by chance, and let go once the presses have been
@@ -57,30 +57,39 @@ try {
     pointerdown as the page saw it (stamp and handling, in ms from the opening's first frame;
     whether the overlay was still in the document), whether the button was followed, and — with
     `again` — whether one more, ordinary click on it a second later is. */
- const lateClicksOnce=async(home,{from,ms,at,again=false})=>{
+ const lateClicksOnce=async(home,{until,at,again=false})=>{
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});const p=await ctx.newPage();const downs=[];
   await ctx.addInitScript(()=>addEventListener('pointerdown',(e)=>console.debug('__og '+JSON.stringify([e.timeStamp,performance.now(),!!document.querySelector('[data-og-intro]')])),{capture:true,passive:true}));
-  p.on('console',(m)=>{if(m.text().startsWith('__og '))downs.push(JSON.parse(m.text().slice(5)));});
+  let begun;const busy=new Promise((r)=>{begun=r;});
+  p.on('console',(m)=>{const t=m.text();if(t.startsWith('__og '))downs.push(JSON.parse(t.slice(5)));else if(t==='__og_busy')begun();});
   const held=[];await p.route(/\.(webp|jpe?g|png|avif|gif|svg)(\?|$)/,(r)=>held.push(r));
   /* Opened before the page, so that no round trip is left between the opening's first frame and the first press. */
   const cdp=await ctx.newCDPSession(p);
   try{
    /* Set up from the moment the page commits, in one round trip: the page itself waits for the opening's first
-      frame, reads the button's place, sets the busy stretch (from `from` to from+ms) and answers in the same task,
-      before the stretch can hold the answer back; the pointer is then moved there without waiting for the page.
+      frame, reads the button's place and answers, and the busy stretch begins in its next task, too late to hold the
+      answer back; the pointer is then moved there without waiting for the page.
       Before 2026-12-08 the set-up waited for DOMContentLoaded, which comes after the opening has started, and then
       made five round trips; on a loaded machine it could end after the first press was due (CI 2026-12-08: the
       2.2s skip went out at 2.76-2.86s and was handled at once, so "a click after a late skip" failed its own
       premise). With the page's CPU slowed 4x, main e495a96 was set up after 2.2s in 7 of 12 runs; this way, in
-      0.3-0.9s in 6 of 6. */
+      0.3-0.9s in 6 of 6.
+      Until 2026-12-22 a timer began the stretch just before the first press. On a loaded machine the page's own work
+      held that timer back, the press was handled first, and the same premise failed (CI run 51010830917; every run
+      with the CPU slowed 4x). Now the stretch begins at once, the page says so (a console message leaves it before the
+      loop that follows), and the first press waits for that; a later press waits until the one before it was handled. */
    await p.goto(home,{waitUntil:'commit'});
-   const o=await p.evaluate(([from,ms])=>new Promise((resolve,reject)=>{const t0=performance.now();const look=()=>{const a=document.querySelector('[data-og-intro] .og-is-hero')?.getAnimations()[0];const b=[...document.querySelectorAll('a.contact-info.for-button')].find(a=>!a.closest('[data-og-intro]'));if(!a||a.startTime==null||!b){if(performance.now()-t0>3000)reject(new Error('the opening did not start within 3s'));else setTimeout(look,10);return;}const start=a.startTime,r=b.getBoundingClientRect();setTimeout(()=>{while(performance.now()<start+from+ms);},start+from-performance.now());resolve({origin:performance.timeOrigin,start,x:r.left+r.width/2,y:r.top+r.height/2});};look();}),[from,ms]);
+   const o=await p.evaluate((until)=>new Promise((resolve,reject)=>{const t0=performance.now();const look=()=>{const a=document.querySelector('[data-og-intro] .og-is-hero')?.getAnimations()[0];const b=[...document.querySelectorAll('a.contact-info.for-button')].find(a=>!a.closest('[data-og-intro]'));if(!a||a.startTime==null||!b){if(performance.now()-t0>3000)reject(new Error('the opening did not start within 3s'));else setTimeout(look,10);return;}const start=a.startTime,r=b.getBoundingClientRect();if(until)setTimeout(()=>{console.debug('__og_busy');const end=Math.max(start+until,performance.now()+800);while(performance.now()<end);});resolve({origin:performance.timeOrigin,start,x:r.left+r.width/2,y:r.top+r.height/2});};look();}),until);
    const box={x:o.x,y:o.y};
    const sent=[cdp.send('Input.dispatchMouseEvent',{type:'mouseMoved',x:box.x,y:box.y})];
    /* when the run was ready to press, in ms from the opening's first frame: a failure shows whether a press went out late */
    const ready=Math.round(Date.now()-(o.origin+o.start));
-   for(const t of at){
-    while(Date.now()<o.origin+o.start+t)await new Promise((r)=>setTimeout(r,2));
+   const nap=()=>new Promise((r)=>setTimeout(r,2));
+   for(const [i,t] of at.entries()){
+    let due=o.start+t;
+    if(!i&&until)await busy;
+    if(i){const end=Date.now()+20000;while(downs.length<i){assert(Date.now()<end,'the press before this one was not handled within 20 s');await nap();}due=Math.max(due,downs[i-1][1]+300);}
+    while(Date.now()<o.origin+due)await nap();
     for(const type of ['mousePressed','mouseReleased'])sent.push(cdp.send('Input.dispatchMouseEvent',{type,x:box.x,y:box.y,button:'left',clickCount:1}));
    }
    await Promise.all(sent);for(const r of held.splice(0))r.abort().catch(()=>{});await p.unroute(/\.(webp|jpe?g|png|avif|gif|svg)(\?|$)/);
@@ -147,19 +156,19 @@ try {
   await check(`${lang}home opening: a press while covered follows no link, however late it is handled`,async()=>{
    /* 3.6s is the black beat (all columns down 3405-3905): pressed once with the main thread free
       and once while it is busy. */
-   for(const ms of [0,1500]){
-    const r=await lateClicks(home,{from:3200,ms,at:[3600],again:true});const d=r.downs[0];
+   for(const until of [0,4700]){
+    const r=await lateClicks(home,{until,at:[3600],again:true});const d=r.downs[0];
     assert(d&&d.stamp>=3405&&d.stamp<3905,'pressed in the black beat '+JSON.stringify(r));
-    if(ms)assert(d.handled-d.stamp>=300,'handled late, behind the busy main thread '+JSON.stringify(r));
+    if(until)assert(d.handled-d.stamp>=300,'handled late, behind the busy main thread '+JSON.stringify(r));
     assert.equal(r.followed,false,'the button under the black screen was not followed '+JSON.stringify(r));
     assert.equal(r.again,true,'a later, ordinary click on the uncovered button is followed '+JSON.stringify(r));
    }
   });
   await check(`${lang}home opening: a click after it has visibly ended is not swallowed, however late it is handled`,async()=>{
-   /* 5.6s: the last column went at 5.11s, but the main thread is busy from 3.0s to 6.6s — through
-      the whole wipe, as Webflow's start-up task was when this was measured — so the overlay's own
+   /* 5.6s: the last column went at 5.11s, but the main thread is busy until 6.6s — through the
+      whole wipe, as Webflow's start-up task was when this was measured — so the overlay's own
       timer has not run when the press is handled and the node is still there. */
-   const r=await lateClicks(home,{from:3000,ms:3600,at:[5600]});const d=r.downs[0];
+   const r=await lateClicks(home,{until:6600,at:[5600]});const d=r.downs[0];
    assert(d&&d.stamp>=5110,'pressed after the end '+JSON.stringify(r));
    assert.equal(d.inDom,true,'handled before the overlay\'s timer could take it out '+JSON.stringify(r));
    assert.equal(r.followed,true,'the visible button was followed '+JSON.stringify(r));
@@ -168,7 +177,7 @@ try {
    /* A skip at 2.2s, handled at 3.0s; the page is uncovered from the next frame, and a separate
       press at 3.5s — still before the lift, when the opening would have covered it — is an
       ordinary click. */
-   const r=await lateClicks(home,{from:2000,ms:1000,at:[2200,3500]});
+   const r=await lateClicks(home,{until:3000,at:[2200,3500]});
    assert(r.downs.length===2&&r.downs[0].handled-r.downs[0].stamp>=500,'the skip was handled late '+JSON.stringify(r));
    assert.equal(r.followed,true,'the second click was followed '+JSON.stringify(r));
   });
