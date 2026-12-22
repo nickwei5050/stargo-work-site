@@ -31,7 +31,8 @@ try {
   });
   if(width===390) await check(`${lang}dark mobile menu open/close/language`,async()=>{
    await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(500);
-   const menu=p.locator('.menu-button');await menu.click();await p.waitForTimeout(600);
+   /* Until the menu says it is open, not for a fixed time (tools/verify-editorial.mjs tells why). */
+   const menu=p.locator('.menu-button');await menu.click();await p.waitForFunction(()=>document.querySelector('.menu-button')?.getAttribute('aria-expanded')==='true',null,{timeout:5000}).catch(()=>{});await p.waitForTimeout(150);
    assert.equal(await menu.getAttribute('aria-expanded'),'true');
    assert.equal(await menu.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(244, 244, 244)');
    await p.screenshot({path:`${OUT}/${lang?'en':'zh'}-pricing-mobile-menu.png`});
@@ -60,8 +61,8 @@ try {
  const lateClicksOnce=async(home,{until,at,again=false})=>{
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});const p=await ctx.newPage();const downs=[];
   await ctx.addInitScript(()=>addEventListener('pointerdown',(e)=>console.debug('__og '+JSON.stringify([e.timeStamp,performance.now(),!!document.querySelector('[data-og-intro]')])),{capture:true,passive:true}));
-  let begun;const busy=new Promise((r)=>{begun=r;});
-  p.on('console',(m)=>{const t=m.text();if(t.startsWith('__og '))downs.push(JSON.parse(t.slice(5)));else if(t==='__og_busy')begun();});
+  let busy=false;
+  p.on('console',(m)=>{const t=m.text();if(t.startsWith('__og '))downs.push(JSON.parse(t.slice(5)));else if(t==='__og_busy')busy=true;});
   const held=[];await p.route(/\.(webp|jpe?g|png|avif|gif|svg)(\?|$)/,(r)=>held.push(r));
   /* Opened before the page, so that no round trip is left between the opening's first frame and the first press. */
   const cdp=await ctx.newCDPSession(p);
@@ -80,36 +81,43 @@ try {
       loop that follows), and the first press waits for that; a later press waits until the one before it was handled. */
    await p.goto(home,{waitUntil:'commit'});
    const o=await p.evaluate((until)=>new Promise((resolve,reject)=>{const t0=performance.now();const look=()=>{const a=document.querySelector('[data-og-intro] .og-is-hero')?.getAnimations()[0];const b=[...document.querySelectorAll('a.contact-info.for-button')].find(a=>!a.closest('[data-og-intro]'));if(!a||a.startTime==null||!b){if(performance.now()-t0>3000)reject(new Error('the opening did not start within 3s'));else setTimeout(look,10);return;}const start=a.startTime,r=b.getBoundingClientRect();if(until)setTimeout(()=>{console.debug('__og_busy');const end=Math.max(start+until,performance.now()+800);while(performance.now()<end);});resolve({origin:performance.timeOrigin,start,x:r.left+r.width/2,y:r.top+r.height/2});};look();}),until);
-   const box={x:o.x,y:o.y};
-   const sent=[cdp.send('Input.dispatchMouseEvent',{type:'mouseMoved',x:box.x,y:box.y})];
+   /* A call still unanswered when a run is given up fails when its context closes; that must not end the process. */
+   const sent=[];const mouse=(type,more)=>{const call=cdp.send('Input.dispatchMouseEvent',{type,x:o.x,y:o.y,...more});call.catch(()=>{});sent.push(call);};
+   mouse('mouseMoved');
    /* when the run was ready to press, in ms from the opening's first frame: a failure shows whether a press went out late */
    const ready=Math.round(Date.now()-(o.origin+o.start));
    const nap=()=>new Promise((r)=>setTimeout(r,2));
+   const wait=async(there,what)=>{const end=Date.now()+20000;while(!there()){if(Date.now()>end)throw Object.assign(new Error(what+' within 20 s'),{hung:true});await nap();}};
    for(const [i,t] of at.entries()){
     let due=o.start+t;
-    if(!i&&until)await busy;
-    if(i){const end=Date.now()+20000;while(downs.length<i){assert(Date.now()<end,'the press before this one was not handled within 20 s');await nap();}due=Math.max(due,downs[i-1][1]+300);}
+    if(!i&&until)await wait(()=>busy,'the busy stretch did not begin');
+    if(i){await wait(()=>downs.length>=i,'the press before this one was not handled');due=Math.max(due,downs[i-1][1]+300);}
     while(Date.now()<o.origin+due)await nap();
-    for(const type of ['mousePressed','mouseReleased'])sent.push(cdp.send('Input.dispatchMouseEvent',{type,x:box.x,y:box.y,button:'left',clickCount:1}));
+    for(const type of ['mousePressed','mouseReleased'])mouse(type,{button:'left',clickCount:1});
    }
    await Promise.all(sent);for(const r of held.splice(0))r.abort().catch(()=>{});await p.unroute(/\.(webp|jpe?g|png|avif|gif|svg)(\?|$)/);
    const followed=await p.waitForURL(/\/contact(?:\.html)?$/,{timeout:2500,waitUntil:'commit'}).then(()=>true,()=>false);
    const res={ready,followed,downs:downs.map(([stamp,handled,inDom])=>({stamp:Math.round(stamp-o.start),handled:Math.round(handled-o.start),inDom}))};
-   if(again&&!followed){await p.waitForTimeout(1000);await p.mouse.click(box.x,box.y);res.again=await p.waitForURL(/\/contact(?:\.html)?$/,{timeout:2500,waitUntil:'commit'}).then(()=>true,()=>false);}
+   if(again&&!followed){await p.waitForTimeout(1000);await p.mouse.click(o.x,o.y);res.again=await p.waitForURL(/\/contact(?:\.html)?$/,{timeout:2500,waitUntil:'commit'}).then(()=>true,()=>false);}
    return res;
   }finally{await p.unrouteAll({behavior:'ignoreErrors'});await ctx.close();}
  };
  /* A run whose CDP calls are never answered used to hold the whole job for 30 minutes (seen once in CI, twice
     on busy local runs; never when the machine was idle). So one run is given 60 s, far more than the ~10 s it
-    needs; if it hangs it is abandoned and repeated once on a fresh context. Only the hang is retried: an
-    assertion failure or the result of a run that finished is never repeated, and a second hang fails the check. */
- const lateClicks=async(home,opts)=>{
-  for(let tries=0;;tries++){
-   let timer;const hung=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Object.assign(new Error('the late-click run hung for 60 s'),{hung:true})),60000);});
+    needs; if it hangs it is abandoned and repeated once on a fresh context, and a second hang fails the check.
+    A run whose presses missed their moment, because the machine was too busy, says nothing about the page either:
+    whatever it shows, right or wrong, is not a result. `premise` throws for such a run; it is repeated too, twice
+    at most, and then the check fails with the times it measured. What the page did with presses that came at
+    their moment is never repeated here. */
+ const lateClicks=async(home,opts,premise)=>{
+  for(let hangs=0,misses=0;;){
+   let timer,r;const hung=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Object.assign(new Error('the late-click run hung for 60 s'),{hung:true})),60000);});
    const run=lateClicksOnce(home,opts);run.catch(()=>{});
-   try{return await Promise.race([run,hung]);}
-   catch(e){if(!e.hung||tries>=1)throw e;console.log('RETRY the late-click run hung once, starting it again on a fresh context');}
+   try{r=await Promise.race([run,hung]);}
+   catch(e){if(!e.hung||hangs++)throw e;console.log('RETRY on a fresh context: '+e.message);continue;}
    finally{clearTimeout(timer);}
+   try{premise(r);return r;}
+   catch(e){if(misses++>=2)throw e;console.log('RETRY on a fresh context, the presses missed their moment: '+e.message);}
   }
  };
  for(const lang of ['', 'en/']){
@@ -157,9 +165,10 @@ try {
    /* 3.6s is the black beat (all columns down 3405-3905): pressed once with the main thread free
       and once while it is busy. */
    for(const until of [0,4700]){
-    const r=await lateClicks(home,{until,at:[3600],again:true});const d=r.downs[0];
-    assert(d&&d.stamp>=3405&&d.stamp<3905,'pressed in the black beat '+JSON.stringify(r));
-    if(until)assert(d.handled-d.stamp>=300,'handled late, behind the busy main thread '+JSON.stringify(r));
+    const r=await lateClicks(home,{until,at:[3600],again:true},(r)=>{const d=r.downs[0];
+     assert(d&&d.stamp>=3405&&d.stamp<3905,'pressed in the black beat '+JSON.stringify(r));
+     if(until)assert(d.handled-d.stamp>=300,'handled late, behind the busy main thread '+JSON.stringify(r));
+    });
     assert.equal(r.followed,false,'the button under the black screen was not followed '+JSON.stringify(r));
     assert.equal(r.again,true,'a later, ordinary click on the uncovered button is followed '+JSON.stringify(r));
    }
@@ -168,17 +177,20 @@ try {
    /* 5.6s: the last column went at 5.11s, but the main thread is busy until 6.6s — through the
       whole wipe, as Webflow's start-up task was when this was measured — so the overlay's own
       timer has not run when the press is handled and the node is still there. */
-   const r=await lateClicks(home,{until:6600,at:[5600]});const d=r.downs[0];
-   assert(d&&d.stamp>=5110,'pressed after the end '+JSON.stringify(r));
-   assert.equal(d.inDom,true,'handled before the overlay\'s timer could take it out '+JSON.stringify(r));
+   const r=await lateClicks(home,{until:6600,at:[5600]},(r)=>{const d=r.downs[0];
+    assert(d&&d.stamp>=5110,'pressed after the end '+JSON.stringify(r));
+    assert.equal(d.inDom,true,'handled before the overlay\'s timer could take it out '+JSON.stringify(r));
+   });
    assert.equal(r.followed,true,'the visible button was followed '+JSON.stringify(r));
   });
   await check(`${lang}home opening: a click after a late skip is not swallowed`,async()=>{
    /* A skip at 2.2s, handled at 3.0s; the page is uncovered from the next frame, and a separate
-      press at 3.5s — still before the lift, when the opening would have covered it — is an
-      ordinary click. */
-   const r=await lateClicks(home,{until:3000,at:[2200,3500]});
-   assert(r.downs.length===2&&r.downs[0].handled-r.downs[0].stamp>=500,'the skip was handled late '+JSON.stringify(r));
+      press at 3.5s — still before the lift at 3905, when the opening would have covered it — is an
+      ordinary click. Any later, the opening could have uncovered the button by itself. */
+   const r=await lateClicks(home,{until:3000,at:[2200,3500]},(r)=>{const [skip,click]=r.downs;
+    assert(r.downs.length===2&&skip.handled-skip.stamp>=500,'the skip was handled late '+JSON.stringify(r));
+    assert(click.stamp>skip.handled&&click.stamp<3905,'pressed again after the skip and before the lift '+JSON.stringify(r));
+   });
    assert.equal(r.followed,true,'the second click was followed '+JSON.stringify(r));
   });
   /* Mono's load timeline t-7c6ce201 hid the hero and animated it in again at the window `load`,
