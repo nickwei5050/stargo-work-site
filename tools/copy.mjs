@@ -80,6 +80,16 @@ export const PARENT_LINE = {
   zh: '由星启出海 Stargo Growth 开发，星启出海是外贸官网与 SEO/GEO 服务品牌（<a href="https://stargogrowth.com/" rel="noopener" style="color:inherit;text-decoration:underline">stargogrowth.com</a>）',
   en: 'Made by Stargo Growth 星启出海, an export website and SEO/GEO agency (<a href="https://stargogrowth.com/" rel="noopener" style="color:inherit;text-decoration:underline">stargogrowth.com</a>)',
 };
+/** Who designed this website, the last line of the footer on every page (owner 2026-12-22). The studio's root page is
+    Chinese and /en/ is English. rel="nofollow" because Google lists the same link in the footers of many sites as link
+    spam (https://developers.google.com/search/docs/essentials/spam-policies#link-spam); do not drop the mark.
+    tools/page-dates.mjs leaves the element out of the page's fingerprint by its data-design-credit attribute: a line
+    that is the same on every page is not a change of the page. */
+const designCredit = (href, studio) => `<a href="${href}" title="${studio}" target="_blank" rel="nofollow noopener" data-design-credit style="color:inherit;text-decoration:underline"><span lang="en" translate="no">Design By STARGOGROWTH</span></a>`;
+export const DESIGN_CREDIT = {
+  zh: designCredit('https://stargogrowth.com/', '星启出海 Stargo Growth'),
+  en: designCredit('https://stargogrowth.com/en/', 'Stargo Growth'),
+};
 /* The company's contact details, in ONE place. Everything the site prints or
    links — the footer, the side menu's and the about card's channel buttons,
    the contact page's 「直接联系」 list, the privacy and terms pages, the form's
@@ -173,9 +183,9 @@ export const CHROME = [
      homepage's line reads 「© 2026 STARGO WORK - 」 and neither donor key
      matches it any more. That entry catches it, and every other page passes
      through it unchanged. */
-  ['© 2026 Mōno™ Studio -', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}`)],
-  ['© 2026 Mōno™ Studio', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}`)],
-  ['© 2026 STARGO WORK -', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}`)],
+  ['© 2026 Mōno™ Studio -', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}<br/>${DESIGN_CREDIT.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}<br/>${DESIGN_CREDIT.en}`)],
+  ['© 2026 Mōno™ Studio', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}<br/>${DESIGN_CREDIT.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}<br/>${DESIGN_CREDIT.en}`)],
+  ['© 2026 STARGO WORK -', B(`© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}<br/>${DESIGN_CREDIT.zh}`, `© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}<br/>${DESIGN_CREDIT.en}`)],
   /* Homepage hero copyright has no trailing hyphen, so the three keys above miss it. */
   ['<p class="top-text big gray sm">© 2026 STARGO WORK</p>', B(`<p class="top-text big gray sm">© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.zh}</p>`, `<p class="top-text big gray sm">© 2026 STARGO WORK<br/>${LEGAL_ENTITY}<br/>${PARENT_LINE.en}</p>`)],
   ['(Pages)', B('(页面)', '(Pages)')],
