@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "growthos.site-sync.v1",
+  "brandId": "stargowork-com",
+  "build": { "cwd": ".", "command": ["npm", "run", "build:site"], "outDir": "dist", "node": "22" },
+  "site": { "productionOrigin": "https://stargowork.com", "noindex": "header" },
+  "pages": { "key": ["/", "/en/", "/pricing", "/en/pricing", "/contact", "/en/contact", "/capabilities", "/en/capabilities"] },
+  "locales": { "default": "zh", "enabled": ["zh", "en"] },
+  "budgets": { "thirdPartyAllow": ["www.googletagmanager.com", "www.google-analytics.com", "region1.google-analytics.com", "analytics.google.com", "region1.analytics.google.com"] }
+}

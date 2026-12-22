@@ -16,6 +16,7 @@
     "build:ix": "node tools/fuse-ix.mjs",
     "build:pages": "node tools/build-site.mjs",
     "build:dates": "node tools/page-dates.mjs",
+    "build:site": "npm run build:pages && npm run build:dates && npm run build:google-tag && npm run dist",
     "dist": "node tools/make-dist.mjs",
     "serve": "node tools/serve.mjs",
     "verify": "npm run verify:site && npm run verify:integrity && npm run verify:interactions",

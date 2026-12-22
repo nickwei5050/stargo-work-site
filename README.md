@@ -49,6 +49,7 @@ two in step:
 npm ci                 # install (pinned: @playwright/test, axe-core)
 npm run browsers       # one-off: download the Chromium the verifiers drive
 npm run build          # mirror-donor-assets -> capability-donors -> fuse-ix -> build-site -> page-dates
+npm run build:site     # offline, a few seconds: build-site -> page-dates -> google-tag -> dist/; Growth OS checks this output (growth-os-site.json)
 npm run serve          # static server on 127.0.0.1:4200 serving the repo root (PORT/HOST/ROOT env)
 npm run verify         # verify-site -> verify-integrity -> verify-interactions, against BASE_URL
 npm run verify:ci      # the same three, but runs all of them even if one fails
