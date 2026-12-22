@@ -62,7 +62,8 @@ export function datedPages() {
  * their alt text, in document order. Tags, classes, roles, aria-* attributes,
  * inline styles, scripts, comments and the ?v=<hash> cache keys do not count:
  * retagging a heading, a contrast fix or a stylesheet edit is not a change of
- * the page, and the sitemap must not say it was.
+ * the page, and the sitemap must not say it was. Nor does the footer's design
+ * credit (DESIGN_CREDIT in copy.mjs), one line that is the same on every page.
  */
 export function contentHash(html) {
   const cut = html.search(/<body[\s>]/);
@@ -75,6 +76,7 @@ export function contentHash(html) {
   for (const m of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) parts.push(`ld ${unstamp(m[1]).replace(/\s+/g, ' ')}`);
   const body = (cut === -1 ? '' : html.slice(cut))
     .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<a\b[^>]*\sdata-design-credit\b[^>]*>[\s\S]*?<\/a>/g, '')
     .replace(/<script\b[\s\S]*?<\/script>/gi, '')
     .replace(/<style\b[\s\S]*?<\/style>/gi, '');
   parts.push(`text ${body.replace(/<[^>]+>/g, '\n').split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n')}`);

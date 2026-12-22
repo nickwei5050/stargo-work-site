@@ -241,16 +241,20 @@ async function worker() {
       assert.deepEqual(await page.evaluate(changedImageBoxes), []);
       if (width < 992) {
         const menu = page.locator('.menu-button');
+        // Wait for what the menu says of itself rather than for a fixed time. It says it is open about 450 ms after the
+        // click on an idle machine and later on the busy CI runner; a fixed 650 ms failed the heavy intelligence page
+        // there twice running (CI run 51029144106), and a fixed 500 ms had failed the close before that, although the
+        // menu does open and Escape does close it.
+        const menuSays = expanded => page.waitForFunction(expanded => document.querySelector('.menu-button')?.getAttribute('aria-expanded') === expanded, expanded, { timeout: 5000 })
+          .catch(e => { throw new Error(`the menu did not say aria-expanded="${expanded}" within 5 s: ${e.message.split('\n')[0]}`); });
         await menu.click();
-        await page.waitForTimeout(650);
+        await menuSays('true');
+        await page.waitForTimeout(200);
         assert.equal(await menu.getAttribute('aria-expanded'), 'true');
         assert(await switcher.isVisible(), 'mobile menu language link visible');
         assert.deepEqual(await page.evaluate(changedImageBoxes), []);
         await page.keyboard.press('Escape');
-        // Wait for the close rather than a fixed 500 ms: on the busy CI runner the heavy intelligence page
-        // sometimes needs longer, and a fixed sleep failed it although Escape does close the menu.
-        await page.waitForFunction(() => document.querySelector('.menu-button')?.getAttribute('aria-expanded') === 'false', null, { timeout: 5000 }).catch(() => {});
-        assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+        await menuSays('false');
       }
       const height = await page.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 0; y < height; y += 650) {
