@@ -1,0 +1,106 @@
+name: growthos-gates
+
+# Growth OS gates on every pull request, REPORT ONLY: no finding, timeout or missing tool turns a pull request red.
+# For a site that is already live and has older findings, so that blocking from day one would stop every pull request.
+# "NOT MEASURED" in the run's summary means the check did not run: that is not a pass.
+#
+# From templates/brand-ci/growthos-gates-report.yml in the Growth OS control repo.
+# It runs on the owner's PC only. The Growth OS code is read from GROWTHOS_CONTROL_DIR in the runner's .env, or from the
+# read-only copy in /opt/growthos-control. To switch it off, delete this file.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - 'growthos/brand-status.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: growthos-gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates-report:
+    # A pull request from a fork never runs on the PC.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, linux, x64]
+    # Also counts the wait for one of the PC's places for jobs.
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build the site as growth-os-site.json says
+        id: build
+        continue-on-error: true
+        timeout-minutes: 45
+        run: |
+          set -eu
+          cd "$(node -p 'require("./growth-os-site.json").build.cwd || "."')"
+          npm ci --ignore-scripts --no-audit --no-fund
+          node -e '
+            const { build } = require(process.argv[1]);
+            const [bin, ...args] = build.command;
+            const env = { ...process.env, ...build.env?.production };
+            process.exit(require("node:child_process").spawnSync(bin, args, { stdio: "inherit", env }).status ?? 1);
+          ' "$GITHUB_WORKSPACE/growth-os-site.json"
+      - name: Growth OS gates (report only, blocks nothing)
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        timeout-minutes: 15
+        working-directory: ${{ github.workspace }}
+        env:
+          REPORTS: ${{ runner.temp }}/growthos-gates
+          BUILD_FAILED: ${{ steps.build.outcome == 'failure' && '1' || '' }}
+        run: |
+          rm -rf "$REPORTS" && mkdir -p "$REPORTS"
+          GROWTHOS_CONTROL_DIR="${GROWTHOS_CONTROL_DIR:-/opt/growthos-control}"
+          if [ -n "${BUILD_FAILED:-}" ]; then
+            echo 'the site did not build' > "$REPORTS/why-not.txt"
+          elif [ ! -r "$GROWTHOS_CONTROL_DIR/scripts/site-gates.mjs" ]; then
+            echo 'no readable Growth OS code on this machine' > "$REPORTS/why-not.txt"
+          else
+            git -c safe.directory="$GROWTHOS_CONTROL_DIR" -C "$GROWTHOS_CONTROL_DIR" log -1 --format='%h of %cs' > "$REPORTS/control-commit.txt" || true
+            node "$GROWTHOS_CONTROL_DIR/scripts/site-gates.mjs" --site "$GITHUB_WORKSPACE" --profile production --out "$REPORTS/site-gates.json" > "$REPORTS/site-gates.txt" 2>&1 || true
+            node "$GROWTHOS_CONTROL_DIR/scripts/site-score.mjs" --site "$GITHUB_WORKSPACE" --out "$REPORTS/site-score.json" --md "$REPORTS/site-score.md" > "$REPORTS/site-score.txt" 2>&1 || true
+          fi
+          node --input-type=commonjs - >> "$GITHUB_STEP_SUMMARY" <<'JS'
+          const fs = require('node:fs'), path = require('node:path');
+          const read = name => { try { return fs.readFileSync(path.join(process.env.REPORTS, name), 'utf8').trim(); } catch { return ''; } };
+          let r = null;
+          try { r = JSON.parse(read('site-gates.json')); } catch {}
+          const say = text => console.log(text);
+          say('## Growth OS gates (report only, blocks nothing)\n');
+          if (r?.counts?.pages > 0 && r.status !== 'not_measured') {
+            const rows = {};
+            for (const f of Object.values(r.gates ?? {}).flatMap(g => g.findings ?? [])) {
+              if (f.waived || !['block', 'warn'].includes(f.level)) continue;
+              (rows[`${f.gate} / ${f.code}`] ??= { block: 0, warn: 0 })[f.level]++;
+            }
+            say(`${r.counts.pages} pages: **${r.counts.block} would block**, ${r.counts.warn} warnings, ${r.counts.notMeasured} not measured. This is the whole site, not only this pull request.\n`);
+            say('| Finding | Would block | Warnings |\n| --- | ---: | ---: |');
+            for (const [name, n] of Object.entries(rows).sort((a, b) => b[1].block - a[1].block || b[1].warn - a[1].warn).slice(0, 30)) say(`| ${name} | ${n.block} | ${n.warn} |`);
+          } else {
+            say(`**NOT MEASURED (${read('why-not.txt') || r?.reason || 'no report'}): no page was checked. This is not a pass.**`);
+          }
+          const score = read('site-score.md').split('\n| 检查 |')[0].replace(/^# /, '### ');
+          say(`\n${score || '**Site score: NOT MEASURED.**'}`);
+          say(`\nGrowth OS code used: ${read('control-commit.txt') || 'unknown'}`);
+          JS
+      - name: Keep the Growth OS reports
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/upload-artifact@v4
+        with:
+          name: growthos-gates
+          path: ${{ runner.temp }}/growthos-gates
+          if-no-files-found: ignore
+          retention-days: 14
