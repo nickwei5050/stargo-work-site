@@ -72,7 +72,7 @@ jobs:
             node --max-semi-space-size=64 --max-old-space-size=3072 "$CONTROL/scripts/site-gates.mjs" --site "$GITHUB_WORKSPACE" --profile production --out "$REPORTS/site-gates.json" > "$REPORTS/site-gates.txt" 2>&1 || true
             node --max-semi-space-size=64 --max-old-space-size=3072 "$CONTROL/scripts/site-score.mjs" --site "$GITHUB_WORKSPACE" --out "$REPORTS/site-score.json" --md "$REPORTS/site-score.md" > "$REPORTS/site-score.txt" 2>&1 || true
           fi
-          node --input-type=commonjs - >> "$GITHUB_STEP_SUMMARY" <<'JS'
+          node --input-type=commonjs - <<'JS' | tee -a "$GITHUB_STEP_SUMMARY"
           const fs = require('node:fs'), path = require('node:path');
           const read = name => { try { return fs.readFileSync(path.join(process.env.REPORTS, name), 'utf8').trim(); } catch { return ''; } };
           let r = null;
