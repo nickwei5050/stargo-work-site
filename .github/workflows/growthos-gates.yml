@@ -6,7 +6,7 @@ name: growthos-gates
 #
 # From templates/brand-ci/growthos-gates-report.yml in the Growth OS control repo.
 # It runs on the owner's PC only. The Growth OS code is read from GROWTHOS_CONTROL_DIR in the runner's .env, or from the
-# read-only copy in /opt/growthos-control. To switch it off, delete this file.
+# read-only copy that the console renews every night (/opt/growthos-control/current). To switch it off, delete this file.
 on:
   pull_request:
     branches: [main]
@@ -61,15 +61,16 @@ jobs:
           BUILD_FAILED: ${{ steps.build.outcome == 'failure' && '1' || '' }}
         run: |
           rm -rf "$REPORTS" && mkdir -p "$REPORTS"
-          GROWTHOS_CONTROL_DIR="${GROWTHOS_CONTROL_DIR:-/opt/growthos-control}"
+          # The link can move to a newer version while this step runs: the whole step uses the one it points to now.
+          CONTROL="$(readlink -e "${GROWTHOS_CONTROL_DIR:-/opt/growthos-control/current}" || true)"
           if [ -n "${BUILD_FAILED:-}" ]; then
             echo 'the site did not build' > "$REPORTS/why-not.txt"
-          elif [ ! -r "$GROWTHOS_CONTROL_DIR/scripts/site-gates.mjs" ]; then
+          elif [ ! -r "$CONTROL/scripts/site-gates.mjs" ]; then
             echo 'no readable Growth OS code on this machine' > "$REPORTS/why-not.txt"
           else
-            git -c safe.directory="$GROWTHOS_CONTROL_DIR" -C "$GROWTHOS_CONTROL_DIR" log -1 --format='%h of %cs' > "$REPORTS/control-commit.txt" || true
-            node "$GROWTHOS_CONTROL_DIR/scripts/site-gates.mjs" --site "$GITHUB_WORKSPACE" --profile production --out "$REPORTS/site-gates.json" > "$REPORTS/site-gates.txt" 2>&1 || true
-            node "$GROWTHOS_CONTROL_DIR/scripts/site-score.mjs" --site "$GITHUB_WORKSPACE" --out "$REPORTS/site-score.json" --md "$REPORTS/site-score.md" > "$REPORTS/site-score.txt" 2>&1 || true
+            git -c safe.directory="$CONTROL" -C "$CONTROL" log -1 --format='%h of %cs' > "$REPORTS/control-commit.txt" || true
+            node --max-semi-space-size=64 "$CONTROL/scripts/site-gates.mjs" --site "$GITHUB_WORKSPACE" --profile production --out "$REPORTS/site-gates.json" > "$REPORTS/site-gates.txt" 2>&1 || true
+            node --max-semi-space-size=64 "$CONTROL/scripts/site-score.mjs" --site "$GITHUB_WORKSPACE" --out "$REPORTS/site-score.json" --md "$REPORTS/site-score.md" > "$REPORTS/site-score.txt" 2>&1 || true
           fi
           node --input-type=commonjs - >> "$GITHUB_STEP_SUMMARY" <<'JS'
           const fs = require('node:fs'), path = require('node:path');
