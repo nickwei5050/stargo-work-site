@@ -69,8 +69,8 @@ jobs:
             echo 'no readable Growth OS code on this machine' > "$REPORTS/why-not.txt"
           else
             git -c safe.directory="$CONTROL" -C "$CONTROL" log -1 --format='%h of %cs' > "$REPORTS/control-commit.txt" || true
-            node --max-semi-space-size=64 "$CONTROL/scripts/site-gates.mjs" --site "$GITHUB_WORKSPACE" --profile production --out "$REPORTS/site-gates.json" > "$REPORTS/site-gates.txt" 2>&1 || true
-            node --max-semi-space-size=64 "$CONTROL/scripts/site-score.mjs" --site "$GITHUB_WORKSPACE" --out "$REPORTS/site-score.json" --md "$REPORTS/site-score.md" > "$REPORTS/site-score.txt" 2>&1 || true
+            node --max-semi-space-size=64 --max-old-space-size=3072 "$CONTROL/scripts/site-gates.mjs" --site "$GITHUB_WORKSPACE" --profile production --out "$REPORTS/site-gates.json" > "$REPORTS/site-gates.txt" 2>&1 || true
+            node --max-semi-space-size=64 --max-old-space-size=3072 "$CONTROL/scripts/site-score.mjs" --site "$GITHUB_WORKSPACE" --out "$REPORTS/site-score.json" --md "$REPORTS/site-score.md" > "$REPORTS/site-score.txt" 2>&1 || true
           fi
           node --input-type=commonjs - >> "$GITHUB_STEP_SUMMARY" <<'JS'
           const fs = require('node:fs'), path = require('node:path');
