@@ -71,10 +71,16 @@ jobs:
           curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/stargowork" > /tmp/project.json
           node -e "const p=JSON.parse(require('fs').readFileSync('/tmp/project.json','utf8')).result||{};const d=p.domains||[];const c=(p.canonical_deployment||{}).id||'';console.log('domains: '+d.join(', ')+'; serving '+c);if(!d.includes('stargowork.com')){console.log('stargowork.com is not a domain of project stargowork');process.exit(1)}if(!c.startsWith('$id')){console.log('project does not serve deployment $id');process.exit(1)}"
+          # A page can answer 404 for a moment after the deployment goes live (run 51481982285: /pricing), so each path is
+          # asked again for up to two minutes before it counts as missing.
           for path in / /en/ /pricing /contact; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$url$path")
-            echo "$url$path → $code"
-            [ "$code" = 200 ] || exit 1
+            for try in 1 2 3 4 5 6 7; do
+              code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$url$path" || true)
+              echo "$url$path → $code (try $try)"
+              [ "$code" = 200 ] && break
+              [ "$try" = 7 ] && exit 1
+              sleep 20
+            done
           done
           curl -s "$url/" > /tmp/home.html
           # The copyright line of the page just built must be the one served (it carries the Stargo Growth line).
