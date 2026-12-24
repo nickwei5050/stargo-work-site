@@ -1,9 +1,10 @@
 /** Client-only fixtures: NEVER evidence of real email delivery. */
 import assert from 'node:assert/strict';
 import { req } from './paths.mjs';
+import { launchOptions } from './browser-options.mjs';
 const { chromium } = req('@playwright/test');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4200';
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions());
 let count = 0;
 try {
   for (const lang of ['', 'en/']) for (const width of [390, 1440]) {

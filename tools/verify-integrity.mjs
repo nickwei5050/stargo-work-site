@@ -5,12 +5,13 @@ import { HERO, CAP_REAL } from './replaceables.mjs';
 import { LD_FIXTURES } from './structured-data-fixtures.mjs';
 import { OWNER_LABELS } from './owner-labels.mjs';
 import { HEADERS, headerRules } from './headers.mjs';
+import { launchOptions } from './browser-options.mjs';
 const { chromium } = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4200';
 const files = [...readdirSync('.').filter(f=>f.endsWith('.html')), ...readdirSync('en').filter(f=>f.endsWith('.html')).map(f=>'en/'+f), ...readdirSync('blog').map(f=>'blog/'+f), ...readdirSync('en/blog').map(f=>'en/blog/'+f)];
-const browser = await chromium.launch(); const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const browser = await chromium.launch(launchOptions()); const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const results = []; const OUT = '.wrangler/fix-qa-20260905'; mkdirSync(OUT, { recursive: true });
 try {
   const checks = await p.evaluate(sources => {

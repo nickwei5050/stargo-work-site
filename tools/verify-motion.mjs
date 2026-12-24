@@ -35,6 +35,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { ALL_PAGES } from './chrome.mjs';
 import { SITE, req } from './paths.mjs';
 import { OWNER_LABELS } from './owner-labels.mjs';
+import { launchOptions } from './browser-options.mjs';
 
 const pw = req('@playwright/test');
 process.chdir(SITE);
@@ -226,7 +227,7 @@ const KIT = `window.__vm = (() => {
   return { count: () => hosts().length, place, measure, twinTag, pinned, list: () => hosts().map((h) => h.dataset.sgScene) };
 })();`;
 
-const browser = await pw.chromium.launch();
+const browser = await pw.chromium.launch(launchOptions());
 const report = [];
 let fails = 0;
 const say = (s) => console.log(s);

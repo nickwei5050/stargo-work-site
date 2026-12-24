@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { SITE } from './paths.mjs';
+import { launchOptions } from './browser-options.mjs';
 
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4200';
 const CHAT_ORIGIN = 'https://chat.stargogrowth.com';
@@ -22,7 +23,7 @@ const configured = source.replace(SETTING, `var WEBSITE_TOKEN = '${TOKEN}';`);
 const SDK_OK = `window.chatwootSDK = { run: function (o) { window.__run = o; window.__runs = (window.__runs || 0) + 1;
   window.$chatwoot = { toggle: function (s) { window.__toggled = s; } }; window.dispatchEvent(new Event('chatwoot:ready')); } };`;
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions());
 async function scenario(path, { script, sdk, width = 1440, height = 900 } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height } });
   const page = await ctx.newPage();

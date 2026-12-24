@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { onRequestPost } from '../functions/api/contact.js';
 import { SITE, req } from './paths.mjs';
-const {chromium}=req('@playwright/test'); const browser=await chromium.launch();
+import { launchOptions } from './browser-options.mjs';
+const {chromium}=req('@playwright/test'); const browser=await chromium.launch(launchOptions());
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4200';

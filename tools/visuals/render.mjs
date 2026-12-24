@@ -11,6 +11,7 @@
 import { mkdirSync, statSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { SITE, req } from '../paths.mjs';
+import { launchOptions } from '../browser-options.mjs';
 
 const { chromium } = req('@playwright/test');
 /* sharp is not installed by this repository; see tools/paths.mjs. */
@@ -58,7 +59,7 @@ const JOBS = [
 const only = process.argv.slice(2);
 const jobs = JOBS.filter(([n]) => !only.length || only.some((p) => n.startsWith(p)));
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions());
 const ctx = await browser.newContext({ deviceScaleFactor: 2 });
 const page = await ctx.newPage();
 page.on('pageerror', (e) => console.error('  page error:', String(e).slice(0, 200)));

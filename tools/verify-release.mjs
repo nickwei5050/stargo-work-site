@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { SITE, req } from './paths.mjs';
+import { launchOptions } from './browser-options.mjs';
 const { chromium, request } = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
@@ -51,7 +52,7 @@ await Promise.all([verifyFiles(), verifyFiles(), verifyFiles(), verifyFiles()]);
 assert.equal((await get('/__stargo_qa_missing_page__')).status(), 404, 'custom missing route');
 console.log(`PASS deployed bytes: ${pages.length} pages, ${imageFiles.length} image files, video/poster and ${runtimes.length} runtime files; custom route 404`);
 await api.dispose();
-const browser = await chromium.launch({ proxy });
+const browser = await chromium.launch(launchOptions({ proxy }));
 const scenarios = [];
 try {
   for (const lang of ['', 'en/']) for (const width of [390, 1440]) {

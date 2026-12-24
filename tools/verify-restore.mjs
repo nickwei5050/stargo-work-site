@@ -22,6 +22,7 @@ import { ABOUT } from './copy.mjs';
 import { SITE, req } from './paths.mjs';
 import { OWNER_LABELS } from './owner-labels.mjs';
 import { GTM_HOST } from './google-tag.mjs';
+import { launchOptions } from './browser-options.mjs';
 const pw = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
@@ -33,7 +34,7 @@ const WIDTHS = (process.env.WIDTHS || '320,390,768,1024,1280,1440,1920').split('
 const OUT = `${process.env.QA_OUT || '.wrangler/restore-qa'}/${ENGINE}`;
 mkdirSync(OUT, { recursive: true });
 const proxy = process.env.BROWSER_PROXY ? { server: process.env.BROWSER_PROXY, bypass: 'localhost,127.0.0.1' } : undefined;
-const browser = await pw[ENGINE].launch({ proxy });
+const browser = await pw[ENGINE].launch(ENGINE === 'chromium' ? launchOptions({ proxy }) : { proxy });
 const results = [];
 // Navigation budget. 30s is generous on the local server; a production run through a
 // slow proxy sets NAV_TIMEOUT (ms) so a stalled fetch is reported as such, not as a defect.
