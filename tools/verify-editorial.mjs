@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { SITE, req } from './paths.mjs';
 import { REAL_ASSETS } from './real-screens.mjs';
 import { OWNER_LABELS } from './owner-labels.mjs';
+import { launchOptions } from './browser-options.mjs';
 const { chromium } = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
@@ -210,7 +211,7 @@ mkdirSync(OUT, { recursive: true });
 const names = ['index', 'intelligence', 'capabilities', 'workforce', 'pricing', 'enterprise', 'contact', 'about', 'blog', 'blog/start-with-one-workflow'];
 const jobs = [];
 for (const lang of ['', 'en/']) for (const width of (process.env.WIDTHS || '390,768,1440').split(',').map(Number)) for (const name of names) jobs.push({ lang, width, name, attempt: 1 });
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions());
 const reports = [];
 async function worker() {
   while (jobs.length) {

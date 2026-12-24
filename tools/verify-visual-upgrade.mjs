@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { SITE, req } from './paths.mjs';
+import { launchOptions } from './browser-options.mjs';
 const { chromium } = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4200';
 const OUT = '.wrangler/visual-upgrade-qa';
 mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch(launchOptions());
 let failed = 0;
 
 async function jump(page, selector, offset = 0) {
