@@ -438,7 +438,9 @@ const CORE_FIELDS = [
   { name: 'field-2', copy: 'message', dataName: 'Field 2', unit: 'area' },
 ];
 const OPTIONAL_FIELDS = [
-  { name: 'field', copy: 'category', dataName: 'Field', unit: 'select' },
+  { name: 'country', copy: 'country', dataName: 'country', unit: 'text', country: true },
+  { name: 'heard_from', copy: 'heardFrom', dataName: 'heard_from', unit: 'select', optionsKey: 'heardOptions' },
+  { name: 'field', copy: 'category', dataName: 'Field', unit: 'select', optionsKey: 'options' },
   { name: 'industry', copy: 'industry', dataName: 'industry', unit: 'text' },
   { name: 'markets', copy: 'markets', dataName: 'markets', unit: 'text' },
   { name: 'team', copy: 'team', dataName: 'team', unit: 'text' },
@@ -446,8 +448,8 @@ const OPTIONAL_FIELDS = [
 ];
 const FIELDS = [...CORE_FIELDS, ...OPTIONAL_FIELDS];
 const OPTIONAL_SUMMARY = {
-  zh: '补充行业、目标市场与现有系统（选填）',
-  en: 'Add industry, markets & current systems (optional)',
+  zh: '补充国家、了解渠道、行业与现有系统（选填）',
+  en: 'Add country, how you heard of us, industry & systems (optional)',
 };
 
 /** Everything the narrower cut must no longer contain. */
@@ -468,7 +470,7 @@ const DROPPED = [
  * cn-service ends on cannot be used verbatim here; the check below names what
  * survived instead of only saying that something did.
  */
-const PRODUCT_WORDS = new Set(['STARGO', 'WORK', 'WHATSAPP', 'AI', 'CRM', 'ERP', 'PI', 'SEO', 'GEO', 'SKU', 'OS', 'QC']);
+const PRODUCT_WORDS = new Set(['STARGO', 'WORK', 'WHATSAPP', 'AI', 'CRM', 'ERP', 'PI', 'SEO', 'GEO', 'SKU', 'OS', 'QC', 'CHATGPT', 'DEEPSEEK', 'GOOGLE', 'PERPLEXITY', 'LINKEDIN']);
 
 /* ------------------------------------------------------ tiny tag surgery -- */
 
@@ -645,8 +647,12 @@ export function render(frag, ctx) {
   if (K.options.length !== 9) {
     throw new Error(`cn-contact: expected copy.mjs CONTACT.options to hold V5 P07's nine interest labels, found ${K.options.length}`);
   }
-  const options = `<option value="">${escapeHtml(t(K.selectPlaceholder))}</option>`
-    + K.options.map((o, i) => `<option value="${i + 1}">${escapeHtml(t(o))}</option>`).join('');
+  if (!Array.isArray(K.heardOptions) || K.heardOptions.length < 5) {
+    throw new Error(`cn-contact: expected copy.mjs CONTACT.heardOptions for self-reported attribution`);
+  }
+  const makeOptions = (list) => `<option value="">${escapeHtml(t(K.selectPlaceholder))}</option>`
+    + list.map((o, i) => `<option value="${i + 1}">${escapeHtml(t(o))}</option>`).join('');
+  const optionSets = { options: makeOptions(K.options), heardOptions: makeOptions(K.heardOptions) };
 
   /* --------------------------------------------------------- the fields -- */
 
@@ -668,6 +674,9 @@ export function render(frag, ctx) {
         control = put(control, 'type', 'tel', where);
         control = control.replace(/\s*\/>$/, ' inputmode="tel" autocomplete="tel"/>');
       }
+      if (f.country) {
+        control = control.replace(/\s*\/>$/, ' autocomplete="country-name"/>');
+      }
       if (f.required) control = control.replace(/\s*\/>$/, ' required=""/>');
     } else if (f.unit === 'email') {
       if (!/\stype="email"/.test(control)) throw new Error(`cn-contact: ${where} was cloned from a unit that is not type="email": ${control.slice(0, 90)}`);
@@ -677,11 +686,13 @@ export function render(frag, ctx) {
       if (cls !== 'cn-form-input w-input') {
         throw new Error(`cn-contact: expected the donor's text unit to wear class="cn-form-input w-input", found "${cls}" — the select is derived from it`);
       }
+      const optsHtml = optionSets[f.optionsKey || 'options'];
+      if (!optsHtml) throw new Error(`cn-contact: unknown optionsKey ${f.optionsKey} for ${f.name}`);
       control = drop(control, 'maxlength', where);
       control = drop(control, 'placeholder', where);
       control = drop(control, 'type', where);
       control = put(control, 'class', 'cn-form-input is-select-input w-select', where);
-      control = `${control.replace(/^<input\b/, '<select').replace(/\s*\/>$/, '>')}${options}</select>`;
+      control = `${control.replace(/^<input\b/, '<select').replace(/\s*\/>$/, '>')}${optsHtml}</select>`;
     } else if (f.unit === 'area') {
       const cls = (control.match(/\sclass="([^"]*)"/) ?? [])[1];
       if (cls !== 'cn-form-input cn-is-text-area w-input') {
@@ -770,7 +781,7 @@ export function render(frag, ctx) {
     if (html.includes(attr)) throw new Error(`cn-contact: ${attr} survived — it names cinery's own Webflow project, not ours`);
   }
 
-  /* the ten names the Function reads */
+  /* the twelve names the Function reads */
   const labels = (html.match(/class="cn-form-label"/g) ?? []).length;
   if (labels !== FIELDS.length) throw new Error(`cn-contact: expected ${FIELDS.length} .form-label units, found ${labels}`);
   for (const f of FIELDS) {
@@ -787,18 +798,20 @@ export function render(frag, ctx) {
 
   /* the controls */
   const inputs = (html.match(/<input\b/g) ?? []).length;
-  if (inputs !== 11) throw new Error(`cn-contact: expected eleven <input> (eight fields, the honeypot, the hidden plan and the submit), found ${inputs}`);
+  if (inputs !== 12) throw new Error(`cn-contact: expected twelve <input> (nine fields, the honeypot, the hidden plan and the submit), found ${inputs}`);
   onceAttr('type', 'tel', 'the WhatsApp field opens a phone keypad (Z12)');
   onceAttr('name', 'plan', 'js/stargo-forms.js fills the plan a pricing button passed (Z11)');
-  for (const [open, close] of [['<select', '</select>'], ['<textarea', '</textarea>']]) {
+  for (const [open, close, expectedCount] of [['<select', '</select>', 2], ['<textarea', '</textarea>', 1]]) {
     const a = (html.match(new RegExp(open, 'g')) ?? []).length;
     const b = html.split(close).length - 1;
-    if (a !== 1 || b !== 1) throw new Error(`cn-contact: expected one ${open}…${close}, found ${a} open / ${b} close`);
+    if (a !== expectedCount || b !== expectedCount) throw new Error(`cn-contact: expected ${expectedCount} ${open}…${close}, found ${a} open / ${b} close`);
   }
+  const expectedOpts = (K.options.length + 1) + (K.heardOptions.length + 1);
   const opts = (html.match(/<option\b/g) ?? []).length;
-  if (opts !== K.options.length + 1) throw new Error(`cn-contact: expected ${K.options.length + 1} <option> (the placeholder and the nine interest labels), found ${opts}`);
-  if (!/<select[^>]*><option value="">/.test(html)) {
-    throw new Error('cn-contact: the placeholder is not the select\'s first option — js/stargo-forms.js skips index 0 and would send the placeholder as an answer');
+  if (opts !== expectedOpts) throw new Error(`cn-contact: expected ${expectedOpts} <option>, found ${opts}`);
+  const selectPlaceholders = (html.match(/<select[^>]*><option value="">/g) ?? []).length;
+  if (selectPlaceholders !== 2) {
+    throw new Error(`cn-contact: expected both selects to start with an empty-value placeholder option, found ${selectPlaceholders}`);
   }
   once(SPACER_LARGE, 'it is the gap between the optional drawer and the send button');
   if (html.indexOf(SPACER_LARGE) > html.indexOf('</form>')) throw new Error('cn-contact: the .spacer-large left the form');

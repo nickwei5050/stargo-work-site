@@ -811,7 +811,8 @@ PAGES['index.html'] = (lang) => {
     const copyright = '<div class="container-bottom bottom add-max-cnt">';
     const at = h.indexOf(dots + copyright);
     if (at === -1) throw new Error('index: the hero band between the four dots and the copyright row is not where it was');
-    h = h.slice(0, at + dots.length) + renderBlock('ro-gallery', lang) + h.slice(at + dots.length);
+    const promoteDesktop = `<script>(function(){if(!window.matchMedia||!window.matchMedia('(min-width:768px) and (min-height:621px)').matches)return;var imgs=document.querySelectorAll('.ro-gallery img.ro-home-header-img');for(var i=0;i<imgs.length;i++){imgs[i].removeAttribute('loading');if(i===0)imgs[i].setAttribute('fetchpriority','high');}})();</script>`;
+    h = h.slice(0, at + dots.length) + renderBlock('ro-gallery', lang) + promoteDesktop + h.slice(at + dots.length);
   }
   const monoLink = /<link href="css\/monof-template\.app\.shared\.[a-f0-9]+\.css" rel="stylesheet" type="text\/css"\/>/;
   /* offgrid's sheet carries the opening animation's block (see homeIntro below)

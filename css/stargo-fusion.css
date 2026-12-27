@@ -6609,17 +6609,23 @@ body.stargo-pricing-lx .cn-price-hero .cn-padding-top-header {
   }
 }
 @media screen and (min-width: 1320px) {
-  body.stargo-pricing-lx .rk-price-tiers .rk-rt-container-large,
-  body.stargo-pricing-lx .rk-price-compare .rk-rt-container-large,
-  body.stargo-pricing-lx .cn-price-card .cn-container-large {
+  body.stargo-pricing-lx .rk-price-tiers .rk-rt-container-xl,
+  body.stargo-pricing-lx .rk-price-compare .rk-rt-container-xl,
+  body.stargo-pricing-lx .cn-price-card .cn-container-large,
+  body.stargo-pricing-lx .sc-scope .sc-container,
+  body.stargo-pricing-lx footer.footer .container {
     max-width: 1120px;
     margin-left: auto;
     margin-right: auto;
   }
 }
 @media screen and (min-width: 992px) and (max-width: 1319px) {
-  body.stargo-pricing-lx .rk-price-tiers .rk-rt-padding-global {
-    padding-right: 9.5rem;
+  body.stargo-pricing-lx .rk-price-tiers .rk-rt-container-xl,
+  body.stargo-pricing-lx .rk-price-compare .rk-rt-container-xl,
+  body.stargo-pricing-lx .cn-price-card .cn-container-large,
+  body.stargo-pricing-lx .sc-scope .sc-container,
+  body.stargo-pricing-lx footer.footer .container {
+    padding-right: 10.5rem;
   }
 }
 

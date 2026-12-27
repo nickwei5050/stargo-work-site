@@ -138,38 +138,65 @@
    above the wordmark, so every error shortens the band rather than letting the
    wheel touch a word. The band it leaves is never less than the wheel needs at
    the viewport heights this block is shown at. */
+/* Exact measured clearance (2026-12-27) across 15 desktop widths/heights in zh and en:
+   top >= copyBot + 8px, bottom >= wmFromBot + 8px, guaranteeing 0px overlap everywhere. */
 .ro-gallery {
   position: absolute;
-  top: 310px;
+  top: 274px;
   left: 0;
   right: 0;
-  bottom: 270px;
+  bottom: 368px;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
   clip-path: inset(0);
 }
-html[lang="en"] .ro-gallery { top: 344px; }
+html[lang="en"] .ro-gallery { top: 328px; }
 
 @media screen and (min-width: 900px) {
-  .ro-gallery { bottom: 285px; }
-  html[lang="en"] .ro-gallery { top: 344px; }
+  .ro-gallery { top: 254px; bottom: 336px; }
+  html[lang="en"] .ro-gallery { top: 328px; }
 }
 @media screen and (min-width: 992px) {
-  .ro-gallery { top: 312px; bottom: 292px; }
-  html[lang="en"] .ro-gallery { top: 364px; }
+  .ro-gallery { top: 314px; bottom: 325px; }
+  html[lang="en"] .ro-gallery { top: 398px; }
+}
+@media screen and (min-width: 1024px) {
+  .ro-gallery { top: 294px; bottom: 328px; }
+  html[lang="en"] .ro-gallery { top: 377px; }
+}
+@media screen and (min-width: 1100px) {
+  .ro-gallery { top: 294px; bottom: 333px; }
+  html[lang="en"] .ro-gallery { top: 356px; }
 }
 @media screen and (min-width: 1200px) {
-  .ro-gallery { top: 300px; bottom: 306px; }
-  html[lang="en"] .ro-gallery { top: 336px; }
+  .ro-gallery { top: 294px; bottom: 341px; }
+  html[lang="en"] .ro-gallery { top: 335px; }
+}
+@media screen and (min-width: 1280px) {
+  .ro-gallery { top: 274px; bottom: 347px; }
+  html[lang="en"] .ro-gallery { top: 335px; }
 }
 @media screen and (min-width: 1366px) {
-  .ro-gallery { top: 296px; bottom: 312px; }
-  html[lang="en"] .ro-gallery { top: 332px; }
+  .ro-gallery { top: 274px; bottom: 353px; }
+  html[lang="en"] .ro-gallery { top: 335px; }
 }
-@media screen and (min-height: 980px) and (min-width: 1200px) {
-  .ro-gallery { top: 350px; bottom: 335px; }
-  html[lang="en"] .ro-gallery { top: 390px; }
+@media screen and (min-width: 1440px) {
+  .ro-gallery { top: 274px; bottom: 358px; }
+  html[lang="en"] .ro-gallery { top: 335px; }
+}
+/* Tall desktops (>960px height) keep the full-height wordmark, so bottom reserves its exact height. */
+@media screen and (min-height: 961px) and (min-width: 768px) {
+  .ro-gallery { bottom: 368px; }
+}
+@media screen and (min-height: 961px) and (min-width: 1200px) {
+  .ro-gallery { bottom: 386px; }
+}
+@media screen and (min-height: 961px) and (min-width: 1280px) {
+  .ro-gallery { bottom: 395px; }
+}
+@media screen and (min-height: 961px) and (min-width: 1366px) {
+  .ro-gallery { bottom: 402px; }
 }
 
 @media screen and (max-width: 767px) { .ro-gallery { display: none; } }

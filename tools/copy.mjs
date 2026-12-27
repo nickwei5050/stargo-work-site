@@ -1331,6 +1331,8 @@ export const CONTACT = {
   formLabel: B('(介绍一下你的公司)', '(Tell us about your company)'),
   fields: {
     name: B('姓名*', 'Name*'), email: B('邮箱*', 'Email*'), company: B('公司', 'Company'),
+    country: B('国家 / 地区', 'Country / Region'),
+    heardFrom: B('您是如何了解到 STARGO WORK 的？', 'How did you hear about STARGO WORK?'),
     category: B('希望 AI 先改善什么？', 'What would you like AI to improve first?'),
     message: B('你想让 AI 改善哪条流程？', 'What workflow do you want AI to improve?'),
     whatsapp: B('WhatsApp', 'WhatsApp'), industry: B('行业', 'Industry'), markets: B('目标市场', 'Target markets'), team: B('团队规模', 'Team size'), systems: B('现有系统', 'Current systems'),
@@ -1341,6 +1343,16 @@ export const CONTACT = {
     B('ERP、订单与履约', 'ERP, orders & fulfillment'), B('AI 作图与营销素材', 'AI images & marketing assets'),
     B('AI 视频', 'AI video'), B('数字员工与团队协作', 'AI workforce & teamwork'),
     B('企业知识与主动工作', 'Knowledge & proactive work'), B('老板驾驶舱与管理', 'Management & visibility'),
+  ],
+  heardOptions: [
+    B('ChatGPT / AI 助手推荐', 'ChatGPT / AI assistant'),
+    B('DeepSeek / 豆包等国内 AI 推荐', 'DeepSeek / Doubao / AI search'),
+    B('Google AI / Perplexity 等 AI 搜索', 'Google AI / Perplexity'),
+    B('Google / 百度搜索', 'Google / Baidu search'),
+    B('LinkedIn / 社交媒体 / 视频', 'LinkedIn / social media / video'),
+    B('朋友 / 同行 / 客户推荐', 'Friend / colleague / referral'),
+    B('行业展会 / 媒体文章', 'Trade show / industry article'),
+    B('其他', 'Other'),
   ],
   /* The message box's placeholder. Only a hint: js/stargo-forms.js names the
      field by its <label>, so the placeholder never reaches the submission. */
