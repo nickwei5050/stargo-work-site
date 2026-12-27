@@ -14,12 +14,34 @@
  */
 export const HSTS = 'max-age=31536000';
 
+/**
+ * Content-Security-Policy (2026-12-27): restricts script/style/media/connect/frame origins to this
+ * site plus the explicitly approved services (GA4 G-DCWXTW90X2, Chatwoot chat.stargogrowth.com,
+ * and Umami stats.stargogrowth.com once enabled), while blocking object embeds, foreign form
+ * actions, base-uri hijacking and cross-origin framing.
+ */
+export const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://chat.stargogrowth.com https://stats.stargogrowth.com",
+  "style-src 'self' 'unsafe-inline' https://chat.stargogrowth.com",
+  "img-src 'self' data: blob: https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://chat.stargogrowth.com",
+  "font-src 'self' data: https://chat.stargogrowth.com",
+  "media-src 'self' blob:",
+  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://chat.stargogrowth.com wss://chat.stargogrowth.com https://stats.stargogrowth.com",
+  "frame-src 'self' https://chat.stargogrowth.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join('; ');
+
 // Long cache for the hashed template assets, short for pages; the specific
 // rule clears the general one first, otherwise Pages appends both values.
 export const HEADERS = [
   '/*',
   '  Cache-Control: public, max-age=600',
   `  Strict-Transport-Security: ${HSTS}`,
+  `  Content-Security-Policy: ${CSP}`,
   '  X-Content-Type-Options: nosniff',
   '  Referrer-Policy: strict-origin-when-cross-origin',
   '  X-Frame-Options: SAMEORIGIN',

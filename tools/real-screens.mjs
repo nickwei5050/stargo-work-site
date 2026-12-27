@@ -101,7 +101,8 @@ export function realShot(id, lang, opts = {}) {
     const u = realAsset(opts.upright);
     source = `<source media="(orientation: portrait)" srcset="${srcset(u)}" sizes="${escapeHtml(opts.uprightSizes || opts.sizes)}" width="${u.width}" height="${u.height}"/>`;
   }
-  const img = `<img src="${a.src}" loading="${opts.loading || 'lazy'}" data-sizes="${escapeHtml(opts.sizes)}" class="sg-real-img"/>`;
+  const loadAttr = opts.loading === 'eager' ? '' : ` loading="${opts.loading || 'lazy'}"`;
+  const img = `<img src="${a.src}"${loadAttr} data-sizes="${escapeHtml(opts.sizes)}" class="sg-real-img"/>`;
   const tag = opts.tag === false ? '' : `<span class="sg-real-tag" aria-hidden="true"><b>${REAL_TAG[lang]}</b></span>`;
   return `<div class="sg-real${opts.cls ? ` ${opts.cls}` : ''}"${style ? ` style="${style}"` : ''} data-real="${id}"><picture>${source}${img}</picture>${tag}</div>`;
 }

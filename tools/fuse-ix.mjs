@@ -381,6 +381,72 @@ addIx3({ ix3Interactions: donorIx3, ix3Timelines: donorTl }, false);
   timelines.set(ID, JSON.stringify({ ...tl, actions: kept }));
 }
 
+/* CLS elimination (2026-12-27): three scroll-driven animations mutated layout
+   geometry (`height` / `width`) frame-by-frame during scrolling, producing
+   0.50–1.05 CLS on the homepage and capabilities page:
+   1. IX2 `a-230` & `a-245` collapsed every `.rounder-wrapper` divider's height
+      from 100px to 0px, shifting every section below it on every scroll step.
+      Dropping those two scroll bindings keeps the curved divider steady (0 CLS).
+   2. IX2 `rk-a-125` grew `.rk-rt-home-v1-testimonial-circle-wrapper` from 10vw
+      to 250vw via STYLE_SIZE (1.05 CLS on capabilities desktop). Converting its
+      keyframes to TRANSFORM_SCALE (0.04 -> 1.0) on a fixed 250vw box in
+      rk-testimonials.css keeps the identical circular wipe with 0 CLS.
+   3. IX3 `t-65716db5` grew `.absolute-photo` from 0vw×0vh to 100vw×100vh via
+      width/height (0.22 CLS on homepage desktop). Converting `ta-ceb85da3` and
+      `ta-31da2c7f` to scaleX/scaleY on a fixed 100vw×100vh box in
+      stargo-fusion.css keeps the identical reveal with 0 CLS. */
+{
+  let droppedRounder = 0;
+  for (const [eid, ev] of Object.entries(mergedPayload.events)) {
+    const alId = ev.action?.config?.actionListId;
+    if (alId === 'a-230' || alId === 'a-245') {
+      delete mergedPayload.events[eid];
+      droppedRounder++;
+    }
+  }
+  if (!droppedRounder) throw new Error('cls-fix: expected rounder-wrapper IX2 events targeting a-230 / a-245');
+
+  const circle = mergedPayload.actionLists['rk-a-125'];
+  if (!circle?.continuousParameterGroups?.length) throw new Error('cls-fix: rk-a-125 missing');
+  let scaled = 0;
+  for (const g of circle.continuousParameterGroups) {
+    for (const cg of g.continuousActionGroups ?? []) {
+      for (const item of cg.actionItems ?? []) {
+        if (item.actionTypeId !== 'STYLE_SIZE' || item.config?.target?.selector !== '.rk-rt-home-v1-testimonial-circle-wrapper') continue;
+        const s = Number(item.config.widthValue) / 250;
+        item.actionTypeId = 'TRANSFORM_SCALE';
+        item.config = {
+          delay: item.config.delay ?? 0,
+          easing: item.config.easing ?? '',
+          duration: item.config.duration ?? 500,
+          target: item.config.target,
+          xValue: s,
+          yValue: s,
+          locked: true,
+        };
+        scaled++;
+      }
+    }
+  }
+  if (scaled !== 6) throw new Error(`cls-fix: expected 6 STYLE_SIZE keyframes in rk-a-125, converted ${scaled}`);
+
+  const LOOP_TL = 't-65716db5';
+  if (!timelines.has(LOOP_TL)) throw new Error(`cls-fix: IX3 timeline ${LOOP_TL} missing`);
+  const tl = JSON.parse(timelines.get(LOOP_TL));
+  let loopFixed = 0;
+  for (const a of tl.actions ?? []) {
+    if (a.id === 'ta-ceb85da3') {
+      a.properties = { ...a.properties, 'wf:transform': { scaleX: [0, 0.3], scaleY: [0, 0.5] } };
+      loopFixed++;
+    } else if (a.id === 'ta-31da2c7f') {
+      a.properties = { ...a.properties, 'wf:transform': { scaleX: [0.3, 1], scaleY: [0.5, 1] } };
+      loopFixed++;
+    }
+  }
+  if (loopFixed !== 2) throw new Error(`cls-fix: expected 2 width/height actions in ${LOOP_TL}, converted ${loopFixed}`);
+  timelines.set(LOOP_TL, JSON.stringify(tl));
+}
+
 let out = monoSrc.slice(0, mono.ix2.argStart) + JSON.stringify(mergedPayload) + monoSrc.slice(mono.ix2.argEnd);
 const ix3 = readBundle(out).ix3;
 /* SplitText "words" splits on whitespace. Chinese has none, so a whole

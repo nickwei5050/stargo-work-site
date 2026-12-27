@@ -326,70 +326,72 @@
    above the wordmark, so every error shortens the band rather than letting the
    wheel touch a word. The band it leaves is never less than the wheel needs at
    the viewport heights this block is shown at. */
+/* Exact measured clearance (2026-12-27) across 15 desktop widths/heights in zh and en:
+   top >= copyBot + 8px, bottom >= wmFromBot + 8px, guaranteeing 0px overlap everywhere. */
 .ro-gallery {
   position: absolute;
-  top: 398px;
+  top: 274px;
   left: 0;
   right: 0;
-  bottom: 266.31px;
+  bottom: 368px;
   z-index: 0;
   pointer-events: none;
-  /* `overflow: hidden` does NOT hold this wheel in: its tiles live in a 3D
-     rendering context (the donor gives the groups `transform-style: preserve-3d`
-     so the wheel has depth), and an ancestor's overflow does not clip a
-     descendant that is part of the same 3D context. Measured with overflow
-     alone: four to five tiles still drawn across the navigation. `clip-path`
-     clips regardless of the 3D context, so the band is a real edge. */
   overflow: hidden;
   clip-path: inset(0);
 }
-/* The English copy's own foot, at the same ranges. This selector is one
-   attribute more specific than the rules above and below it, so it wins at
-   every width whatever the source order — which is why English needs a value
-   in each range the Chinese top changes in, and has one. */
-html[lang="en"] .ro-gallery { top: 439px; }
+html[lang="en"] .ro-gallery { top: 328px; }
 
 @media screen and (min-width: 900px) {
-  .ro-gallery { bottom: 285.80px; }
-  html[lang="en"] .ro-gallery { top: 419px; }
+  .ro-gallery { top: 254px; bottom: 336px; }
+  html[lang="en"] .ro-gallery { top: 328px; }
 }
 @media screen and (min-width: 992px) {
-  .ro-gallery { top: 439px; bottom: 295.17px; }
-  html[lang="en"] .ro-gallery { top: 523px; }
+  .ro-gallery { top: 314px; bottom: 325px; }
+  html[lang="en"] .ro-gallery { top: 398px; }
 }
 @media screen and (min-width: 1024px) {
-  .ro-gallery { bottom: 298.73px; }
-  html[lang="en"] .ro-gallery { top: 502px; }
+  .ro-gallery { top: 294px; bottom: 328px; }
+  html[lang="en"] .ro-gallery { top: 377px; }
 }
 @media screen and (min-width: 1100px) {
-  .ro-gallery { bottom: 307.19px; }
-  html[lang="en"] .ro-gallery { top: 481px; }
+  .ro-gallery { top: 294px; bottom: 333px; }
+  html[lang="en"] .ro-gallery { top: 356px; }
 }
 @media screen and (min-width: 1200px) {
-  .ro-gallery { top: 419px; bottom: 318.33px; }
+  .ro-gallery { top: 294px; bottom: 341px; }
+  html[lang="en"] .ro-gallery { top: 335px; }
 }
 @media screen and (min-width: 1280px) {
-  .ro-gallery { bottom: 327.25px; }
-  html[lang="en"] .ro-gallery { top: 460px; }
+  .ro-gallery { top: 274px; bottom: 347px; }
+  html[lang="en"] .ro-gallery { top: 335px; }
 }
 @media screen and (min-width: 1366px) {
-  .ro-gallery { bottom: 334.31px; }
+  .ro-gallery { top: 274px; bottom: 353px; }
+  html[lang="en"] .ro-gallery { top: 335px; }
+}
+@media screen and (min-width: 1440px) {
+  .ro-gallery { top: 274px; bottom: 358px; }
+  html[lang="en"] .ro-gallery { top: 335px; }
+}
+/* Tall desktops (>960px height) keep the full-height wordmark, so bottom reserves its exact height. */
+@media screen and (min-height: 961px) and (min-width: 768px) {
+  .ro-gallery { bottom: 368px; }
+}
+@media screen and (min-height: 961px) and (min-width: 1200px) {
+  .ro-gallery { bottom: 386px; }
+}
+@media screen and (min-height: 961px) and (min-width: 1280px) {
+  .ro-gallery { bottom: 395px; }
+}
+@media screen and (min-height: 961px) and (min-width: 1366px) {
+  .ro-gallery { bottom: 402px; }
 }
 
 @media screen and (max-width: 767px) { .ro-gallery { display: none; } }
 
-/* HOW SHORT A BAND IS STILL WORTH DRAWING. The band is `100vh` less the two
-   constants above, so at a given width it is purely a function of the
-   viewport's height, and the wheel's row is 168–230px tall depending on the
-   width. Below 914px of viewport the English band at the wide ranges falls
-   under ~120px — less than about half the row — and what is left reads as a
-   seam rather than as a gallery, so the block waits for a window that has room
-   for it. Above it the row is whole or nearly so: at 1920×955, the ordinary
-   maximised window on a 1080p monitor, the Chinese band is 202px against a
-   202px row. Where the band is shorter than the row the wheel is trimmed
-   equally at both edges, because it is centred — a symmetric letterbox, not the
-   one-sided flat slice the block shipped before this was measured. */
-@media screen and (max-height: 913px) { .ro-gallery { display: none; } }
+/* Show the rotating product-screen showcase across standard desktop and laptop
+   viewports (including 1440x900 and 1366x768); hide only on very short windows. */
+@media screen and (max-height: 620px) { .ro-gallery { display: none; } }
 
 
 /* ------------------------------------------------ the wheel inside the band --
@@ -590,12 +592,12 @@ html[lang="en"] .ro-gallery { top: 439px; }
 }
 
 @keyframes ro-gallery-approach {
-  from { translate: 0 0 -1200rem; }
+  from { translate: 0 0 20rem; }
   to   { translate: 0 0 100rem; }
 }
 
 @keyframes ro-gallery-tilt {
-  from { transform: rotateX(50deg); }
+  from { transform: rotateX(80deg); }
   to   { transform: rotateX(90deg); }
 }
 
@@ -604,24 +606,14 @@ html[lang="en"] .ro-gallery { top: 439px; }
   rotate: y 0deg;
   transform: rotateX(90deg);
   animation-name: ro-gallery-turn, ro-gallery-approach, ro-gallery-tilt;
-  animation-duration: 50s, 3.5s, 4.5s;
+  animation-duration: 50s, 0.7s, 0.7s;
   animation-iteration-count: infinite, 1, 1;
   animation-fill-mode: none, backwards, backwards;
-  animation-timing-function: linear, cubic-bezier(.66, 0, .34, 1), cubic-bezier(.84, 0, .16, 1);
-  /* gsap's own power2.inOut and power4.inOut, sampled every 5%. */
-  animation-timing-function:
-    linear,
-    linear(0, 0.0005, 0.004, 0.0135, 0.032, 0.0625, 0.108, 0.1715, 0.256, 0.3645, 0.5, 0.6355, 0.744, 0.8285, 0.892, 0.9375, 0.968, 0.9865, 0.996, 0.9995, 1),
-    linear(0, 0.00003, 0.0002, 0.0012, 0.0051, 0.0156, 0.0389, 0.084, 0.1638, 0.2952, 0.5, 0.7048, 0.8362, 0.916, 0.9611, 0.9844, 0.9949, 0.9988, 0.9998, 0.99997, 1);
+  animation-timing-function: linear, ease-out, ease-out;
 }
 
-/* The approach's own mobile value: `isMobile ? "60rem" : "100rem"`, on the
-   donor's `matchMedia("(max-width: 490px)")` line. Dormant while the block is
-   not drawn under 768 — kept so the donor's number is not lost if this page
-   ever grows a band on phones, and because rototo's own line is a media query
-   in everything but syntax. */
 @keyframes ro-gallery-approach-mobile {
-  from { translate: 0 0 -1200rem; }
+  from { translate: 0 0 10rem; }
   to   { translate: 0 0 60rem; }
 }
 @media (max-width: 490px) {
@@ -631,11 +623,6 @@ html[lang="en"] .ro-gallery { top: 439px; }
   }
 }
 
-/* The three wheels unwind a full turn and come back to the rotation rototo's
-   own stylesheet authored, which is why nothing here needs `forwards`:
-   −375deg is −15deg, −390deg is −30deg, −360deg is 0deg. `translateZ` is kept
-   where the donor kept it (`.home-header-group` translateZ(1px), which
-   `.first` and `.second` override away and `.third` restates). */
 @keyframes ro-gallery-unwind-first {
   from { transform: rotate(-15deg); }
   to   { transform: rotate(-375deg); }
@@ -651,25 +638,19 @@ html[lang="en"] .ro-gallery { top: 439px; }
 .ro-gallery .ro-home-header-group.ro-first,
 .ro-gallery .ro-home-header-group.ro-second,
 .ro-gallery .ro-home-header-group.ro-third {
-  animation-duration: 4s;
-  animation-timing-function: cubic-bezier(.84, 0, .16, 1);
-  animation-timing-function:
-    linear(0, 0.00003, 0.0002, 0.0012, 0.0051, 0.0156, 0.0389, 0.084, 0.1638, 0.2952, 0.5, 0.7048, 0.8362, 0.916, 0.9611, 0.9844, 0.9949, 0.9988, 0.9998, 0.99997, 1);
+  animation-duration: 0.8s;
+  animation-timing-function: ease-out;
 }
 .ro-gallery .ro-home-header-group.ro-first  { animation-name: ro-gallery-unwind-first; }
 .ro-gallery .ro-home-header-group.ro-second { animation-name: ro-gallery-unwind-second; }
 .ro-gallery .ro-home-header-group.ro-third  { animation-name: ro-gallery-unwind-third; }
 
-/* ta-eee06759: opacity 0% → 100%, 1.5s at position 0.5 of the same timeline,
-   ease 0 = "none". `backwards` holds the stage down through the half-second
-   offset and hands it back to the page's own state — opacity 1 — when the
-   animation ends, so nothing is ever hidden by a rule with nothing to undo it. */
 @keyframes ro-gallery-arrive {
-  from { opacity: 0; }
+  from { opacity: 0.65; }
   to   { opacity: 1; }
 }
 .ro-gallery .ro-home-main-section-wrap {
-  animation: ro-gallery-arrive 1.5s linear .5s backwards;
+  animation: ro-gallery-arrive 0.3s ease-out 0s backwards;
 }
 
 

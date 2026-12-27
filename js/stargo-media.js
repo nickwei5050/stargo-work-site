@@ -6,11 +6,30 @@
   if (!video) return;
   var button = document.querySelector('[aria-controls="' + video.id + '"]');
   var section = video.closest('.video-section');
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var phone = window.matchMedia ? window.matchMedia('(max-width: 767px)') : { matches: false };
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
   var visible = false;
   var userChoice = null;
   var failed = false;
+  var hydrated = false;
   video.muted = true;
+
+  function hydrate() {
+    if (hydrated) return;
+    hydrated = true;
+    if (video.getAttribute('data-poster') && !video.getAttribute('poster')) {
+      video.setAttribute('poster', video.getAttribute('data-poster'));
+      video.removeAttribute('data-poster');
+    }
+    var sources = video.querySelectorAll('source[data-src]');
+    if (!sources.length) return;
+    for (var i = 0; i < sources.length; i++) {
+      sources[i].setAttribute('src', sources[i].getAttribute('data-src'));
+      sources[i].removeAttribute('data-src');
+    }
+    video.load();
+  }
 
   function label() {
     if (!button) return;
@@ -25,8 +44,10 @@
     button.setAttribute('aria-pressed', String(playing));
   }
   function sync() {
-    var wanted = userChoice === null ? !reduced.matches : userChoice;
+    var autoOk = !reduced.matches && !phone.matches && !saveData;
+    var wanted = userChoice === null ? autoOk : userChoice;
     if (!failed && visible && !document.hidden && wanted) {
+      hydrate();
       var pending = video.play();
       if (pending) pending.catch(label); // Autoplay restrictions are not a fake success.
     } else video.pause();
@@ -48,7 +69,8 @@
     sync();
   });
   document.addEventListener('visibilitychange', sync);
-  reduced.addEventListener('change', function () { userChoice = null; sync(); });
+  if (reduced.addEventListener) reduced.addEventListener('change', function () { userChoice = null; sync(); });
+  if (phone.addEventListener) phone.addEventListener('change', function () { if (userChoice === null) sync(); });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;

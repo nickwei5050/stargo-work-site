@@ -73,24 +73,17 @@ export function render(frag, ctx) {
   /* ---- headline: lead, italic accent, tail — the span keeps its classes ---- */
   const H1 = /(<h1[^>]*>)([\s\S]*?)(<span class="rk-rt-italic-text rk-rt-change">)([\s\S]*?)(<\/span>)([\s\S]*?)(<\/h1>)/;
   if (!H1.test(html)) throw new Error('rk-hero: the h1 with its italic span is not in the fragment');
-  /* Three phrases, each kept whole. At the donor's h1 size the Chinese line
-     wraps wherever it likes: between "/one" and "system", or one character
-     into "的一套系统", leaving "统" alone on a line. Nothing here is a rule:
-     a non-breaking space holds the accent together, and a word joiner
-     (U+2060) between the characters of a Chinese phrase — the CJK equivalent,
-     since Chinese breaks between any two characters — holds the lead and the
-     tail together. A phrase with spaces (the English lead and tail) is left to
-     wrap at its spaces as the donor's does.
-     A Chinese phrase longer than a line — 到把企业工作连接起来 is ten
-     characters, and the h1 holds eight at 1440 and six on a phone — would
-     overflow if held whole, so the copy marks its one permitted break with a
-     zero-width space (U+200B): each part is joined, and the ZWSP between them
-     stays a bare break opportunity (a joiner beside it would cancel it). */
-  const ZWSP = '\u200b';
-  const whole = (s) => (/\s/.test(s) ? s : s.split(ZWSP).map((part) => [...part].join('\u2060')).join(ZWSP));
+  /* Three phrases, each kept whole without zero-width characters (U+2060/U+200B),
+     which pollute headings for search/AI crawlers and copy-paste. Each Chinese
+     phrase segment sits in a nowrap `.zh-keep` span separated by `<wbr>` where
+     the copy marks a break with `|`. English phrases wrap at spaces as usual. */
+  const whole = (s) => {
+    if (/\s/.test(s)) return escapeHtml(s);
+    return s.split('|').map((part) => `<span class="zh-keep">${escapeHtml(part)}</span>`).join('<wbr>');
+  };
   const accent = escapeHtml(t(S.heroAccent)).replace(/ /g, '&nbsp;');
   html = html.replace(H1, (m, o, lead, so, _accent, sc, tail, c) =>
-    `${o}${escapeHtml(whole(t(S.heroLead)))} ${so}${accent}${sc} ${escapeHtml(whole(t(S.heroTail)))}${c}`);
+    `${o}${whole(t(S.heroLead))} ${so}${accent}${sc} ${whole(t(S.heroTail))}${c}`);
 
   /* ---- paragraph: the one <p> in the block ---- */
   if ((html.match(/<p[\s>]/g) ?? []).length !== 1) throw new Error('rk-hero: expected exactly one paragraph');
@@ -111,10 +104,20 @@ export function render(frag, ctx) {
   if (alts.length !== 6) throw new Error(`rk-hero: expected six card alts, found ${alts.length}`);
   /* A card that now shows a product screen is described, not decorative: it
      takes a non-empty alt, which tools/editorial-images.mjs replaces with the
-     screen's registered sentence. */
-  html = html.replace(/<img\b[^>]*>/g, (tag) => (/src="assets\/stargo-product\//.test(tag)
-    ? tag.replace(/alt="hero-banner-3d-rotation-image-[a-z]+"/, `alt="${PRODUCT_CAPTION[lang]}"`)
-    : tag));
+     screen's registered sentence. Cards sit in the hero above the fold on desktop,
+     so omit loading="lazy" and elevate the primary hero screen with fetchpriority="high". */
+  let primarySeen = false;
+  html = html.replace(/<img\b[^>]*>/g, (tag) => {
+    let out = tag.replace(/\sloading="lazy"/, '');
+    if (/src="assets\/stargo-product\//.test(out)) {
+      out = out.replace(/alt="hero-banner-3d-rotation-image-[a-z]+"/, `alt="${PRODUCT_CAPTION[lang]}"`);
+      if (!primarySeen) {
+        primarySeen = true;
+        out = out.replace('<img ', '<img fetchpriority="high" ');
+      }
+    }
+    return out;
+  });
   if ((html.match(/src="assets\/stargo-product\//g) ?? []).length !== 5) throw new Error('rk-hero: expected five cards to show product screens');
   html = html.replace(/alt="hero-banner-3d-rotation-image-[a-z]+"/g, 'alt=""');
 

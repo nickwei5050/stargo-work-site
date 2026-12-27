@@ -32,7 +32,7 @@
 
   var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
   var saveData = !!(navigator.connection && navigator.connection.saveData);
-  var still = function () { return saveData || mq('(prefers-reduced-motion: reduce)'); };
+  var still = function () { return saveData || mq('(prefers-reduced-motion: reduce)') || mq('(max-width: 767px)'); };
   var t = function (k) { return root.getAttribute('data-t-' + k) || ''; };
   var hasIO = 'IntersectionObserver' in window;
   var loaded = false;

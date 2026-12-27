@@ -430,18 +430,27 @@ const BEFORE_OPEN = '<p class="stargo-form-before">';
  *             page already sends, so the two forms look alike in the export.
  *   unit      which donor unit the field is cloned from.
  */
-const FIELDS = [
+const CORE_FIELDS = [
   { name: 'name', copy: 'name', dataName: 'Name', unit: 'text', required: true },
   { name: 'Email', copy: 'email', dataName: 'Email', unit: 'email' },
   { name: 'Subject', copy: 'company', dataName: 'Subject', unit: 'text' },
   { name: 'whatsapp', copy: 'whatsapp', dataName: 'whatsapp', unit: 'text', tel: true },
+  { name: 'field-2', copy: 'message', dataName: 'Field 2', unit: 'area' },
+];
+const OPTIONAL_FIELDS = [
+  { name: 'country', copy: 'country', dataName: 'country', unit: 'text', country: true },
+  { name: 'heard_from', copy: 'heardFrom', dataName: 'heard_from', unit: 'select', optionsKey: 'heardOptions' },
+  { name: 'field', copy: 'category', dataName: 'Field', unit: 'select', optionsKey: 'options' },
   { name: 'industry', copy: 'industry', dataName: 'industry', unit: 'text' },
   { name: 'markets', copy: 'markets', dataName: 'markets', unit: 'text' },
   { name: 'team', copy: 'team', dataName: 'team', unit: 'text' },
   { name: 'systems', copy: 'systems', dataName: 'systems', unit: 'text' },
-  { name: 'field', copy: 'category', dataName: 'Field', unit: 'select' },
-  { name: 'field-2', copy: 'message', dataName: 'Field 2', unit: 'area' },
 ];
+const FIELDS = [...CORE_FIELDS, ...OPTIONAL_FIELDS];
+const OPTIONAL_SUMMARY = {
+  zh: '补充国家、了解渠道、行业与现有系统（选填）',
+  en: 'Add country, how you heard of us, industry & systems (optional)',
+};
 
 /** Everything the narrower cut must no longer contain. */
 const DROPPED = [
@@ -461,7 +470,7 @@ const DROPPED = [
  * cn-service ends on cannot be used verbatim here; the check below names what
  * survived instead of only saying that something did.
  */
-const PRODUCT_WORDS = new Set(['STARGO', 'WORK', 'WHATSAPP', 'AI', 'CRM', 'ERP', 'PI', 'SEO', 'GEO', 'SKU', 'OS', 'QC']);
+const PRODUCT_WORDS = new Set(['STARGO', 'WORK', 'WHATSAPP', 'AI', 'CRM', 'ERP', 'PI', 'SEO', 'GEO', 'SKU', 'OS', 'QC', 'CHATGPT', 'DEEPSEEK', 'GOOGLE', 'PERPLEXITY', 'LINKEDIN']);
 
 /* ------------------------------------------------------ tiny tag surgery -- */
 
@@ -638,12 +647,16 @@ export function render(frag, ctx) {
   if (K.options.length !== 9) {
     throw new Error(`cn-contact: expected copy.mjs CONTACT.options to hold V5 P07's nine interest labels, found ${K.options.length}`);
   }
-  const options = `<option value="">${escapeHtml(t(K.selectPlaceholder))}</option>`
-    + K.options.map((o, i) => `<option value="${i + 1}">${escapeHtml(t(o))}</option>`).join('');
+  if (!Array.isArray(K.heardOptions) || K.heardOptions.length < 5) {
+    throw new Error(`cn-contact: expected copy.mjs CONTACT.heardOptions for self-reported attribution`);
+  }
+  const makeOptions = (list) => `<option value="">${escapeHtml(t(K.selectPlaceholder))}</option>`
+    + list.map((o, i) => `<option value="${i + 1}">${escapeHtml(t(o))}</option>`).join('');
+  const optionSets = { options: makeOptions(K.options), heardOptions: makeOptions(K.heardOptions) };
 
   /* --------------------------------------------------------- the fields -- */
 
-  const built = FIELDS.map((f) => {
+  const buildField = (f) => {
     let { label, control } = splitUnit(BASE[f.unit], f.name);
     const where = `the ${f.name} field`;
 
@@ -655,27 +668,17 @@ export function render(frag, ctx) {
     control = put(control, 'data-name', f.dataName, where);
 
     if (f.unit === 'text') {
-      /* The donor's plain text input, and nothing about it changes but its
-         identity. `required` is not added: only Email is required on this site,
-         and js/stargo-forms.js calls form.checkValidity() — a `required` on an
-         optional field would block the submit with no message of its own. */
       if (!/\stype="text"/.test(control)) throw new Error(`cn-contact: ${where} was cloned from a unit that is not type="text": ${control.slice(0, 90)}`);
       if (/\srequired=/.test(control)) throw new Error(`cn-contact: ${where} was cloned from a required unit; only Email is required here`);
-      /* Z12 (form lane). The phone number: a telephone keypad on phones and
-         the browser's own saved number. The Function keys it on `name`, so
-         the type changes nothing about what is sent. */
       if (f.tel) {
         control = put(control, 'type', 'tel', where);
         control = control.replace(/\s*\/>$/, ' inputmode="tel" autocomplete="tel"/>');
       }
-      /* Z12. 姓名* carries a star, so it says it is required: js/stargo-forms.js
-         checks it by hand BEFORE form.checkValidity(), so `required` adds the
-         native semantics (and aria-required) without a second, unworded block. */
+      if (f.country) {
+        control = control.replace(/\s*\/>$/, ' autocomplete="country-name"/>');
+      }
       if (f.required) control = control.replace(/\s*\/>$/, ' required=""/>');
     } else if (f.unit === 'email') {
-      /* Kept exactly as cinery drew it. `type="email"` is what
-         js/stargo-forms.js finds the address by and what makes the client send
-         this field under the key the Function matches on. */
       if (!/\stype="email"/.test(control)) throw new Error(`cn-contact: ${where} was cloned from a unit that is not type="email": ${control.slice(0, 90)}`);
       if (!/\srequired="/.test(control)) throw new Error(`cn-contact: ${where} lost the donor's required=`);
     } else if (f.unit === 'select') {
@@ -683,11 +686,13 @@ export function render(frag, ctx) {
       if (cls !== 'cn-form-input w-input') {
         throw new Error(`cn-contact: expected the donor's text unit to wear class="cn-form-input w-input", found "${cls}" — the select is derived from it`);
       }
+      const optsHtml = optionSets[f.optionsKey || 'options'];
+      if (!optsHtml) throw new Error(`cn-contact: unknown optionsKey ${f.optionsKey} for ${f.name}`);
       control = drop(control, 'maxlength', where);
       control = drop(control, 'placeholder', where);
       control = drop(control, 'type', where);
       control = put(control, 'class', 'cn-form-input is-select-input w-select', where);
-      control = `${control.replace(/^<input\b/, '<select').replace(/\s*\/>$/, '>')}${options}</select>`;
+      control = `${control.replace(/^<input\b/, '<select').replace(/\s*\/>$/, '>')}${optsHtml}</select>`;
     } else if (f.unit === 'area') {
       const cls = (control.match(/\sclass="([^"]*)"/) ?? [])[1];
       if (cls !== 'cn-form-input cn-is-text-area w-input') {
@@ -695,30 +700,21 @@ export function render(frag, ctx) {
       }
       control = drop(control, 'required', where);
       control = drop(control, 'type', where);
-      /* 5000 is functions/api/contact.js's own ceiling and this site's own
-         number for this field; the donor's 256 would truncate a paragraph. */
       control = put(control, 'maxlength', '5000', where);
-      /* V5 P07's example of what to write. The donor ships `placeholder=""`,
-         so this fills an attribute that is already there. It is a hint only:
-         js/stargo-forms.js names a field by its <label> and reads `.value`,
-         so the placeholder never reaches the submission. cinery colours
-         placeholders #222, which is unreadable on this field — see the V6 G
-         rule in css/stargo-fusion.css. */
       control = put(control, 'placeholder', escapeHtml(t(K.messageHint)), where);
       control = `${control.replace(/^<input\b/, '<textarea').replace(/\s*\/>$/, '>')}</textarea>`;
     } else {
       throw new Error(`cn-contact: ${where} asks for unit shape "${f.unit}", which this block does not draw`);
     }
     return label + control;
-  });
+  };
+
+  const builtCore = CORE_FIELDS.map(buildField);
+  const builtOptional = OPTIONAL_FIELDS.map(buildField);
+  const optionalDrawer = `<details class="cn-contact-optional"><summary class="cn-contact-optional-summary">${escapeHtml(OPTIONAL_SUMMARY[lang])}</summary><div class="cn-contact-optional-body">${builtOptional.join(SPACER_SMALL)}</div></details>`;
 
   /* ----------------------------------------------------- the form's tag -- */
 
-  /* The donor's own <form>, rewritten where it has to be and nowhere else:
-     where it posts, and the two Webflow ids that name cinery's project (see
-     the header — leaving them in is a data leak waiting for a bad deploy).
-     `data-stargo-form` is NOT written here; tools/chrome.mjs stamps it onto
-     every form on every page, and writing it twice is invalid markup. */
   const openAt = head.indexOf('<form ');
   const openEnd = head.indexOf('>', openAt) + 1;
   if (openAt < 0 || openEnd <= openAt) throw new Error('cn-contact: the cut has no <form …> tag to wire up');
@@ -730,60 +726,34 @@ export function render(frag, ctx) {
   tag = drop(tag, 'data-wf-page-id', 'the donor form');
   tag = drop(tag, 'data-wf-element-id', 'the donor form');
 
-  /* Z11 (form lane): the plan a pricing button sent the visitor from
-     (?plan=<key>, keys from rk-price-tiers.mjs's planKey). Empty and hidden;
-     js/stargo-forms.js fills it from the URL only when the key is one listed in
-     data-stargo-plans, and sends it with the submission under this label. Not
-     drawn on the page — the label reaches only the inbox and the e-mail
-     fallback's body. */
   const plans = C.PRICING.panes.flat().filter((p) => p.unit !== 'demo');
   const planMap = Object.fromEntries(plans.map((p) => [planKey(p), t(p.name)]));
   if (Object.keys(planMap).length !== plans.length) throw new Error('cn-contact: two plans share a ?plan= key');
   const PLAN = `<input type="hidden" name="plan" id="stargo-plan" value="" data-stargo-label="${lang === 'zh' ? '咨询方案' : 'Plan'}" data-stargo-plans="${escapeHtml(JSON.stringify(planMap))}"/>`;
 
-  html = head.slice(0, openAt) + tag + HONEYPOT + PLAN + built.join(SPACER_SMALL) + tail;
+  html = head.slice(0, openAt) + tag + HONEYPOT + PLAN + builtCore.join(SPACER_SMALL) + optionalDrawer + tail;
 
   /* ------------------------------------------- the submit, and the note -- */
 
   html = html.replace(`value="${DONOR_SUBMIT}"`, `value="${escapeHtml(t(K.submit))}"`);
-  /* The status line first, so js/stargo-forms.js's messages land right under
-     the button; then V5 P07's before-submission sentence. tools/chrome.mjs
-     appends the consent line after both, so the two sentences of small print
-     read together. */
   html = html.replace('</form>', `${NOTE}${BEFORE_OPEN}${escapeHtml(t(K.beforeSubmit))}</p></form>`);
 
   /* --------------------------------------------------- the two notices -- */
 
-  /* Not setText: each notice is a `<div class="form-message-…"><div>…</div></div>`
-     and setText's regex closes on the first `</div>` it meets, which is the
-     inner one — it would eat the inner element and leave its close tag behind.
-     The sentences are unique in the cut (asserted above), so replacing the text
-     itself changes the words and touches no tag, no class and no attribute. */
   html = html.split(DONOR_SUCCESS).join(escapeHtml(t(chrome(C, DONOR_SUCCESS))));
   html = html.split(DONOR_FAIL).join(escapeHtml(t(chrome(C, DONOR_FAIL))));
 
   /* ================= did every load-bearing hook actually land? ========== */
 
-  /* Counted against the markup that is about to be returned, not against
-     intentions. Each message says what was expected and what was found, because
-     a form that looks right and silently stops submitting is the failure this
-     whole block is written around. */
-
   const once = (needle, why) => {
     const n = html.split(needle).length - 1;
     if (n !== 1) throw new Error(`cn-contact: expected ${needle} exactly once, found ${n} — ${why}`);
   };
-  /* An attribute, counted with its leading space, so `name="Subject"` is not
-     also found inside `data-name="Subject"` — six of the ten fields carry the
-     same word in both, and a plain substring count says two every time. */
   const onceAttr = (k, v, why) => {
     const n = (html.match(new RegExp(`\\s${k}="${v.replace(/[-[\]{}()*+?.,\\^$|#]/g, '\\$&')}"`, 'g')) ?? []).length;
     if (n !== 1) throw new Error(`cn-contact: expected ${k}="${v}" exactly once, found ${n} — ${why}`);
   };
 
-  /* ONE root element, and it is the card — this is what makes the block a
-     drop-in for `div.form-amin > div.margin-40 > div.w-form`. Walked rather
-     than pattern-matched: the first <div must close on the last character. */
   if (!html.startsWith(CARD_OPEN)) throw new Error(`cn-contact: the block must open on ${CARD_OPEN}, found ${html.slice(0, 90)}`);
   {
     let depth = 0;
@@ -796,7 +766,6 @@ export function render(frag, ctx) {
       throw new Error(`cn-contact: the block must be one root element; its first <div closes at ${closedAt} of ${html.length}`);
     }
   }
-  /* Everything plan B2 drops, proved gone in the rendered block. */
   for (const [needle, what] of DROPPED) {
     if (html.includes(needle)) throw new Error(`cn-contact: ${needle} survived (${what}) — this block must be the card alone`);
   }
@@ -812,7 +781,7 @@ export function render(frag, ctx) {
     if (html.includes(attr)) throw new Error(`cn-contact: ${attr} survived — it names cinery's own Webflow project, not ours`);
   }
 
-  /* the ten names the Function reads */
+  /* the twelve names the Function reads */
   const labels = (html.match(/class="cn-form-label"/g) ?? []).length;
   if (labels !== FIELDS.length) throw new Error(`cn-contact: expected ${FIELDS.length} .form-label units, found ${labels}`);
   for (const f of FIELDS) {
@@ -822,8 +791,6 @@ export function render(frag, ctx) {
     }
     onceAttr('id', f.name, 'the label above it is bound to the control by this id');
   }
-  /* Exactly one field may resolve to each of the Function's two required keys,
-     or it answers 422 and nothing is ever sent. */
   const emails = (html.match(/\stype="email"/g) ?? []).length;
   if (emails !== 1) throw new Error(`cn-contact: expected exactly one type="email" control, found ${emails} — functions/api/contact.js rejects a submission with any other number`);
   const names = (html.match(/\sname="[Nn]ame"/g) ?? []).length;
@@ -831,24 +798,27 @@ export function render(frag, ctx) {
 
   /* the controls */
   const inputs = (html.match(/<input\b/g) ?? []).length;
-  if (inputs !== 11) throw new Error(`cn-contact: expected eleven <input> (eight fields, the honeypot, the hidden plan and the submit), found ${inputs}`);
+  if (inputs !== 12) throw new Error(`cn-contact: expected twelve <input> (nine fields, the honeypot, the hidden plan and the submit), found ${inputs}`);
   onceAttr('type', 'tel', 'the WhatsApp field opens a phone keypad (Z12)');
   onceAttr('name', 'plan', 'js/stargo-forms.js fills the plan a pricing button passed (Z11)');
-  for (const [open, close] of [['<select', '</select>'], ['<textarea', '</textarea>']]) {
+  for (const [open, close, expectedCount] of [['<select', '</select>', 2], ['<textarea', '</textarea>', 1]]) {
     const a = (html.match(new RegExp(open, 'g')) ?? []).length;
     const b = html.split(close).length - 1;
-    if (a !== 1 || b !== 1) throw new Error(`cn-contact: expected one ${open}…${close}, found ${a} open / ${b} close`);
+    if (a !== expectedCount || b !== expectedCount) throw new Error(`cn-contact: expected ${expectedCount} ${open}…${close}, found ${a} open / ${b} close`);
   }
+  const expectedOpts = (K.options.length + 1) + (K.heardOptions.length + 1);
   const opts = (html.match(/<option\b/g) ?? []).length;
-  if (opts !== K.options.length + 1) throw new Error(`cn-contact: expected ${K.options.length + 1} <option> (the placeholder and the nine interest labels), found ${opts}`);
-  if (!/<select[^>]*><option value="">/.test(html)) {
-    throw new Error('cn-contact: the placeholder is not the select\'s first option — js/stargo-forms.js skips index 0 and would send the placeholder as an answer');
+  if (opts !== expectedOpts) throw new Error(`cn-contact: expected ${expectedOpts} <option>, found ${opts}`);
+  const selectPlaceholders = (html.match(/<select[^>]*><option value="">/g) ?? []).length;
+  if (selectPlaceholders !== 2) {
+    throw new Error(`cn-contact: expected both selects to start with an empty-value placeholder option, found ${selectPlaceholders}`);
   }
-  /* The one donor spacer this block keeps, still doing its job. */
-  once(SPACER_LARGE, 'it is the gap between the message field and the send button');
+  once(SPACER_LARGE, 'it is the gap between the optional drawer and the send button');
   if (html.indexOf(SPACER_LARGE) > html.indexOf('</form>')) throw new Error('cn-contact: the .spacer-large left the form');
+  const expectedSmalls = (CORE_FIELDS.length - 1) + (OPTIONAL_FIELDS.length - 1);
   const smalls = html.split(SPACER_SMALL).length - 1;
-  if (smalls !== FIELDS.length - 1) throw new Error(`cn-contact: expected ${FIELDS.length - 1} ${SPACER_SMALL} between ${FIELDS.length} fields, found ${smalls}`);
+  if (smalls !== expectedSmalls) throw new Error(`cn-contact: expected ${expectedSmalls} ${SPACER_SMALL}, found ${smalls}`);
+  once('<details class="cn-contact-optional">', 'the optional fields sit in a collapsible drawer');
   onceAttr('type', 'submit', 'js/stargo-forms.js disables [type=submit] while a request is in flight');
   onceAttr('name', 'website', 'js/stargo-forms.js and functions/api/contact.js both read the honeypot');
   once('class="stargo-hp"', 'the honeypot must stay off-screen, not merely be present');
@@ -857,7 +827,6 @@ export function render(frag, ctx) {
   if (html.indexOf(BEFORE_OPEN) < html.indexOf(NOTE) || html.indexOf(BEFORE_OPEN) > html.indexOf('</form>')) {
     throw new Error('cn-contact: the demo-request note must follow the status line and stay inside the form');
   }
-  /* The one placeholder this block fills, on the one field it belongs to. */
   const hinted = [...html.matchAll(/<(input|textarea)\b[^>]*\splaceholder="([^"]+)"/g)];
   if (hinted.length !== 1 || hinted[0][1] !== 'textarea') {
     throw new Error(`cn-contact: expected exactly one filled placeholder, on the message box — found ${hinted.map((m) => m[1]).join(', ') || 'none'}`);

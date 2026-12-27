@@ -87,6 +87,22 @@ try {
     if (rules.some(r => r.clear.includes(name))) errors.push('a later rule clears Strict-Transport-Security');
     results.push({ name:'Strict-Transport-Security on every page',pass:errors.length===0,errors }); console.log(errors.length?'FAIL':'PASS','Strict-Transport-Security on every page',errors.join('; '));
   }
+  { /* Content-Security-Policy (2026-12-27): present on /* and never cleared. */
+    const rules = headerRules(HEADERS), name = 'content-security-policy';
+    const set = rules.filter(r => name in r.set);
+    const errors = [];
+    if (set.length !== 1 || set[0].path !== '/*' || !/default-src\s+'self'/.test(set[0].set[name]) || !/object-src\s+'none'/.test(set[0].set[name])) errors.push('Content-Security-Policy missing or malformed on /*');
+    if (rules.some(r => r.clear.includes(name))) errors.push('a later rule clears Content-Security-Policy');
+    results.push({ name:'Content-Security-Policy on every page',pass:errors.length===0,errors }); console.log(errors.length?'FAIL':'PASS','Content-Security-Policy on every page',errors.join('; '));
+  }
+  { /* Zero-width characters (2026-12-27): published HTML must contain none (U+200B..200D, U+2060, U+FEFF). */
+    const zw = [];
+    for (const f of files) {
+      const m = readFileSync(f, 'utf8').match(/[\u200B-\u200D\u2060\uFEFF]/g);
+      if (m) zw.push(`${f}: ${m.length}`);
+    }
+    results.push({ name:'no zero-width characters in published HTML',pass:zw.length===0,errors:zw }); console.log(zw.length?'FAIL':'PASS','no zero-width characters in published HTML',zw.join('; '));
+  }
   /* The homepage theatre: the brand film in the centre and, round it, six slots with the system's own
      screens (tools/real-theatre.mjs; tools/replaceables.mjs HERO.real records which crop each cell
      shows, in the ring's DOM order). Not the photographs W01–W06 of 2026-10-23 and earlier, and not

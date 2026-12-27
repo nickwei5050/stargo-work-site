@@ -45,9 +45,9 @@ export const CAP_REAL_SIZES = {
 };
 
 /** One CAP_REAL entry ({ id, upright?, pos?, uprightPos? }) as a slot. */
-export function realSlot(shot, lang, cls, sizes) {
+export function realSlot(shot, lang, cls, sizes, loading) {
   if (!shot?.id) throw new Error('real-capabilities: a slot needs a crop id');
-  return realShot(shot.id, lang, { upright: shot.upright, pos: shot.pos, uprightPos: shot.uprightPos, sizes, cls });
+  return realShot(shot.id, lang, { upright: shot.upright, pos: shot.pos, uprightPos: shot.uprightPos, sizes, cls, loading });
 }
 
 /** A template <img …> → a real-screen slot that carries the same classes (plus `extra`) and inline style. */

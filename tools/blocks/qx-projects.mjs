@@ -142,11 +142,10 @@ export function render(frag, ctx) {
     let card = setText(unit, 'qx-display-none', '');
 
     /* The title: the one unclassed div, which sits first inside the title
-       anchor. One language per page; the Chinese title carries zero-width
-       spaces where a phrase ends (qx-projects.css keeps it whole between). */
+       anchor. One language per page; Chinese phrase breaks use semantic <wbr>. */
     const TITLE = /(<a href="[^"]*" class="qx-project-card-title w-inline-block"><div>)([\s\S]*?)(<\/div>)/;
     if (!TITLE.test(card)) throw new Error(`qx-projects: card ${i + 1} has no title div`);
-    card = card.replace(TITLE, (m, open, inner, close) => `${open}${escapeHtml(t(words.title))}${close}`);
+    card = card.replace(TITLE, (m, open, inner, close) => `${open}${escapeHtml(t(words.title)).replace(/\|/g, '<wbr>')}${close}`);
 
     /* The category slot carries the card's explanation — for the large card,
        the teamwork example itself. qx-projects.css lets it wrap under the
@@ -187,7 +186,7 @@ export function render(frag, ctx) {
        screenshots. Both go through tools/editorial-images.mjs for their alt,
        size and variants; only the folder differs. */
     const src = words.image.startsWith('assets/') ? words.image : art(words.image);
-    return card.replace(IMG, (m, a, b) => `<img src="${src}"${a.replace(/\s(?:srcset|sizes)="[^"]*"/g, '')}alt="${escapeHtml(t(words.title).replace(/\u200b/g, ''))}"${b.replace(/\s(?:srcset|sizes)="[^"]*"/g, '')}>`);
+    return card.replace(IMG, (m, a, b) => `<img src="${src}"${a.replace(/\s(?:srcset|sizes)="[^"]*"/g, '')}alt="${escapeHtml(t(words.title).replace(/\|/g, ''))}"${b.replace(/\s(?:srcset|sizes)="[^"]*"/g, '')}>`);
   });
 
   return top + cards.join('') + tail;

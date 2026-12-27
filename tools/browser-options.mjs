@@ -10,5 +10,8 @@ function sharedMemoryHasRoom() {
   try { const fs = statfsSync('/dev/shm'); return fs.bavail * fs.bsize >= 1024 ** 3; } catch { return false; }
 }
 
-export const launchOptions = (options = {}) =>
-  sharedMemoryHasRoom() ? { ...options, ignoreDefaultArgs: ['--disable-dev-shm-usage'] } : options;
+export const launchOptions = (options = {}) => {
+  const out = sharedMemoryHasRoom() ? { ...options, ignoreDefaultArgs: ['--disable-dev-shm-usage'] } : { ...options };
+  if (!out.executablePath && process.env.PLAYWRIGHT_EXECUTABLE_PATH) out.executablePath = process.env.PLAYWRIGHT_EXECUTABLE_PATH;
+  return out;
+};
