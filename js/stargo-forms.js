@@ -40,6 +40,7 @@
     for (var i = 0; i < els.length; i++) {
       var f = els[i];
       if (f.type === 'hidden' && f.name === 'plan' && f.value) { fields.push({ key: 'plan', label: f.getAttribute('data-stargo-label') || 'Plan', value: f.value }); continue; }
+      if (f.type === 'hidden' && /^gos_(?:source|channel|landing|first_seen)$/.test(f.name) && f.value) { fields.push({ key: f.name, label: f.name, value: f.value }); continue; }
       if (f.type === 'submit' || f.type === 'hidden' || f.type === 'button' || f.name === 'website') continue;
       var v = f.tagName === 'SELECT' ? (f.selectedIndex > 0 ? f.options[f.selectedIndex].text : '') : f.value;
       var key = f.type === 'email' ? 'email' : /^name$/i.test(f.name) ? 'name' : f.name;

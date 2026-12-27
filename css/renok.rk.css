@@ -3926,3 +3926,14 @@ html[lang^="zh"] .rk-testimonials .rk-rt-responsive-text-change { word-break: ke
   .rk-testimonials .rk-rt-mobile-slider { display: none; }
 }
 
+/* CLS elimination (2026-12-27): tools/fuse-ix.mjs converts rk-a-125 from
+   STYLE_SIZE (10vw -> 250vw) to TRANSFORM_SCALE (0.04 -> 1) on a fixed 250vw
+   circle so the reveal runs purely on the GPU compositor with 0 layout shift. */
+@media screen and (min-width: 992px) {
+  .rk-testimonials .rk-rt-home-v1-testimonial-circle-wrapper {
+    width: 250vw;
+    height: 250vw;
+    will-change: transform;
+  }
+}
+

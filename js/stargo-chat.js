@@ -74,7 +74,7 @@
   function init() {
     var style = document.createElement('style');
     style.textContent =
-      '.stargo-chat-launcher{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:900;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:#0d0906;color:#fff;font:500 15px/1.2 inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.28)}' +
+      '.stargo-chat-launcher{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:900;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:#0d0906;color:#fff;font:500 14px/1.2 inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.28)}' +
       '.stargo-chat-launcher:hover{background:#2a2420}' +
       '.stargo-chat-launcher:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #0d0906}' +
       '.stargo-chat-launcher svg{width:18px;height:18px;flex:none}' +
@@ -83,6 +83,8 @@
     btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'stargo-chat-launcher';
+    btn.setAttribute('data-gos-event', 'chat_open');
+    btn.setAttribute('data-gos-location', 'sticky');
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5.1A8 8 0 1 1 21 12Z"/></svg><span></span>';
     text = btn.querySelector('span');
     setLabel(T.open, false);

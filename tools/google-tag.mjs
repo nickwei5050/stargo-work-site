@@ -15,6 +15,11 @@ import { createHash } from 'node:crypto';
 import { SITE } from './paths.mjs';
 
 export const GTM_ID = 'G-DCWXTW90X2';
+/* Umami (stats.stargogrowth.com): reserved hook. Checked 2026-12-27 — stargowork.com has not yet
+ * been assigned a data-website-id in stats.stargogrowth.com (see growthos/brand-status.json).
+ * Keep empty until Scott creates the site in Umami; never inject a placeholder ID or 404 request.
+ * CSP in tools/headers.mjs already allows https://stats.stargogrowth.com when enabled. */
+export const UMAMI_WEBSITE_ID = '';
 const CONSENT_DEFAULT = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('consent','default',{analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});try{var c=localStorage.getItem('gos-consent');if(c==='granted'||c==='denied')gtag('consent','update',{analytics_storage:c});}catch(e){}</script>`;
 const BANNER_V = createHash('sha256').update(readFileSync(`${SITE}/js/consent-banner.js`)).digest('hex').slice(0, 10);
 export const GOOGLE_TAG = `<!-- Google tag (${GTM_ID}) -->${CONSENT_DEFAULT}<script async src="https://www.googletagmanager.com/gtag/js?id=${GTM_ID}"></script><script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${GTM_ID}', { allow_google_signals: false, allow_ad_personalization_signals: false });</script><script src="/js/consent-banner.js?v=${BANNER_V}" defer></script><!-- /Google tag -->`;

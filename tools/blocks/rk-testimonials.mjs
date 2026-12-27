@@ -160,10 +160,9 @@ export function render(frag, ctx) {
     if (ps.length !== 1) throw new Error(`rk-testimonials: card ${i + 1} holds ${ps.length} paragraphs, expected one`);
     let out = card.replace(ps[0], `<p>${escapeHtml(t(theme.text))}</p>`);
 
-    /* The name, beside the check badge. Its Chinese form carries zero-width
-       spaces where a phrase ends; rk-testimonials.css keeps the name from
-       breaking anywhere else in its ~130px slot. */
-    out = setText(out, 'rk-rt-responsive-text-change', escapeHtml(t(theme.title)));
+    /* The name, beside the check badge. Chinese phrase breaks use semantic <wbr>
+       instead of zero-width spaces so rk-testimonials.css wraps cleanly. */
+    out = setText(out, 'rk-rt-responsive-text-change', escapeHtml(t(theme.title)).replace(/\|/g, '<wbr>'));
 
     /* The role line: a link to the catalogue group that holds the full ERP,
        fulfillment, finance and service detail (#g08). The line keeps its donor

@@ -73,8 +73,12 @@ for (const lang of ['', 'en/']) for (const width of [390, 768, 1440, 1920]) {
       }
     }
     await jump(page, '.video-section', 800);
-    await page.waitForFunction(() => { const v = document.querySelector('[data-stargo-video]'); return !v.paused && v.currentTime > .05; }, null, { timeout: 12000 });
     const control = page.locator('.stargo-media-toggle');
+    if (width < 768) {
+      assert.equal(await page.locator('[data-stargo-video]').evaluate(v => v.paused), true, 'mobile stays paused on poster by default');
+      await control.click();
+    }
+    await page.waitForFunction(() => { const v = document.querySelector('[data-stargo-video]'); return !v.paused && v.currentTime > .05; }, null, { timeout: 12000 });
     await control.click();
     assert.equal(await page.locator('[data-stargo-video]').evaluate(v => v.paused), true, 'pause works');
     await jump(page, '.product-sticky-block');
@@ -107,9 +111,10 @@ try {
 await page.close();
 const failurePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
 try {
-  await failurePage.route('**/assets/stargo-motion/orbit.mp4', route => route.fulfill({ status: 404, body: 'unavailable' }));
+  await failurePage.route('**/assets/stargo-motion/orbit.mp4*', route => route.fulfill({ status: 404, body: 'unavailable' }));
   await failurePage.goto(`${BASE}/`, { waitUntil: 'load' });
   await jump(failurePage, '.video-section', 800);
+  await failurePage.locator('.stargo-media-toggle').click();
   await failurePage.waitForFunction(() => document.querySelector('.stargo-media-toggle').disabled);
   assert.equal(await failurePage.locator('[data-stargo-video]').evaluate(v => v.paused), true);
   assert.equal(await failurePage.locator('.stargo-media-toggle').textContent(), '视频暂时无法播放');

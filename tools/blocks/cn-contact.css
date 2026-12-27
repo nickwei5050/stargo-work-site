@@ -175,3 +175,53 @@
   color: #222;
   background-color: var(--primary-color--white);
 }
+
+.cn-contact .cn-contact-form-wrapper {
+  padding: 2rem 1.75rem;
+}
+.cn-contact .cn-form-input.cn-is-text-area {
+  min-height: 6.25rem;
+}
+.cn-contact .cn-contact-optional {
+  margin-top: 1.125rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+.cn-contact .cn-contact-optional-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  list-style: none;
+  min-height: 44px;
+}
+.cn-contact .cn-contact-optional-summary::-webkit-details-marker {
+  display: none;
+}
+.cn-contact .cn-contact-optional-summary::after {
+  content: "+";
+  font-size: 1.125rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.72);
+  flex-shrink: 0;
+}
+.cn-contact .cn-contact-optional[open] > .cn-contact-optional-summary::after {
+  content: "−";
+}
+.cn-contact .cn-contact-optional-summary:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 0.75rem;
+}
+.cn-contact .cn-contact-optional-body {
+  padding: 0.25rem 1rem 1rem;
+}
+.cn-contact .cn-spacer-large {
+  padding-top: 1.5rem;
+}

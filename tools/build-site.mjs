@@ -570,7 +570,7 @@ PAGES['index.html'] = (lang) => {
       if (i === HERO.centreIndex) {
         const marker = `<img src="${theatre[i]}" alt="STARGO OS" loading="lazy" class="stargo-still"/>`;
         if (!h.includes(marker)) throw new Error('index: centre media marker missing');
-        h = h.replace(marker, `<video id="stargo-brand-film" data-stargo-video loop muted playsinline preload="none" poster="${HERO.poster}" aria-label="${lang === 'zh' ? '品牌动画：银色轨道同步运转' : 'Brand film: silver orbital forms moving together'}"><source src="${HERO.film}" type="video/mp4"/></video>`);
+        h = h.replace(marker, `<video id="stargo-brand-film" data-stargo-video loop muted playsinline preload="none" poster="${HERO.poster}" aria-label="${lang === 'zh' ? '品牌动画：银色轨道同步运转' : 'Brand film: silver orbital forms moving together'}"><source data-src="${HERO.film}" type="video/mp4"/></video>`);
       }
     });
     h = theatreTiles(h, lang);   // 真实截图: the six stills around the film → the owner's real screens (tools/real-theatre.mjs)
@@ -848,7 +848,12 @@ PAGES['index.html'] = (lang) => {
      id, so the page itself has to say it is the homepage. */
   if ((h.match(/<html(?=[\s>])/g) ?? []).length !== 1) throw new Error('index: no single <html> to mark as the homepage');
   h = h.replace(/<html(?=[\s>])/, '<html data-stargo-home=""');
-  h = homeIntro(h, lang);
+  /* The 5–7s blocking opening curtain (og-intro) was removed on 2026-12-27 so visitors see
+     the value proposition, product visuals and CTA immediately within 1s without a black gate. */
+  h = h.replace(
+    'class="contact-info for-button w-inline-block"',
+    'class="contact-info for-button w-inline-block" data-gos-event="hero_primary_click" data-gos-cta="request-demo"',
+  );
   /* Baidu 搜索资源平台 site verification (HTML-tag method, 2026-11-12): Baidu reads it from the homepage only. */
   if ((h.match(/<\/head>/g) ?? []).length !== 1) throw new Error('index: no single </head> for the Baidu verification tag');
   h = h.replace('</head>', '<meta name="baidu-site-verification" content="codeva-2TleHfaQK1" /></head>');
@@ -2481,7 +2486,7 @@ PAGES['contact.html'] = (lang) => {
   h = s(h, '<h1 class="inner-title">Let’s Connect</h1>', `<h1 class="inner-title stargo-contact-title">${t(K.h1)}</h1>`, { count: 1 });
   // The quote card keeps the template design (gradient, mark); the mark is STARGO's and the rating slot names the card.
   // Its picture is the owner's photograph K01 since 2026-10-21 (below), where the template's portrait film played.
-  h = h.replace(/<img[^>]*class="logo-testi-1"[^>]*\/>/, `<img src="${WORDMARK}" loading="lazy" alt="Stargo Work" class="logo-testi-1 stargo-card-mark"/>`);
+  h = h.replace(/<img[^>]*class="logo-testi-1"[^>]*\/>/, `<img src="${WORDMARK}" alt="Stargo Work" class="logo-testi-1 stargo-card-mark"/>`);
   h = s(h, '>★★★★★<', `>${t(K.quoteLabel)}<`);
   h = s(h, '“Their ability to listen, challenge assumptions, and translate ideas into a clean digital system.”', t(K.quote));
   h = s(h, '>Joda Trump<br/>', `>${t(K.quoteWho)}<br/>`);

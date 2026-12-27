@@ -112,6 +112,20 @@ test('payload', async t => {
     const d = enHome(); d.fields.push({ key: 'lead_type', label: 'x', value: 'spoofed' });
     assert.equal(conv(await run(d)).body.custom_attributes.lead_type, 'contact_form');
   });
+  await t.test('Growth OS first-touch attribution fields forward to Chatwoot custom_attributes', async () => {
+    const d = enHome();
+    d.fields.push(
+      { key: 'gos_source', label: 'gos_source', value: 'google' },
+      { key: 'gos_channel', label: 'gos_channel', value: 'organic' },
+      { key: 'gos_landing', label: 'gos_landing', value: '/en/capabilities' },
+      { key: 'gos_first_seen', label: 'gos_first_seen', value: '2026-12-27T02:00:00.000Z' },
+    );
+    const { body } = conv(await run(d));
+    assert.equal(body.custom_attributes.gos_source, 'google');
+    assert.equal(body.custom_attributes.gos_channel, 'organic');
+    assert.equal(body.custom_attributes.gos_landing, '/en/capabilities');
+    assert.equal(body.custom_attributes.gos_first_seen, '2026-12-27T02:00:00.000Z');
+  });
   await t.test('single-line fields lose newlines, tabs and line separators', async () => {
     const d = enHome(); d.fields[1].value = 'Acme\r\nLtd\tGroup' + String.fromCodePoint(0x2028) + 'Two';
     const { body } = conv(await run(d));

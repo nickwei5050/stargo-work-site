@@ -275,7 +275,9 @@ export function render(frag, ctx) {
     n += 1;
     if (mod.trim() !== SPOKES[s]) throw new Error(`ro-gallery: wheel ${w} spoke ${s} is "${mod.trim()}", expected "${SPOKES[s]}" — the wheels no longer come in angular order`);
     const src = `assets/stargo-product/${TILES[LAYOUT[w][s]]}.webp`;
-    return `<div class="ro-home-header-img-wrap${mod}">${img.replace(/ (?:srcset|sizes)="[^"]*"/g, '').replace(/src="[^"]*"/, `src="${src}"`)}</div>`;
+    let tag = img.replace(/ (?:srcset|sizes|loading)="[^"]*"/g, '').replace(/src="[^"]*"/, `src="${src}"`);
+    if (n === 1) tag = tag.replace('<img ', '<img fetchpriority="high" ');
+    return `<div class="ro-home-header-img-wrap${mod}">${tag}</div>`;
   });
   if (n !== 24) throw new Error(`ro-gallery: substituted ${n} of 24 tiles`);
   if (/assets\/rototo\//.test(html)) throw new Error('ro-gallery: a donor photograph survived the substitution');

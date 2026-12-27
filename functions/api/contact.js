@@ -64,7 +64,7 @@ const CHATWOOT_BASE = 'https://chat.stargogrowth.com';
 const CHATWOOT_UA = 'Mozilla/5.0 (compatible; StargoWorkSite/1.0)';
 const CHATWOOT_TIMEOUT_MS = 10000;
 // fieldKey() of each form control -> the attribute it is filed under. A fixed list, so a posted field cannot set lead_type.
-const CHATWOOT_ATTRS = { company: 'company', subject: 'company', lastname: 'company', whatsapp: 'whatsapp', phone: 'phone', industry: 'industry', markets: 'markets', team: 'team_size', systems: 'systems', field: 'improve_first', plan: 'plan' };
+const CHATWOOT_ATTRS = { company: 'company', subject: 'company', lastname: 'company', whatsapp: 'whatsapp', phone: 'phone', industry: 'industry', markets: 'markets', team: 'team_size', systems: 'systems', field: 'improve_first', plan: 'plan', gossource: 'gos_source', goschannel: 'gos_channel', goslanding: 'gos_landing', gosfirstseen: 'gos_first_seen' };
 const oneLine = v => v.replace(/[\s\p{Cc}]+/gu, ' ').trim();
 function e164(raw, zh) {
   const digits = raw.replace(/[\s().-]/g, '');

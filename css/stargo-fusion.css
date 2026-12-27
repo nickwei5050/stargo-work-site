@@ -6469,3 +6469,157 @@ a.contact-info.for-button .gsap_split_letter { transform: none !important; trans
 /* The template sets this typing indicator to 30px wide. Keep its original
    display size independent of the larger dimensions of the source SVG. */
 img[src*="_three-dots.svg"] { width: 30px; height: auto; }
+
+/* ===========================================================================
+   2026-12-27 UX, First-Screen, CLS & Conversion Polish
+   =========================================================================== */
+
+/* Zero-width-free Chinese phrase grouping (used in rk-hero H1 and headings). */
+html[lang^="zh"] .zh-keep { white-space: nowrap; }
+
+/* CLS fix for homepage loop scene: keep fixed 100vw x 100vh layout box on desktop
+   while tools/fuse-ix.mjs animates scaleX/scaleY on the GPU compositor (0 CLS). */
+@media screen and (min-width: 768px) {
+  .absolute-photo.sg-mo-host {
+    width: 100vw;
+    height: 100vh;
+    will-change: transform, opacity;
+  }
+}
+
+/* Desktop primary CTA in top navigation bar (alongside mobile .stargo-phone-demo). */
+@media (min-width: 992px) {
+  .navigation-top .last-part .stargo-phone-demo,
+  .absolute-element .last-part .stargo-phone-demo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color .18s ease, opacity .18s ease;
+    flex-shrink: 0;
+  }
+  .navigation-top .last-part .stargo-phone-demo:hover,
+  .absolute-element .last-part .stargo-phone-demo:hover {
+    background: #2b2724;
+  }
+  .navigation-top .last-part .stargo-phone-demo:focus-visible,
+  .absolute-element .last-part .stargo-phone-demo:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 3px;
+  }
+  body:is(.lx-page, .stargo-dark-page, .stargo-dark-nav) .navigation-top .last-part .stargo-phone-demo {
+    background: #fff;
+    color: #111;
+  }
+  body:is(.lx-page, .stargo-dark-page, .stargo-dark-nav) .navigation-top .last-part .stargo-phone-demo:hover {
+    background: #ececec;
+  }
+  body:is(.lx-page, .stargo-dark-page, .stargo-dark-nav) .navigation-top .last-part .stargo-phone-demo:focus-visible {
+    outline-color: #fff;
+  }
+}
+@media (min-width: 992px) and (max-width: 1279px) {
+  .navigation-top .navbar,
+  .absolute-element > .navbar {
+    grid-template-columns: auto 1fr auto;
+  }
+  .navigation-top .last-part .stargo-phone-demo,
+  .absolute-element .last-part .stargo-phone-demo {
+    padding: 0 13px;
+    font-size: 13px;
+    min-height: 34px;
+  }
+}
+
+/* Homepage desktop hero: tighten top/bottom bands on standard 768-960px tall screens
+   so the rotating real-product screenshot gallery (.ro-gallery) fills the center cleanly
+   with zero empty void and zero overlap. */
+@media screen and (min-width: 768px) {
+  html[data-stargo-home] .hero > .container-bottom.add-px {
+    top: 84px;
+  }
+  html[data-stargo-home] .hero > .container-bottom.add-px .bottom-grid._3.mk-grd {
+    margin-top: 10px;
+  }
+  html[data-stargo-home] .hero > .container-bottom.bottom.add-max-cnt {
+    bottom: 14px;
+  }
+}
+@media screen and (min-width: 768px) and (max-height: 960px) {
+  html[data-stargo-home] .hero > .container-bottom.bottom.add-max-cnt .h1 {
+    font-size: clamp(64px, 8.2vw, 124px);
+    line-height: 0.9;
+  }
+  html[data-stargo-home] .hero > .container-bottom.bottom.add-max-cnt .margin-70,
+  html[data-stargo-home] .hero > .container-bottom.bottom.add-max-cnt .margin-40 {
+    margin-top: 10px;
+  }
+}
+
+/* /contact & /en/contact: eliminate 70vh blank whitespace so H1 and core form fields sit above the fold. */
+body.stargo-contact-page .hero.for-inner {
+  height: auto;
+  min-height: 0;
+  margin-bottom: 0;
+  padding-top: 96px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, .06);
+}
+body.stargo-contact-page .page-content > .rounder-wrapper {
+  display: none;
+}
+body.stargo-contact-page .page-content > .section {
+  padding-top: 28px;
+}
+body.stargo-contact-page .page-content > .section > .spacer-xxl {
+  height: 0;
+}
+body.stargo-contact-page .form-amin > .margin-40 {
+  margin-top: 14px;
+}
+@media screen and (max-width: 991px) {
+  body.stargo-contact-page .hero.for-inner {
+    height: auto;
+    padding-top: 82px;
+    padding-bottom: 18px;
+  }
+  body.stargo-contact-page .page-content > .section {
+    padding-top: 18px;
+  }
+}
+
+/* /pricing & /en/pricing: tighten top hero spacing so H1 sits cleanly above the fold,
+   and reserve symmetric horizontal breathing room on wide desktop so the fixed chat launcher
+   never overlaps pricing copy or cards at any scroll position. */
+body.stargo-pricing-lx .cn-price-hero .cn-padding-top-header {
+  padding-top: 6rem;
+}
+@media screen and (max-width: 991px) {
+  body.stargo-pricing-lx .cn-price-hero .cn-padding-top-header {
+    padding-top: 5.25rem;
+  }
+}
+@media screen and (min-width: 1320px) {
+  body.stargo-pricing-lx .rk-price-tiers .rk-rt-container-large,
+  body.stargo-pricing-lx .rk-price-compare .rk-rt-container-large,
+  body.stargo-pricing-lx .cn-price-card .cn-container-large {
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media screen and (min-width: 992px) and (max-width: 1319px) {
+  body.stargo-pricing-lx .rk-price-tiers .rk-rt-padding-global {
+    padding-right: 9.5rem;
+  }
+}
+

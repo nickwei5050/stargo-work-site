@@ -52,7 +52,7 @@ export function placeAreaScenes(html, lang) {
       if (!/class="paralax-image"/.test(tag)) throw new Error(`capabilities: the area picture ${key} is no longer the card's .paralax-image`);
       hit++;
       const shot = CAP_REAL.areas?.[i];
-      return shot ? realSlot(shot, lang, 'sg-real-area', CAP_REAL_SIZES.area) : motionHost(AREA_SCENES[i], lang, 'sg-mo-area');
+      return shot ? realSlot(shot, lang, 'sg-real-area', CAP_REAL_SIZES.area, i === 0 ? 'eager' : undefined) : motionHost(AREA_SCENES[i], lang, 'sg-mo-area');
     });
     if (hit !== 1) throw new Error(`capabilities: expected one area picture ${key}, found ${hit}`);
   });

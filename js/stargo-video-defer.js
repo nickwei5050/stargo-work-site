@@ -44,17 +44,15 @@
      copy is loaded instead; from 768px up the source is the same as ever.
      Under Save-Data such a clip is not fetched at all and its poster stands,
      as it does for reduced motion. */
-  var phone = window.matchMedia ? window.matchMedia('(max-width: 767px)').matches : false;
+  var phone = window.matchMedia ? window.matchMedia('(max-width: 767px)') : { matches: false };
   var saveData = !!(navigator.connection && navigator.connection.saveData);
 
   function load(v) {
-    if (v.dataset.deferDone || reduced.matches) return;
-    var small = v.querySelector('source[data-mobile-src]');
-    if (small && saveData) { v.dataset.deferDone = 'save-data'; return; }
+    if (v.dataset.deferDone || reduced.matches || phone.matches || saveData) return;
     v.dataset.deferDone = '1';
     var sources = v.querySelectorAll('source[data-src]');
     for (var i = 0; i < sources.length; i++) {
-      sources[i].setAttribute('src', (phone && sources[i].getAttribute('data-mobile-src')) || sources[i].getAttribute('data-src'));
+      sources[i].setAttribute('src', sources[i].getAttribute('data-src'));
       sources[i].removeAttribute('data-src');
     }
     v.load();

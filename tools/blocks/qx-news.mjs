@@ -136,10 +136,11 @@ export function render(frag, ctx) {
      space after each punctuation mark gives qx-news.css (`word-break:
      keep-all`) the only places it may wrap — after the colon and after the
      comma — so it reads Sales Desk： / 把客户聊明白， / 把订单跟到底. */
-  const ZWSP = '\u200b';
-  /* The product name is one unit on both pages: a no-break space holds it. */
-  const label = (lang === 'zh' ? t(story.label).replace(/([：，])/g, `$1${ZWSP}`) : t(story.label)).replace('Sales Desk', 'Sales\u00a0Desk');
-  let left = setText(head, 'qx-h2', escapeHtml(label));
+  /* The product name is one unit on both pages: a no-break space holds it.
+     Use semantic <wbr> instead of U+200B zero-width spaces after Chinese punctuation. */
+  const label = escapeHtml(t(story.label).replace('Sales Desk', 'Sales\u00a0Desk'));
+  const formattedLabel = lang === 'zh' ? label.replace(/([：，])/g, '$1<wbr>') : label;
+  let left = setText(head, 'qx-h2', formattedLabel);
   /* The lead: what Sales Desk takes in, how the three rows below serve the
      reply, the product fit, the follow-up, the quote and the PI, what it
      produces, and — as its own sentence — what is still connected and

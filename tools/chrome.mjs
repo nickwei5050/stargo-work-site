@@ -128,7 +128,7 @@ function links(lang, current) {
 function topNav(html, L, current) {
   const m = html.match(/<nav role="navigation" class="nav-menu first w-nav-menu">[\s\S]*?<\/nav>/);
   if (!m) throw new Error('chrome: top nav not found');
-  const tpl = firstLink(m[0]);
+  const tpl = firstLink(m[0]).replace(/\sloading="lazy"/g, '');
   const items = [...L.nav.slice(1), ...L.more, L.swap];   // the wordmark is the home link; About and Blog sit after the product pages
   /* Lane phone (Z05): the demo request closes the list Webflow folds into the
      phone menu below 992px. From 992px the bar shows the same list in a row,
@@ -140,17 +140,15 @@ function topNav(html, L, current) {
 }
 
 /**
- * Lane phone (Z05): a compact demo pill in the header, beside the menu button,
- * below 992px — the header comes back on scroll-up (js/stargo-phone-nav.js),
- * so the demo request and the menu are one swipe away anywhere on the page.
- * The label and the link are the site's existing demo CTA (CHROME, 'Let’s
- * Collaborate'). Hidden from 992px up (css/stargo-fusion.css, "Lane: phone").
+ * Header primary demo CTA pill beside the menu button on both desktop and mobile
+ * (reusing the site's existing demo CTA from CHROME, 'Let’s Collaborate').
+ * Below 992px js/stargo-phone-nav.js brings the bar back on scroll-up.
  */
 function phoneHeader(html, L) {
   const at = html.indexOf('class="last-part">');
   if (at === -1 || html.indexOf('class="last-part">', at + 1) !== -1) throw new Error('chrome: expected one header .last-part');
   const open = at + 'class="last-part">'.length;
-  const pill = `<a href="${L.demo.href}" class="stargo-phone-demo">${L.demo.label}</a>`;
+  const pill = `<a href="${L.demo.href}" class="stargo-phone-demo" data-gos-event="cta_click" data-gos-location="header" data-gos-cta="book-demo">${L.demo.label}</a>`;
   let out = html.slice(0, open) + pill + html.slice(open);
   if (out.includes('class="navigation-top') && !out.includes('js/stargo-phone-nav.js')) out = out.replace('</body>', '<script src="js/stargo-phone-nav.js" defer></script></body>');
   return out;
@@ -536,6 +534,8 @@ function scripts(html) {
      script here: tools/build-site.mjs writes it inline, in the <head> and
      straight after the overlay, because it has to decide and start before the
      first paint rather than after the page bundle. */
+  /* Growth OS first-touch attribution & conversion events (cookieless, no external requests). */
+  if (!out.includes('js/gos-lead-snippet.js')) out = out.replace('</body>', '<script src="js/gos-lead-snippet.js" defer></script></body>');
   if (!out.includes('js/stargo-forms.js')) out = out.replace('</body>', '<script src="js/stargo-forms.js"></script></body>');
   if (!out.includes('js/stargo-tabs.js')) out = out.replace('</body>', '<script src="js/stargo-tabs.js"></script></body>');
   /* Website chat: inert until its one setting is filled in (js/stargo-chat.js says how). */
@@ -561,10 +561,9 @@ function scripts(html) {
     if (!/^<video[^>]*\saria-hidden=/.test(v)) v = v.replace('<video', '<video aria-hidden="true"');
     v = videoSources(v, menu && at > menu[0] && at < menu[1]);
     if (!/<source[^>]*\ssrc=/.test(v) || /^<video[^>]*\sdata-defer\b/.test(v)) return v;
-    return v
-      .replace('<video', '<video data-defer')
-      .replace(/\spreload="[^"]*"/, ' preload="none"')
-      .replace(/(<source[^>]*?)\ssrc=/g, '$1 data-src=');
+    v = v.replace('<video', '<video data-defer');
+    v = /\spreload="[^"]*"/.test(v) ? v.replace(/\spreload="[^"]*"/, ' preload="none"') : v.replace('<video ', '<video preload="none" ');
+    return v.replace(/(<source[^>]*?)\ssrc=/g, '$1 data-src=');
   });
   out = out.replace(/\sdata-video-urls=/g, ' data-defer-video-urls=');
   if (/<video\b[^>]*\sdata-defer\b/.test(out) && !out.includes('js/stargo-video-defer.js')) out = out.replace('</body>', '<script src="js/stargo-video-defer.js" defer></script></body>');
@@ -803,7 +802,7 @@ function formMarkup(html, lang) {
     /* data-stargo-to / -wa: the e-mail and WhatsApp the script's fallback
        notice names when a submission cannot be confirmed (copy.mjs
        CONTACT_INFO), so the script itself carries no address. */
-    form = form.replace(/<form\b/, `<form data-stargo-form="${isNews ? 'newsletter' : 'contact'}" data-stargo-to="${CONTACT_INFO.email}" data-stargo-wa="${CONTACT_INFO.whatsapp}"`).replace(/method="get"/, 'method="post" action="/api/contact"');
+    form = form.replace(/<form\b/, `<form data-stargo-form="${isNews ? 'newsletter' : 'contact'}"${isNews ? '' : ' data-gos-lead=""'} data-stargo-to="${CONTACT_INFO.email}" data-stargo-wa="${CONTACT_INFO.whatsapp}"`).replace(/method="get"/, 'method="post" action="/api/contact"');
     if (!form.includes('name="website"')) form = form.replace(/(<form[^>]*>)/, '$1<div class="stargo-hp" aria-hidden="true"><input aria-label="Website" name="website" type="text" tabindex="-1" autocomplete="off"/></div>');
     form = form.replace(/<input\b[^>]*>/g, tag => {
       if (/type="email"/.test(tag)) return tag.replace('<input ', `<input autocomplete="email" aria-label="${lang === 'zh' ? '邮箱' : 'Email'}" `);
