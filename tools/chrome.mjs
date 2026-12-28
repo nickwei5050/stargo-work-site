@@ -267,7 +267,8 @@ function head(html, lang, current) {
   const post = postOf(current);
   const meta = META[current] ?? (post && { title: post.title, description: post.description });
   if (!meta) throw new Error(`chrome: no metadata for ${current}`);
-  const title = current === 'index.html' ? meta.title[lang] : `${meta.title[lang]}${lang === 'zh' ? '｜' : ' — '}${BRAND[lang]}`;
+  const fullTitle = current === 'index.html' ? meta.title[lang] : `${meta.title[lang]}${lang === 'zh' ? '｜' : ' — '}${BRAND[lang]}`;
+  const title = current === 'index.html' ? fullTitle : (lang === 'en' ? (fullTitle.length > 65 ? meta.title.en : fullTitle) : (fullTitle.length > 36 ? `${meta.title.zh}｜Stargo Work` : fullTitle));
   const description = meta.description[lang];
   const self = cleanUrl(lang, current);
   const zh = cleanUrl('zh', current);
