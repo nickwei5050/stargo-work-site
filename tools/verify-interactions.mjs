@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { onRequestPost } from '../functions/api/contact.js';
 import { SITE, req } from './paths.mjs';
-import { launchOptions } from './browser-options.mjs';
-const {chromium}=req('@playwright/test'); const browser=await chromium.launch(launchOptions());
+import { launchOptions, noticeAnswered, tickConsent } from './browser-options.mjs';
+const {chromium}=req('@playwright/test'); const browser = noticeAnswered(await chromium.launch(launchOptions()));
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4200';
@@ -252,8 +252,8 @@ try {
    await p.route('**/api/contact',async route=>{const req=route.request();const r=await onRequestPost({request:new Request(req.url(),{method:'POST',headers:req.headers(),body:req.postData()}),env:{RESEND_API_KEY:'fixture'}});await route.fulfill({status:r.status,contentType:'application/json',body:await r.text()});});
    try{
     await p.goto(BASE+'/'+lang+'enterprise.html');await p.waitForTimeout(1200);
-    const f=p.locator('#email-form');await f.locator('[name=Name]').fill('QA not delivered');await f.locator('[type=email]').fill('qa@example.invalid');await f.evaluate(e=>e.requestSubmit());await p.waitForTimeout(500);await until(p,async()=>mails.length&&!await f.isVisible());assert.equal(mails.length,1);assert.equal(await f.isVisible(),false);
-    const n=p.locator('#Subscribe-Footer');await n.locator('[type=email]').fill('qa@example.invalid');await n.evaluate(e=>e.requestSubmit());await p.waitForTimeout(500);await until(p,async()=>mails.length>1&&!await n.isVisible());assert.equal(mails.length,2);assert.equal(await n.isVisible(),false);assert.match(mails[1].subject,/Newsletter request/);
+    const f=p.locator('#email-form');await f.locator('[name=Name]').fill('QA not delivered');await f.locator('[type=email]').fill('qa@example.invalid');await tickConsent(f);await f.evaluate(e=>e.requestSubmit());await p.waitForTimeout(500);await until(p,async()=>mails.length&&!await f.isVisible());assert.equal(mails.length,1);assert.equal(await f.isVisible(),false);
+    const n=p.locator('#Subscribe-Footer');await n.locator('[type=email]').fill('qa@example.invalid');await tickConsent(n);await n.evaluate(e=>e.requestSubmit());await p.waitForTimeout(500);await until(p,async()=>mails.length>1&&!await n.isVisible());assert.equal(mails.length,2);assert.equal(await n.isVisible(),false);assert.match(mails[1].subject,/Newsletter request/);
    }finally{globalThis.fetch=original;await p.unroute('**/api/contact');}
   });await p.close();
  }

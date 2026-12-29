@@ -8,6 +8,12 @@
    The address and WhatsApp number that fallback names are the form's own
    data-stargo-to / data-stargo-wa, written by tools/chrome.mjs from
    tools/copy.mjs CONTACT_INFO: this file carries no contact details.
+   Consent (2026-12-24): the boxes in [data-gos-consent] are shown by region by
+   js/gos-privacy.js. A form is not sent while one that is shown is not ticked;
+   the sentence that says so is the shown part's data-stargo-missing
+   (tools/copy.mjs PRIVACY_FORMS). The answers go with the form as privacy_consent,
+   transfer_consent, consent_region and consent_version, never among the
+   fields, and functions/api/contact.js checks them again.
    Also here: the copy buttons for the WeChat ID ([data-stargo-copy], at the
    end), since WeChat has no web link to follow. */
 (function () {
@@ -15,7 +21,7 @@
   var T = zh ? {
     sent: '演示申请已收到，我们会按你留下的方式和你联系。',   // V5 P07: no response time is promised
     sentNews: '订阅申请已收到。',
-    fallback: function (to, wa) { return '暂时无法确认提交结果。请重试，或点击下方链接发邮件到 ' + to + '，也可以用 WhatsApp ' + wa + ' 联系我们。'; },
+    fallback: function (to, wa, tel) { return '暂时无法确认提交结果。请重试，或点击下方链接发邮件到 ' + to + '，也可以打电话 ' + tel + ' 联系我们。'; },
     emailLink: '通过邮件发送',
     invalid: '请填写姓名和有效的邮箱地址。',
     busy: '发送中……',
@@ -34,13 +40,27 @@
     var l = el.id && form.querySelector('label[for="' + el.id + '"]');
     return (l && l.textContent.trim()) || el.getAttribute('placeholder') || el.name || '';
   }
+  function inConsent(el) { return !!(el.closest && el.closest('[data-gos-consent]')); }
+  /* The boxes shown to this visitor that are not ticked. gos-privacy.js disables
+     the ones that do not apply; without it the Chinese boxes are enabled in the HTML. */
+  function unticked(form) {
+    return Array.prototype.filter.call(form.querySelectorAll('[data-gos-consent] input[type="checkbox"]'), function (b) { return b.required && !b.disabled && !b.checked; });
+  }
+  function answers(form, payload) {
+    var block = form.querySelector('[data-gos-consent]');
+    if (!block) return;
+    var region = form.querySelector('input[type="hidden"][name="consent_region"]');
+    Array.prototype.forEach.call(block.querySelectorAll('input[type="checkbox"]'), function (b) { if (b.checked && !b.disabled) payload[b.name] = 'yes'; });
+    payload.consent_region = region ? region.value : zh ? 'cn' : '';
+    payload.consent_version = block.getAttribute('data-gos-version') || '';
+  }
   function collect(form) {
     var fields = [];
     var els = form.querySelectorAll('input, select, textarea');
     for (var i = 0; i < els.length; i++) {
       var f = els[i];
       if (f.type === 'hidden' && f.name === 'plan' && f.value) { fields.push({ key: 'plan', label: f.getAttribute('data-stargo-label') || 'Plan', value: f.value }); continue; }
-      if (f.type === 'submit' || f.type === 'hidden' || f.type === 'button' || f.name === 'website') continue;
+      if (f.type === 'submit' || f.type === 'hidden' || f.type === 'button' || f.name === 'website' || inConsent(f)) continue;
       var v = f.tagName === 'SELECT' ? (f.selectedIndex > 0 ? f.options[f.selectedIndex].text : '') : f.value;
       var key = f.type === 'email' ? 'email' : /^name$/i.test(f.name) ? 'name' : f.name;
       if (v && String(v).trim()) fields.push({ key: key, label: label(form, f), value: String(v).trim() });
@@ -139,7 +159,7 @@
     var subject = zh ? (isNews ? 'STARGO WORK 订阅' : 'STARGO WORK 咨询') : (isNews ? 'STARGO WORK newsletter' : 'STARGO WORK inquiry');
     var body = fields.map(function (f) { return f.label + ': ' + f.value; }).join('\n');
     var to = form.getAttribute('data-stargo-to') || '';
-    note(form, T.fallback(to, form.getAttribute('data-stargo-wa') || ''), false);
+    note(form, T.fallback(to, form.getAttribute('data-stargo-wa') || '', form.getAttribute('data-stargo-tel') || ''), false);
     var link = document.createElement('a');
     link.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     link.textContent = T.emailLink;
@@ -149,7 +169,7 @@
     focusNote(form);
   }
   function arm(form) {
-    var isNews = form.getAttribute('data-stargo-form') === 'newsletter' || (!form.querySelector('textarea') && form.querySelectorAll('input[type="email"]').length === 1 && form.querySelectorAll('input:not([type=hidden]):not([type=submit]):not([name=website])').length <= 2);
+    var isNews = form.getAttribute('data-stargo-form') === 'newsletter' || (!form.querySelector('textarea') && form.querySelectorAll('input[type="email"]').length === 1 && form.querySelectorAll('input:not([type=hidden]):not([type=submit]):not([type=checkbox]):not([name=website])').length <= 2);
     var lastPayload = '', submissionId = '';
     form.setAttribute('novalidate', 'novalidate');
     /* Z11 (form lane): a pricing plan button links here with ?plan=<key>. Only
@@ -187,6 +207,17 @@
         return;
       }
       clearInvalid(name); clearInvalid(email);
+      var open = unticked(form);
+      if (open.length) {
+        var part = open[0].closest('[data-stargo-missing]');
+        note(form, part ? part.getAttribute('data-stargo-missing') : '', false);
+        for (var o = 0; o < open.length; o++) markInvalid(form, open[o], '');
+        open[0].focus({ preventScroll: true });
+        /* the whole sentence in the middle: the message under the button then stays clear of the chat button on a phone */
+        var line = open[0].closest('label') || open[0];
+        if (line.scrollIntoView) line.scrollIntoView({ block: 'center' });
+        return;
+      }
       if (!form.checkValidity()) { form.reportValidity(); return; }
       var hp = form.querySelector('input[name="website"]');
       if (hp && hp.value) { note(form, isNews ? T.sentNews : T.sent, true); return; }   // bots see success, nothing is sent
@@ -200,6 +231,7 @@
       if (submit) { submit.disabled = true; if (idle !== null) submit.value = T.busy; }
       note(form, T.busy, false);
       var payload = { form: isNews ? 'newsletter' : 'contact', lang: zh ? 'zh-CN' : 'en', page: location.href, fields: fields, website: hp ? hp.value : '' };
+      answers(form, payload);
       var serialized = JSON.stringify(payload);
       if (serialized !== lastPayload) {
         lastPayload = serialized;
@@ -211,6 +243,7 @@
         .then(function (r) { return r.json().then(function (j) { return { status: r.status, ok: r.ok && j && j.ok, json: j }; }); })
         .then(function (res) {
           if (res.ok) { note(form, isNews ? T.sentNews : T.sent, true); return; }
+          if (res.json && res.json.error === 'consent' && res.json.message) { note(form, res.json.message, false); focusNote(form); return; }
           if (res.status === 422) { note(form, T.invalid, false); focusNote(form); return; }
           mailto(form, fields, isNews);
         })

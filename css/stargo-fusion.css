@@ -6469,3 +6469,122 @@ a.contact-info.for-button .gsap_split_letter { transform: none !important; trans
 /* The template sets this typing indicator to 30px wide. Keep its original
    display size independent of the larger dimensions of the source SVG. */
 img[src*="_three-dots.svg"] { width: 30px; height: auto; }
+
+/* ===== Privacy (2026-12-24): consent in the forms, the notice before the chat, the policy's tables =====
+   The markup is tools/chrome.mjs consentBlock, js/stargo-chat.js with js/gos-privacy.js, and copy.mjs policyTable.
+   The first rule makes `hidden` win over any `display` of the site: the texts for other regions stay hidden. */
+[data-gos-consent] [hidden], [data-gos-stats-off][hidden], [data-gos-stats-status][hidden] { display: none !important; }
+
+/* One size and one colour for the boxes, their sentences and the small print, taken from the form around them. */
+.stargo-form-consent p,
+.stargo-form-consent label {
+  margin: 0;
+  color: inherit;
+  opacity: 1;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+}
+.stargo-form-consent label.stargo-consent-box { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 8px 0; cursor: pointer; }
+.stargo-consent-box input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: #beb0fd; cursor: pointer; }
+.stargo-consent-box input[type="checkbox"]:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.stargo-consent-box input[type="checkbox"][aria-invalid="true"] { outline: 2px solid #beb0fd; outline-offset: 3px; }
+.stargo-consent-box > span { min-width: 0; overflow-wrap: anywhere; }
+.stargo-consent-box + p { margin-top: 6px; }
+.cn-contact .stargo-form-consent { color: #d6d6d8; }
+.section.ctc .contact-card .stargo-form-consent { color: #fff; }
+/* Footer: the box list goes under the field and its one line, not between them; the button is placed on the field. */
+.subscribe-form .stargo-form-consent { order: 1; max-width: 560px; margin: 12px 0 0; color: #bdbdbd; }
+.subscribe-form .stargo-form-note { order: 2; }
+.stargo-direct-note { margin: 14px 0 0; font-size: 13px; line-height: 1.6; color: #555; opacity: 1; letter-spacing: normal; }
+.stargo-direct-note a { color: inherit; text-decoration: underline; }
+
+/* The notice before the chat: a card above the chat button, in the button's own colours. */
+.gos-chat-notice {
+  position: fixed;
+  right: 20px;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 901;
+  box-sizing: border-box;
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 96px);
+  max-height: calc(100dvh - 96px - env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 20px;
+  background: #0d0906;
+  color: #ece8e5;
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: normal;
+  text-align: start;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .4);
+}
+.gos-chat-notice:focus { outline: none; }
+.gos-chat-notice:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gos-chat-notice p,
+.gos-chat-notice label { margin: 0 0 10px; color: inherit; opacity: 1; font-size: inherit; font-weight: 400; line-height: inherit; letter-spacing: normal; }
+.gos-chat-notice p.gos-chat-notice-title { margin-bottom: 8px; color: #fff; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.gos-chat-notice a { color: inherit; text-decoration: underline; }
+.gos-chat-notice a:focus-visible,
+.gos-chat-notice button:focus-visible,
+.gos-chat-notice input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gos-chat-notice label { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; margin-top: 12px; padding: 12px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 12px; font-size: 13px; cursor: pointer; }
+.gos-chat-notice label > span { min-width: 0; overflow-wrap: anywhere; }
+.gos-chat-notice input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: #beb0fd; cursor: pointer; }
+.gos-chat-notice label:has(input[aria-invalid="true"]) { border-color: #beb0fd; }
+.gos-chat-notice p.gos-chat-notice-error { position: sticky; bottom: 54px; margin: 0; padding: 8px 0; background: #0d0906; color: #cfc4ff; }
+/* The two buttons stay in sight while a long text scrolls under them. */
+.gos-chat-notice-actions { position: sticky; bottom: -20px; display: flex; flex-wrap: wrap; gap: 10px; margin: 4px -20px -20px; padding: 10px 20px 20px; background: #0d0906; }
+.gos-chat-notice-actions button { flex: 1 1 120px; min-height: 44px; padding: 8px 18px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 999px; background: transparent; color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
+.gos-chat-notice-actions .gos-chat-notice-start { border-color: #fff; background: #fff; color: #0d0906; }
+@media (max-width: 479px) { .gos-chat-notice { right: 16px; left: 16px; width: auto; max-width: none; padding: 16px; }
+  .gos-chat-notice-actions { bottom: -16px; margin: 4px -16px -16px; padding: 10px 16px 16px; }
+}
+@media print { .gos-chat-notice { display: none; } }
+/* The site fades every paragraph to .7; the statistics notice is small print on black and keeps its full colour. */
+.gos-cookie-notice p { opacity: 1; }
+/* The homepage's opening swallows the press that ends it (tools/blocks/og-intro.js), so the notice waits until it is over:
+   otherwise a first press on "Accept" or "Reject" would do nothing. */
+html.og-intro-play .gos-cookie-notice { visibility: hidden; }
+/* While the statistics notice is open (js/consent-banner.js puts it first in <body>): below 980px it lies over the
+   chat button, which waits; above, the two cards would touch, so the chat's moves up. */
+@media (max-width: 979px) { .gos-cookie-notice ~ .stargo-chat-launcher { visibility: hidden; } }
+@media (min-width: 980px) and (max-width: 1499px) {
+  .gos-cookie-notice ~ .gos-chat-notice { bottom: 200px; max-height: calc(100vh - 220px); }
+}
+
+/* The policy's tables: a plain table where there is room, one card per row where there is not. The text column is
+   600px wide, too narrow for five or six columns, so from 1200px a table reaches out on both sides of it. */
+.stargo-policy-table { margin: 16px 0 24px; }
+@media (min-width: 1200px) {
+  .stargo-policy-table { --w: min(1120px, calc(100vw - 80px)); width: var(--w); margin-inline: calc((600px - var(--w)) / 2); }
+}
+.stargo-policy-table table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+.stargo-policy-table th,
+.stargo-policy-table td { padding: 10px 12px 10px 0; border-bottom: 1px solid rgba(0, 0, 0, .14); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.stargo-policy-table th { min-width: 5.5em; font-weight: 600; }
+.stargo-policy-table td:first-child { font-weight: 600; }
+@media (max-width: 1199px) {
+  .stargo-policy-table table,
+  .stargo-policy-table tbody,
+  .stargo-policy-table tr,
+  .stargo-policy-table td { display: block; }
+  .stargo-policy-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stargo-policy-table tr { margin-bottom: 12px; padding: 6px 16px; border: 1px solid rgba(0, 0, 0, .16); border-radius: 14px; }
+  .stargo-policy-table td { padding: 8px 0; }
+  .stargo-policy-table td:last-child { border-bottom: 0; }
+  .stargo-policy-table td::before { content: attr(data-label); display: block; color: #666; font-size: 13px; font-weight: 400; }
+  .stargo-policy-table td:first-child::before { content: none; }
+}
+@media (min-width: 560px) and (max-width: 1199px) {
+  .stargo-policy-table td:not(:first-child) { position: relative; padding-left: 140px; }
+  .stargo-policy-table td:not(:first-child)::before { position: absolute; left: 0; width: 124px; }
+}
+.w-richtext h4[id] { scroll-margin-top: 100px; }

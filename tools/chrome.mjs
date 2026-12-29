@@ -17,7 +17,7 @@
 import { makeSub, findByClass, extractElement, escapeHtml } from './lib-html.mjs';
 import { editorialImages, photoAlt } from './editorial-images.mjs';
 import { readFileSync, existsSync } from 'node:fs';
-import { CAP_JUMPS, NAV, SECONDARY, MORE, GROWTH_LINK, LANG_SWITCH, CHROME, META, CONTACT_INFO, CONTACT_UI, SITE_URL, HOME_MONO, PRICING, CAPABILITIES } from './copy.mjs';
+import { CAP_JUMPS, NAV, SECONDARY, MORE, GROWTH_LINK, LANG_SWITCH, CHROME, META, CONTACT_INFO, CONTACT_UI, COOKIE_LINK, PRIVACY_FORMS, PRIVACY_VERSION, SITE_URL, HOME_MONO, PRICING, CAPABILITIES } from './copy.mjs';
 import { POSTS, BLOG_UI, postPath, coverSrc, faqEntities, wordCount } from './blog.mjs';
 import { OG, OS_ART, HOME_MOSAIC } from './replaceables.mjs';
 import { MENU_ART, menuTag } from './code-art-atmos.mjs';   // lane atmos: the side-menu card's harbour, drawn in code, and its tag
@@ -108,6 +108,7 @@ function links(lang, current) {
   const more = MORE.map((n) => ({ href: n.href, label: t(n.label) }));
   const growth = { href: GROWTH_LINK.href, label: t(GROWTH_LINK.label), external: true };
   const secondary = SECONDARY.map((n) => ({ href: n.href, label: t(n.label) }));
+  const cookies = { href: COOKIE_LINK.href, label: t(COOKIE_LINK.label) };
   const swap = { href: other, label: t(LANG_SWITCH), swap: true, lang: lang === 'zh' ? 'en' : 'zh-CN' };
   /* The four stages a buyer looks for, jumping straight to their block on the
      capability page. They take the pill's middle slot, where a wordmark that
@@ -122,7 +123,7 @@ function links(lang, current) {
   const demoCta = CHROME.find(([k]) => k === 'Let’s Collaborate');
   if (!demoCta) throw new Error('chrome: demo CTA label not found');
   const demo = { href: 'contact.html', label: t(demoCta[1]) };
-  return { nav, more, growth, secondary, swap, capJumps, demo };
+  return { nav, more, growth, secondary, cookies, swap, capJumps, demo };
 }
 
 function topNav(html, L, current) {
@@ -214,7 +215,7 @@ function footerPages(html, L, current) {
   if (!grid) throw new Error('chrome: footer pages grid not found');
   const tpl = firstLink(grid.text);
   const n = L.nav;
-  const cols = [[n[0], n[1], n[2], n[3]], [n[4], n[5], n[6], L.swap], [...L.more, L.growth, ...L.secondary]];
+  const cols = [[n[0], n[1], n[2], n[3]], [n[4], n[5], n[6], L.swap], [...L.more, L.growth, ...L.secondary, L.cookies]];
   const inner = cols.map((c) => `<div class="flex-item">${c.map((x) => renderLink(tpl, x, isCurrent(x.href, current))).join('')}</div>`).join('');
   return replaceInner(html, grid, inner);
 }
@@ -539,8 +540,9 @@ function scripts(html) {
      first paint rather than after the page bundle. */
   if (!out.includes('js/stargo-forms.js')) out = out.replace('</body>', '<script src="js/stargo-forms.js"></script></body>');
   if (!out.includes('js/stargo-tabs.js')) out = out.replace('</body>', '<script src="js/stargo-tabs.js"></script></body>');
-  /* Website chat: inert until its one setting is filled in (js/stargo-chat.js says how). */
-  if (!out.includes('js/stargo-chat.js')) out = out.replace('</body>', '<script src="js/stargo-chat.js"></script></body>');
+  /* Website chat: inert until its one setting is filled in (js/stargo-chat.js says how). `defer` like the two privacy
+     scripts in <head> (tools/google-tag.mjs), so it runs after js/gos-privacy.js, whose notice it shows first. */
+  if (!out.includes('js/stargo-chat.js')) out = out.replace('</body>', '<script src="js/stargo-chat.js" defer></script></body>');
   if (out.includes('id="stargo-side-menu"') && !out.includes('js/stargo-side-menu.js')) out = out.replace('</body>', '<script src="js/stargo-side-menu.js"></script></body>');
   if (out.includes('data-stargo-video') && !out.includes('js/stargo-media.js')) out = out.replace('</body>', '<script src="js/stargo-media.js"></script></body>');
   /* Every template clip waits until the reader is near it, on every page.
@@ -798,13 +800,30 @@ function uniqueLayoutIds(html) {
   });
 }
 
+/**
+ * What a visitor agrees to before a form is sent (copy.mjs PRIVACY_FORMS). A Chinese page shows its two boxes in the
+ * HTML, required and not ticked, so they work without a script too. Any other page carries the three versions; only the
+ * notice of `other` is visible until js/gos-privacy.js has looked at the browser's time zone. js/stargo-forms.js
+ * refuses to send while a shown box is empty and reads the sentence for it from data-stargo-missing.
+ */
+function consentBlock(kind, lang) {
+  const texts = PRIVACY_FORMS[kind][lang];
+  const box = (name, text, on) => `<label class="stargo-consent-box"><input type="checkbox" name="${name}" value="yes" ${on ? 'required=""' : 'disabled=""'}/><span>${text}</span></label>`;
+  const part = (region, on) => {
+    const t = texts[region];
+    return `<div data-gos-region="${region}" data-stargo-missing="${escapeHtml(t.missing)}"${on ? '' : ' hidden=""'}>${t.use ? box('privacy_consent', t.use, on) : ''}${box('transfer_consent', t.transfer, on)}<p>${t.note}</p></div>`;
+  };
+  const inner = lang === 'zh' ? part('cn', true) : `${part('cn', false)}${part('eu', false)}<p data-gos-region="other">${texts.other}</p>`;
+  return `<div class="stargo-form-consent" data-gos-consent="" data-gos-version="${PRIVACY_VERSION}">${inner}</div>`;
+}
+
 function formMarkup(html, lang) {
   return html.replace(/<form\b[^>]*>[\s\S]*?<\/form>/g, form => {
     const isNews = /id="Subscribe"/.test(form);
-    /* data-stargo-to / -wa: the e-mail and WhatsApp the script's fallback
-       notice names when a submission cannot be confirmed (copy.mjs
+    /* data-stargo-to / -wa / -tel: the e-mail, WhatsApp and phone the script's
+       fallback notice names when a submission cannot be confirmed (copy.mjs
        CONTACT_INFO), so the script itself carries no address. */
-    form = form.replace(/<form\b/, `<form data-stargo-form="${isNews ? 'newsletter' : 'contact'}" data-stargo-to="${CONTACT_INFO.email}" data-stargo-wa="${CONTACT_INFO.whatsapp}"`).replace(/method="get"/, 'method="post" action="/api/contact"');
+    form = form.replace(/<form\b/, `<form data-stargo-form="${isNews ? 'newsletter' : 'contact'}" data-stargo-to="${CONTACT_INFO.email}" data-stargo-wa="${CONTACT_INFO.whatsapp}" data-stargo-tel="${CONTACT_INFO.phone}"`).replace(/method="get"/, 'method="post" action="/api/contact"');
     if (!form.includes('name="website"')) form = form.replace(/(<form[^>]*>)/, '$1<div class="stargo-hp" aria-hidden="true"><input aria-label="Website" name="website" type="text" tabindex="-1" autocomplete="off"/></div>');
     form = form.replace(/<input\b[^>]*>/g, tag => {
       if (/type="email"/.test(tag)) return tag.replace('<input ', `<input autocomplete="email" aria-label="${lang === 'zh' ? '邮箱' : 'Email'}" `);
@@ -812,8 +831,10 @@ function formMarkup(html, lang) {
       if (/name="(?:Subject|Last-Name)"/.test(tag)) return tag.replace('<input ', `<input autocomplete="organization" aria-label="${lang === 'zh' ? '公司' : 'Company'}" `);
       return tag;
     });
-    const consent = lang === 'zh' ? '提交前请阅读<a href="privacy.html">隐私政策</a>。这些信息只用于处理你的申请。' : 'Please read our <a href="privacy.html">Privacy Policy</a> before submitting. We use these details only to respond to your request.';
-    return form.replace('</form>', `<p class="stargo-form-consent">${consent}</p></form>`);
+    /* The consent boxes stand before the button, so a keyboard and a screen reader meet them before sending. */
+    const submit = form.match(/<input\b[^>]*type="submit"[^>]*>/);
+    if (!submit) throw new Error('chrome: a form has no submit button to put the consent boxes before');
+    return form.replace(submit[0], () => consentBlock(isNews ? 'newsletter' : 'contact', lang) + submit[0]);
   }).replace(/(<div class="stargo-hp" aria-hidden="true"><input )aria-label="Website"( name="website")/g, `$1aria-label="${HONEYPOT_LABEL[lang]}"$2`);
 }
 

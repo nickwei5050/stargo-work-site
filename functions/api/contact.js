@@ -23,6 +23,11 @@
  * No credentials go to the browser, and none are logged: a Resend refusal is
  * logged with its HTTP status and Resend's message only.
  * Provider idempotency handles retry deduplication across Worker instances.
+ *
+ * Consent (2026-12-24, the review record in the private control repository): the page shows its boxes by region (js/gos-privacy.js), and
+ * the rule is checked again here, because a request can come from anywhere. A Chinese form and a visitor in mainland
+ * China need both boxes, a visitor in the EEA, the UK or Switzerland the one for the transfers. Without them nothing is
+ * sent on, and the answer says in the form's language which box is missing.
  */
 const DEFAULT_TO = 'sales@stargogrowth.com';
 const DEFAULT_FROM = 'Stargo Work <onboarding@resend.dev>';
@@ -30,6 +35,33 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), { status
 const clean = v => v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim();
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const MAX_BODY = 65536;
+const PHONE = '+86 187 7512 7878';   // tools/copy.mjs CONTACT_INFO.phone, repeated like DEFAULT_TO
+const CONSENT_KEYS = ['privacy_consent', 'transfer_consent', 'consent_region', 'consent_version'];
+/** What the visitor agreed to, and which required box is missing. `valid` is false for values the form cannot send. */
+function readConsent(data, zh) {
+  const text = k => (typeof data[k] === 'string' ? data[k].trim() : '');
+  const said = k => ['yes', 'on', 'true'].includes(text(k)) || data[k] === true;
+  const sent = text('consent_region'), version = text('consent_version');
+  // A Chinese form asks for both boxes wherever the browser is, so it cannot be sent as "other".
+  const region = zh ? 'cn' : sent;
+  const needed = region === 'cn' ? ['privacy_consent', 'transfer_consent'] : region === 'eu' ? ['transfer_consent'] : [];
+  return {
+    valid: ['', 'cn', 'eu', 'other'].includes(sent) && /^(?:\d{4}-\d{2}-\d{2})?$/.test(version),
+    missing: needed.filter(k => !said(k)),
+    // "<version>;region=<r>;use=yes;transfer=yes": only what was asked and answered. The caller adds the time.
+    record: [version || 'unknown', 'region=' + (region || 'unknown'), ...(said('privacy_consent') ? ['use=yes'] : []), ...(said('transfer_consent') ? ['transfer=yes'] : [])].join(';'),
+    region,
+  };
+}
+function consentMessage({ missing, region }, zh, isNews) {
+  if (zh) {
+    const what = missing.map(k => (k === 'privacy_consent' ? '同意处理您填写的信息' : '单独同意信息出境')).join('、');
+    return `还没有提交。请先勾选：${what}。` + (isNews ? '' : `不同意信息出境的，请打电话 ${PHONE} 联系我们。`);
+  }
+  const where = region === 'eu' ? (isNews ? 'the transfer of your e-mail address to Singapore' : 'the transfer of your details to China and Singapore') : 'sending your details abroad';
+  const what = missing.map(k => (k === 'privacy_consent' ? 'the use of your details' : where)).join(' and ');
+  return `Not sent yet. Please tick the box for your consent to ${what}.` + (isNews ? '' : ` If you do not agree, please call us at ${PHONE}.`);
+}
 const fieldKey = f => {
   // New clients send stable keys. Cached clients still use translated labels.
   const raw = (f.key ?? f.label).toLowerCase().replace(/[\s*：:._-]/g, '');
@@ -72,7 +104,7 @@ function e164(raw, zh) {
   // A mainland mobile typed without its country code; only assumed on the Chinese pages.
   return zh && /^1[3-9]\d{9}$/.test(digits) ? '+86' + digits : '';
 }
-function chatwootLead(fields, lang, page, siteOrigin) {
+function chatwootLead(fields, lang, page, siteOrigin, consent) {
   const zh = /^zh/i.test(lang || '');
   const attrs = { lead_type: 'contact_form' };
   const details = [];
@@ -97,7 +129,8 @@ function chatwootLead(fields, lang, page, siteOrigin) {
       timestamp: new Date().toUTCString(),
       referer_url: referer,
     },
-    custom_attributes: attrs,
+    // The proof of consent belongs to this conversation, not to the contact and not to the message text.
+    custom_attributes: { ...attrs, privacy_consent: consent + ';at=' + new Date().toISOString() },
   };
 }
 async function pushChatwoot(token, lead) {
@@ -123,9 +156,9 @@ async function pushChatwoot(token, lead) {
   } finally { clearTimeout(timer); }
 }
 /* Never throws: it runs inside the handler's try block, after the mail was accepted. */
-function queueChatwoot(context, token, fields, lang, page, siteOrigin) {
+function queueChatwoot(context, token, fields, lang, page, siteOrigin, consent) {
   try {
-    const task = pushChatwoot(token, chatwootLead(fields, lang, page, siteOrigin));
+    const task = pushChatwoot(token, chatwootLead(fields, lang, page, siteOrigin, consent));
     if (typeof context.waitUntil === 'function') context.waitUntil(task);
   } catch (e) { console.error('contact: Chatwoot push failed', 'queue', e?.name || 'error'); }
 }
@@ -145,7 +178,7 @@ export async function onRequestPost(context) {
   if (!['contact', 'newsletter'].includes(data.form)) return json({ ok: false, error: 'form' }, 400);
   if (typeof data.website === 'string' && clean(data.website)) return json({ ok: true });
   const raw = data.fields === undefined
-    ? Object.entries(data).filter(([k]) => !['website', 'form', 'lang', 'page'].includes(k)).map(([label, value]) => ({ label, value }))
+    ? Object.entries(data).filter(([k]) => !['website', 'form', 'lang', 'page', ...CONSENT_KEYS].includes(k)).map(([label, value]) => ({ label, value }))
     : data.fields;
   if (!Array.isArray(raw) || raw.length > 40 || raw.some(f => !f || typeof f.label !== 'string' || f.label.length > 80 || typeof f.value !== 'string' || f.value.length > 5000 || (f.key !== undefined && (typeof f.key !== 'string' || f.key.length > 80)))) return json({ ok: false, error: 'validation' }, 422);
   if (['lang', 'page'].some(k => data[k] !== undefined && (typeof data[k] !== 'string' || data[k].length > (k === 'lang' ? 10 : 2000)))) return json({ ok: false, error: 'validation' }, 422);
@@ -156,12 +189,18 @@ export async function onRequestPost(context) {
   const name = names[0]?.value || '';
   const isNews = data.form === 'newsletter';
   if (emails.length !== 1 || !EMAIL.test(email || '') || email.length > 254 || (!isNews && (names.length !== 1 || !name || name.length > 256))) return json({ ok: false, error: 'validation' }, 422);
+  const zh = /^zh/i.test(data.lang || '');
+  const consent = readConsent(data, zh);
+  if (!consent.valid) return json({ ok: false, error: 'validation' }, 422);
+  if (consent.missing.length) return json({ ok: false, error: 'consent', missing: consent.missing, message: consentMessage(consent, zh, isNews) }, 400);
   const id = request.headers.get('Idempotency-Key') || crypto.randomUUID();
   if (!/^[a-zA-Z0-9_-]{16,128}$/.test(id)) return json({ ok: false, error: 'idempotency-key' }, 400);
   if (!env.RESEND_API_KEY) return json({ ok: false, error: 'not-configured' }, 503);
   // Do not add server timestamps/country here: retries must serialize identically.
   const lines = fields.filter(f => f.value).map(f => f.label + ': ' + f.value);
   lines.push('', 'Language: ' + (clean(data.lang || '') || '-'), 'Page: ' + (clean(data.page || '') || '-'));
+  // A sign-up opens no conversation, so this mail is the only record of the consent. No time here either: the mail has its own.
+  if (isNews) lines.push('Consent: ' + consent.record);
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 8000);
   try {
@@ -179,7 +218,7 @@ export async function onRequestPost(context) {
       return json({ ok: false, error: 'upstream' }, 502);
     }
     const chatwootToken = String(env.CHATWOOT_WEBSITE_TOKEN || '').trim();
-    if (!isNews && chatwootToken) queueChatwoot(context, chatwootToken, fields, data.lang, data.page, new URL(request.url).origin);
+    if (!isNews && chatwootToken) queueChatwoot(context, chatwootToken, fields, data.lang, data.page, new URL(request.url).origin, consent.record);
     return json({ ok: true });
   } catch (e) {
     console.error('contact: Resend unreachable', ctrl.signal.aborted ? 'timeout after 8s' : String(e?.message || e).slice(0, 200));

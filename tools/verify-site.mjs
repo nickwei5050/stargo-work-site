@@ -6,8 +6,8 @@ import { changedImageBoxes } from './image-layout.mjs';
  *
  * Checks, per page: JavaScript errors, failed requests, requests that leave
  * the origin (this site must make none — its audience is behind the GFW and
- * a blocked CDN means a broken page; the one exception is the async Google tag,
- * stubbed here and required exactly once), pictures stretched by their size
+ * a blocked CDN means a broken page; Google's script too must not be asked for:
+ * it loads only after Accept, tools/verify-privacy.mjs), pictures stretched by their size
  * attributes, internal links that resolve to nothing, and Latin text that
  * survived localisation. Also takes a full-page
  * screenshot for the human pass.
@@ -16,10 +16,10 @@ import { changedImageBoxes } from './image-layout.mjs';
  * failure, not a pass.
  */
 import { SITE, req } from './paths.mjs';
-import { stubGoogleTag, GTM_HOST } from './google-tag.mjs';
+import { stubGoogleTag, GOOGLE_HOST } from './google-tag.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SITE_PAGES } from './chrome.mjs';
-import { launchOptions } from './browser-options.mjs';
+import { launchOptions, noticeAnswered } from './browser-options.mjs';
 
 const { chromium } = req('@playwright/test');
 
@@ -33,7 +33,7 @@ const PAGES = process.env.ONLY ? process.env.ONLY.split(',') : [...NAMES, ...NAM
 /** Latin tokens that are supposed to be there. */
 const ALLOWED = /^(STARGO|WORK|7\.0|AI|CRM|R[0-4]|E\d\d|WF\d\d|jq|json|fp\.[a-z-]+|tests?\/[\w./-]+|[\w.-]+\.(mjs|json)|Activepieces|Chatwoot|MoneyPrinterTurbo|WeKnora|Yente|OpenSanctions|Evolution|Console|Reddit|GEO|Identity|Spine|Playwright|Twenty|Firecrawl|Univer|ModLens|AgentTeams|Infinite|Canvas|Corey|Haines|Marketing|Skills|Puter|Windmill|ERPNext|Medusa|StaffDeck|PostHog|OpenAI|Codex|Channel|Plugin|SDK|Ava|Leo|Mia|Emma|Noah|Scout|Alex|Luna|Owen|Felix|Fiona|Sara|Tara|Moto|Verde|Distribuidora|Subscribe|CIF|Santos|IP67|INMETRO|SG-EM-750|Type-2|PROV-O|SQLite|MIT|OFL|SIL|GSAP|SplitText|ScrollTrigger|Lenis|Lottie|Webflow|jQuery|Inter|Display|Instrument|Serif|Mōno™?|Scalora|Startup|GreenSock|LICENSE|live-verified|demo-verified|pilot|roadmap|research-preview|test-[\w-]+|approval\/asked|DEMO-[\w-]+|first-party|registry|capabilities|workflows|providers|length|select|approvalRequired|true|campaign|DNA|GTM|KYC|MCP|ETL|provider|Open|Font|License|SIL|OFL|STARGO|Nothing|SG|Ontology|Forward|Deployed|Proactive|Evolution|Engine|Observer|Evaluation|Canary|Promote|Rollback|Foundation|Launch|Growth|Global|Acquisition|Enterprise|Custom|Cloud|Reddit|LinkedIn|Facebook|YouTube|WhatsApp|Email|Alibaba|Google|Maps|Trade|Signal|Revenue|Excel|ERP|Loop|Intelligence|Capabilities|Workforce|Quote|Studio|Execution|Customer|Unified|Inbox|Agent|Agents|Teams|Orchestrator|Follow-up|Market|Research|Importer|Dealer|Discovery|Buying|Committee|Product|Matching|Approval|Gate|Human-in-the-Loop|Scheduled|Routines|Event-Driven|Always-On|Pages|Cloudflare|Resend|HTML|CSS|tools\/visuals|WORK|Boss|Cockpit|Command|Center|Orbital|Workspace|Mission|Control|Execution|View|System|Map|App|Library|Desktop|Shell|Mobile|Companion|Notification|Voice|Console)$/;
 
-const browser = await chromium.launch(launchOptions());
+const browser = noticeAnswered(await chromium.launch(launchOptions()));
 let failures = 0;
 const summary = [];
 
@@ -46,8 +46,8 @@ for (const page of PAGES) {
   p.on('pageerror', (e) => errors.push(String(e).split('\n')[0]));
   p.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text().slice(0, 160)); });
   p.on('requestfailed', (r) => { if (!/\.(mp4|webm)(?:\?|$)/.test(r.url())) failed.push(r.url()); });
-  const gtm = await stubGoogleTag(p);
-  p.on('request', (r) => { const u = new URL(r.url()); if (u.origin !== new URL(BASE).origin && u.host !== GTM_HOST) external.add(u.host); });
+  const google = await stubGoogleTag(p);
+  p.on('request', (r) => { const u = new URL(r.url()); if (u.origin !== new URL(BASE).origin && u.host !== GOOGLE_HOST) external.add(u.host); });
 
   let status = 0;
   try {
@@ -98,8 +98,8 @@ for (const page of PAGES) {
   ])];
   const dangling = [...new Set(hrefs.filter((h) => h === '#' || h === ''))].length;
 
-  // The Google tag (tools/google-tag.mjs) is the one off-origin script, loaded exactly once.
-  if (gtm.length !== 1) errors.push(`Google tag requested ${gtm.length} times`);
+  // Visit statistics (tools/google-tag.mjs): nothing goes to Google unless the visitor accepts, and nobody did here.
+  if (google.length) errors.push(`Google was asked ${google.length} time(s) without consent: ${google[0]}`);
   const ok = status === 200 && errors.length === 0 && failed.length === 0 && external.size === 0 && broken.length === 0;
   if (!ok) failures++;
   summary.push({ page, status, height: H, errors, failed: failed.slice(0, 5), external: [...external], broken, hashLinks: dangling, latinResidue: residue.slice(0, 25) });

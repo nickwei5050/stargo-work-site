@@ -41,6 +41,9 @@ export const SECONDARY = [
   { href: 'terms.html', label: B('使用条款', 'Terms') },
   { href: 'notices.html', label: B('第三方声明', 'Notices') },
 ];
+/** Shows the notice about visit statistics again (js/consent-banner.js takes the click). Footer only: a control, not a
+    page. tools/page-dates.mjs leaves it out of the page's fingerprint, like the design credit. */
+export const COOKIE_LINK = { href: 'privacy.html#cookie-settings', label: B('Cookie 设置', 'Cookie settings') };
 /** The sister site for the marketing-system service (B2B website, SEO/GEO, content):
     overlay menu, footer and pricing page. External, so never in SITE_PAGES. */
 export const GROWTH_LINK = { href: 'https://stargogrowth.com/', label: B('营销体系搭建', 'Marketing systems'), external: true };
@@ -72,6 +75,9 @@ export const SITE_URL = 'https://stargowork.com';
    profile, official site, or sameAs of this organization, so it is not a
    contact channel here. */
 export const LEGAL_ENTITY = '广西博韦尔传媒科技有限公司';
+/** Its English name and its unified social credit code, for the privacy policy and the consent texts. */
+export const LEGAL_ENTITY_EN = 'Guangxi Bowell Media Technology Co., Ltd.';
+export const CREDIT_CODE = '91450200MAA7N29R06';
 /** STARGO WORK is a product of Stargo Growth 星启出海 (same legal entity). Shown under the copyright on every page so
     search engines and AI assistants connect the two brands instead of confusing them with other "Stargo" companies.
     2026-11-08: Qwen and Hunyuan read "旗下产品" and still called Stargo Growth a module of STARGO WORK, so the line now
@@ -138,6 +144,9 @@ export const CONTACT_UI = {
   copyWechat: B('复制微信号', 'Copy WeChat ID'),
   wechatCopied: B('微信号已复制', 'WeChat ID copied'),
   call: B('致电', 'Call'),
+  /* Under the list, beside the address (2026-12-24): a direct e-mail reaches a mailbox abroad without the question the
+     form asks first. */
+  emailNote: B('在中国大陆的，请用表单、电话或微信询价，不要直接发邮件：我们的邮箱由新加坡公司 GNAME 提供（见<a href="privacy.html#transfer">隐私政策第 6 节</a>）。', 'If you are in mainland China, please use the form, the phone or WeChat instead of e-mail: our mailbox is run by GNAME, a company in Singapore (see <a href="privacy.html#transfer">section 6 of the privacy policy</a>).'),
 };
 
 /** Strings shared by every Mono page (footer, contact band, tooltips). */
@@ -205,7 +214,7 @@ export const CHROME = [
   ['placeholder="Email"', B('placeholder="邮箱"', 'placeholder="Email"')],
   ['value="Contact us"', B('value="发送"', 'value="Send"')],
   ['value="Contact Us"', B('value="发送"', 'value="Send"')],
-  ['By contacting us, you accept our', B('提交即表示你同意我们的', 'By contacting us, you agree to our')],
+  ['By contacting us, you accept our', B('另见', 'See also our')],   // 2026-12-24: sending a form is not consent to the terms or the policy; the boxes in the form ask (PRIVACY_FORMS)
   ['>Terms</a> and <', B('>使用条款</a>与<', '>Terms</a> and <')],
   ['>Terms<', B('>使用条款<', '>Terms<')],
   ['>Privacy Policy<', B('>隐私政策<', '>Privacy Policy<')],
@@ -251,7 +260,7 @@ export const META = {
   'notices.html': { title: B('第三方声明', 'Third-party notices'), description: B('运行时库、字体、图片素材与上游软件的许可与署名。', 'Licenses and attribution for runtime libraries, fonts, imagery and upstream software.') },
   'about.html': { title: B('关于 · 从实际业务出发', 'About: built around real work'), description: B('STARGO WORK 从主动获客和外贸销售做起，连上企业经营、内容生产与数字员工。把工作交给 AI，把决定权留在企业。', 'Connect acquisition, trade sales, business operations, creative work and AI roles. Delegate the work while people retain decision authority.') },
   'blog.html': { title: B('业务实践与产品解读', 'Business practice and product guides'), description: B('讲清客户开发、销售报价、企业知识、数字员工协作和管理，用实际业务流程说明 AI 怎样参与日常工作。', 'Explore customer acquisition, sales, quotes, enterprise knowledge, AI teamwork and management through practical workflow explanations.') },
-  'privacy.html': { title: B('隐私政策', 'Privacy policy'), description: B('本站收集什么、为什么收集、保存多久，以及你的权利。', 'What this site collects, why, for how long, and your rights.') },
+  'privacy.html': { title: B('隐私政策', 'Privacy policy'), description: B('STARGO WORK 官网收集哪些信息、用来做什么、存放在哪里、谁会接触到、保存多久，以及您怎样查阅、更正和删除。', 'Which data the STARGO WORK website collects and why, where it is stored, who receives it, how long we keep it, and how to see, correct or delete it.') },
   'terms.html': { title: B('使用条款', 'Terms of use'), description: B('使用本网站的条款：内容、知识产权、价格说明与责任。', 'Terms for using this website: content, intellectual property, pricing notes and liability.') },
   '404.html': { title: B('404', '404'), description: B('页面不存在。', 'Page not found.') },
 };
@@ -1419,53 +1428,235 @@ export const NOT_FOUND = {
 
 /* =============================================================== legal === */
 
+/**
+ * The date of the privacy policy and the version of every consent text, one constant for both (2026-12-24, privacy
+ * review, the review record in the private control repository). It stands under the policy's title, in the forms as data-gos-version and
+ * in the consent record of each inquiry. js/stargo-chat.js cannot import it and repeats it as VERSION;
+ * tools/verify-privacy.mjs checks that the two are the same. Change it when a consent text says something new.
+ */
+export const PRIVACY_VERSION = '2026-12-24';
+const PRIVACY_DATE = B('更新日期：2026 年 12 月 24 日', 'Last updated: 2026-12-24');
+
+/**
+ * The consent texts of the two kinds of form (tools/chrome.mjs formMarkup). js/gos-privacy.js shows one part per
+ * visitor: `cn` on every Chinese page and for browsers set to a mainland China time zone, `eu` for the EEA, the UK and
+ * Switzerland, `other` for everybody else. The boxes are never ticked in advance and are never joined: using the details
+ * and sending them abroad are two questions. A Chinese page needs only `cn`. `missing` is what js/stargo-forms.js says
+ * when a box is not ticked. functions/api/contact.js applies the same rule on the server.
+ * The newsletter has its own sentences: another purpose, fewer companies (no inbox system, no WeCom).
+ */
+const PHONE_LINK = `<a href="${CONTACT_INFO.phoneHref}">${CONTACT_INFO.phone}</a>`;
+const MAIL_LINK = `<a href="mailto:${CONTACT_INFO.email}">${CONTACT_INFO.email}</a>`;
+export const PRIVACY_FORMS = {
+  contact: {
+    zh: {
+      cn: {
+        use: `我已阅读<a href="privacy.html">《隐私政策》</a>，同意${LEGAL_ENTITY}为答复这次咨询、安排演示、报价和相关沟通处理我填写的信息和随表单发出的信息（见政策第 2 节）。`,
+        transfer: `我单独同意把这些信息传输到境外：存放在${LEGAL_ENTITY}自己管理的美国服务器上；网站和加密备份由美国公司 Cloudflare, Inc. 提供；通知邮件由美国公司 Resend 发出，进入新加坡公司 GNAME.COM PTE. LTD. 的邮箱，给我的回信也从这个邮箱发。详见<a href="privacy.html#transfer">隐私政策第 6 节</a>。`,
+        note: `不同意信息出境，也可以咨询：请打电话 ${PHONE_LINK} 或加微信 ${CONTACT_INFO.wechat}。请不要填写身份证号、银行账户等敏感信息。同意以后可以随时撤回。`,
+        missing: `请先勾选上面的两项同意，再提交。不同意信息出境的，请打电话 ${CONTACT_INFO.phone} 联系我们。`,
+      },
+    },
+    en: {
+      cn: {
+        use: `I have read the <a href="privacy.html">privacy policy</a> and agree that ${LEGAL_ENTITY_EN} uses the details I enter and those sent with the form (section 2) to answer this inquiry, arrange a demo, prepare a quote and write to me about it.`,
+        transfer: `I separately agree that these details are sent abroad: they are stored on a server in the United States that ${LEGAL_ENTITY_EN} manages itself; Cloudflare, Inc. (United States) provides the website and the encrypted backups; Resend (United States) sends the notification e-mail to a mailbox of GNAME.COM PTE. LTD. (Singapore), and replies to me are sent from that mailbox. See <a href="privacy.html#transfer">section 6 of the privacy policy</a>.`,
+        note: `If you do not agree to this transfer, you can still reach us: call ${PHONE_LINK} or add us on WeChat (${CONTACT_INFO.wechat}). Please do not enter ID numbers, bank details or other sensitive information. You can withdraw your consent at any time.`,
+        missing: `Please tick both boxes above before you send the form. If you do not agree to the transfer, please call us at ${CONTACT_INFO.phone}.`,
+      },
+      eu: {
+        transfer: `I explicitly consent to the transfer of my inquiry details to Tencent (WeCom) in China for notifications and to GNAME, a company in Singapore, for e-mail. Neither country has an EU or UK adequacy decision, and no other safeguard under data protection law covers these transfers. Public authorities may access my information, and I may have limited rights and legal remedies. I can withdraw my consent at any time by writing to ${MAIL_LINK}; this does not affect transfers already made. See <a href="privacy.html#transfer">section 6 of the privacy policy</a>.`,
+        note: `If you do not agree, please call us at ${PHONE_LINK} instead. Your details are stored on a server in the United States and read by our team in China. <a href="privacy.html">Privacy policy</a>`,
+        missing: `Please tick the box above before you send the form. If you do not agree, please call us at ${CONTACT_INFO.phone} instead.`,
+      },
+      other: 'We use these details to answer your inquiry. They are stored in the United States and read by our team in China. <a href="privacy.html">Privacy policy</a>',
+    },
+  },
+  newsletter: {
+    zh: {
+      cn: {
+        use: `我已阅读<a href="privacy.html">《隐私政策》</a>，同意${LEGAL_ENTITY}用我的邮箱给我发送 STARGO WORK 产品更新。`,
+        transfer: '我单独同意把我的邮箱地址传输到境外：由美国公司 Cloudflare, Inc. 和 Resend 传送，存放在新加坡公司 GNAME.COM PTE. LTD. 的邮箱里。详见<a href="privacy.html#transfer">隐私政策第 6 节</a>。',
+        note: `没有固定的发送时间。退订或撤回同意，随时写信到 ${MAIL_LINK} 即可。`,
+        missing: '请先勾选上面的两项同意，再订阅。',
+      },
+    },
+    en: {
+      cn: {
+        use: `I have read the <a href="privacy.html">privacy policy</a> and agree that ${LEGAL_ENTITY_EN} uses my e-mail address to send me STARGO WORK product updates.`,
+        transfer: 'I separately agree that my e-mail address is sent abroad: Cloudflare, Inc. and Resend (both United States) pass it on, and it is kept in a mailbox of GNAME.COM PTE. LTD. (Singapore). See <a href="privacy.html#transfer">section 6 of the privacy policy</a>.',
+        note: `There is no fixed schedule. To unsubscribe or withdraw your consent, write to ${MAIL_LINK} at any time.`,
+        missing: 'Please tick both boxes above before you subscribe.',
+      },
+      eu: {
+        transfer: 'I explicitly consent to the transfer of my e-mail address to GNAME, a company in Singapore that runs our mailbox. Singapore has no EU or UK adequacy decision, and no other safeguard under data protection law covers this transfer. Public authorities may access my information, and I may have limited rights and legal remedies. See <a href="privacy.html#transfer">section 6 of the privacy policy</a>.',
+        note: `We use your address to send STARGO WORK product updates, without a fixed schedule. To unsubscribe or withdraw your consent, write to ${MAIL_LINK} at any time; this does not affect transfers already made. <a href="privacy.html">Privacy policy</a>`,
+        missing: 'Please tick the box above before you subscribe.',
+      },
+      other: `We use your address to send STARGO WORK product updates, without a fixed schedule. It is kept in a mailbox that a company in Singapore runs for us and is read by our team in China. To unsubscribe, write to ${MAIL_LINK} at any time. <a href="privacy.html">Privacy policy</a>`,
+    },
+  },
+};
+
+/** A table of the policy. On a phone each row becomes a card and every cell carries its column's name (data-label,
+    css/stargo-fusion.css .stargo-policy-table); the roles keep it a table for a screen reader there too. */
+const policyTable = (label, heads, rows) => `<div class="stargo-policy-table"><table role="table" aria-label="${label}"><thead role="rowgroup"><tr role="row">${heads.map((h) => `<th role="columnheader" scope="col">${h}</th>`).join('')}</tr></thead><tbody role="rowgroup">${rows.map((r) => {
+  if (r.length !== heads.length || r.some((c) => !c)) throw new Error(`copy: a row of the policy table "${label}" is not complete`);
+  return `<tr role="row">${r.map((c, i) => `<td role="cell" data-label="${heads[i]}">${c}</td>`).join('')}</tr>`;
+}).join('')}</tbody></table></div>`;
+const GOOGLE_FORM = 'https://support.google.com/policies/troubleshooter/7575787';
+const out = (href, text = href.replace(/^https:\/\/|\/$/g, '')) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+const mail = (address) => `<a href="mailto:${address}">${address}</a>`;
+
 /** Privacy policy and terms of use: real pages, not placeholder anchors. */
 export const LEGAL = {
   privacy: {
-    /* 2026-12-08: the mail relay (Resend, since 2026-11-10), the contact-form
-       conversation in Chatwoot and the chat's AI assistant (both since
-       2026-11-24) are running, so 「…配置完成后 / 启用后 / 接入后」 became plain
-       statements; what is processed, where and by whom did not change. */
-    date: B('2026 年 12 月 8 日生效', 'Effective 2026-12-08'),
+    /* 2026-12-24, rewritten: every sentence was checked against the running systems (where the data is stored, who
+       receives it, how long it stays) and is listed in the review record in the private control repository. Facts, not intentions: a
+       change of server, mail provider, AI model or form needs a new version here first. tools/verify-privacy.mjs reads
+       the BUILT pages. The order of the sections is the same in both languages; section 6 carries #transfer, which the
+       forms and the chat notice link to, and section 4 #cookie-settings (js/consent-banner.js). */
+    date: PRIVACY_DATE,
     h1: B('隐私政策', 'Privacy policy'),
     body: B(`
-<p>本政策说明 STARGO WORK 官方网站（以下简称“本站”）收集哪些信息、为什么收集、保存多久，以及你拥有的权利。本站由${LEGAL_ENTITY}（中国广西柳州）运营。</p>
-<h4>我们收集什么</h4>
+<p>这份政策说明 STARGO WORK 官方网站 stargowork.com 怎样处理您的个人信息。它只管这个网站，不包括 STARGO WORK 软件和客户端；那部分的问题，请按第 1 节的方式问我们。</p>
+<p><strong>这次改了什么：</strong>写明信息存放在美国、谁会接触到、传到哪些国家；提交表单和开始聊天前请您单独同意信息出境；Google Analytics 改为您同意以后才加载；保存期限改为从最后一次联系算起。</p>
+<h4>1. 谁负责您的信息</h4>
+<p><strong>${LEGAL_ENTITY}</strong>（统一社会信用代码 ${CREDIT_CODE}，中国广西柳州）运营这个网站，并决定怎样处理您的信息。STARGO WORK 是它的产品。网站、询盘收件箱和聊天都由我们自己维护。</p>
+<p>联系人：${CONTACT_INFO.person}。电话和 WhatsApp：${PHONE_LINK}。微信：${CONTACT_INFO.wechat}。邮箱：${MAIL_LINK}。关于个人信息的问题、请求和投诉都可以找我们。</p>
+<h4>2. 收集什么，用来做什么</h4>
+${policyTable('收集什么，用来做什么', ['什么时候', '哪些信息', '用来做什么', '依据', '保存多久'], [
+    ['您提交演示申请或联系表单', '必填：姓名、邮箱。选填：公司、WhatsApp、行业、目标市场、团队规模、现有系统、希望 AI 先改善什么、留言。随表单一起发出：您从定价页选的方案、页面语言、您所在页面的完整网址（可能带有广告或活动参数）、提交时间、您勾选的同意', '答复您、安排演示、报价和后续沟通', '您的同意', '最后一次联系后最长 24 个月'],
+    ['您订阅产品更新', '邮箱（必填）、页面语言、页面网址、提交时间、您勾选的同意', '给您发送 STARGO WORK 产品更新', '您的同意', '退订后删除，最长不超过最后一次给您发送后 24 个月'],
+    ['您使用网站聊天', '您输入的文字、上传的文件，以及您主动留下的姓名、邮箱、电话；浏览器和版本、操作系统、设备、语言、您写信时所在的页面和您从哪里来；您对聊天说明的同意', '回答您的问题，需要时转给工作人员，把您没有看到的回复发到您留的邮箱', '您的同意', '最后一次联系后最长 24 个月；AI 客服系统里的那一份 180 天'],
+    ['您打电话、加微信、用 WhatsApp 或发邮件', '您的号码、账号或邮箱，以及您告诉我们的内容', '答复您和后续沟通', '您主动联系我们时的同意', '最后一次联系后最长 24 个月'],
+    ['您打开网页', 'IP 地址、浏览器信息、访问时间和网址。您从 ChatGPT、DeepSeek 这类 AI 助手点进来时，还会记一次数：是哪个助手、哪个页面、哪个国家，这一项不含 IP 地址', '把网页传给您，防止攻击，排查故障，了解哪些 AI 助手把人带到这里', '打开网页所必需；保障网络安全的法定义务', '技术日志最多 7 天；计数约三个月；Cloudflare 自己的安全记录按它的规定'],
+    ['您同意访问统计以后', 'Cookie 里的编号、IP 地址、浏览的页面、来源网站、浏览器和设备、大致位置', '了解哪些页面有用（见第 4 节）', '您的同意', '和 Cookie 编号关联的记录 14 个月后删除'],
+    ['您下载客户端', 'Windows 和 macOS 安装包由 GitHub 提供，GitHub 会收到您的 IP 地址和浏览器信息。安卓安装包从本网站下载', '把安装包传给您', '您主动下载', '按 GitHub 的隐私政策'],
+  ])}
+<p>没有姓名和邮箱，我们没法答复您；其他内容可以不填。<strong>请不要在表单、聊天或邮件里写身份证号、银行账户、健康状况等敏感信息。</strong></p>
+<p>咨询按固定规则排先后：国家、产品、资料是否完整、有没有公司网站。<strong>回不回、怎么回，由人决定，没有自动决定。</strong></p>
+<h4>3. AI 客服</h4>
+<p>您点开聊天、看过说明并点“开始咨询”以后，聊天程序才会加载。<strong>先回答您的是 AI 客服，不是真人，回答由人工智能生成。</strong>AI 写的回答，末尾标有“（AI 生成）”。您输入的文字会原样发给下面两家公司：</p>
 <ul>
-<li><strong>你主动提交的信息。</strong>通过联系表单或订阅表单提交的姓名、邮箱、公司、WhatsApp、行业、目标市场、团队规模、现有系统与留言内容，以及你在在线咨询窗口里发送的内容。这些信息仅用于回复你的咨询、安排演示和发送你订阅的产品更新。</li>
-<li><strong>技术日志。</strong>本站托管在 Cloudflare Pages。访问时的 IP 地址、浏览器类型和请求时间会出现在托管方的标准访问日志中，用于安全防护与故障排查；本站不据此建立访客画像。</li>
-<li><strong>Cookie 与本地存储。</strong>本站加载 Google 代码（Google Tag Manager，容器 GTM-NJL2ZDR8），用于 Google Analytics 等访问统计：它会把你浏览的页面、来源、设备和大致位置发给 Google，并在你的浏览器里设置 Cookie。从欧洲经济区、英国或瑞士访问时，本站会先显示 Cookie 提示，你点“同意”后才设置这些 Cookie；其他地区在页面加载时设置。同意前，Google 只会收到不带 Cookie 和标识的统计信号；点“拒绝”会删除已设置的 Google Analytics Cookie。你的选择保存在浏览器本地存储的 gos-consent 里，可随时<a id="cookie-settings" href="#cookie-settings">更改 Cookie 选择</a>。本站不投放广告，广告相关的信号始终关闭。Google 按<a href="https://policies.google.com/privacy" rel="noopener">其隐私政策</a>在美国及其他国家处理这些数据；你可以在浏览器里屏蔽或清除这些 Cookie，或安装 <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics 停用插件</a>。本站不使用广告 Cookie；除上述 Google 代码外，字体、图片与脚本都从本站自身域名加载。另一个例外是在线咨询窗口：只有你点击打开时，才会从我们的客服系统 chat.stargogrowth.com（基于 Chatwoot）加载，并在你的浏览器里保存 Cookie 和本地数据以保持这段对话；不打开就不会加载，也不会设置。</li>
+<li><strong>DeepSeek（中国）</strong>写回答。它收到您的问题、网站资料里相关的段落，以及同一段聊天里最多三组以前的问答。使用的模型是 DeepSeek，备案号 Beijing-DeepseekChat-202404280016。</li>
+<li><strong>OpenAI（美国）</strong>帮助查找资料。它只收到您当前的问题。</li>
 </ul>
-<h4>如何使用与共享</h4>
-<p>提交时，表单内容先发到本站托管在 Cloudflare 上的接口校验，再通过 Resend 投递到 ${CONTACT_INFO.email}，用于处理你的请求。我们不出售你的信息；除完成托管、投递所需的服务商、下文所述为在线咨询生成回复的 AI 模型服务、上文所述用于访问统计的 Google 和法律要求外，不向第三方共享。联系表单的内容还会在我们的客服系统中创建一条会话，便于我们回复，订阅表单不会进入该系统；在线咨询的对话和这些会话保存在该系统中。你在在线咨询窗口里发送的内容会交给 AI 模型服务（DeepSeek）生成回复，需要时转给同事。除此之外，本接口不会把表单内容写入数据库。</p>
-<p>若邮件暂时无法投递或无法确认投递，页面会保留你填写的内容并提示重试，同时提供邮件链接。只有你主动点击该链接，才会打开自己的邮件客户端；这不代表在线提交已经成功。</p>
-<h4>保存期限</h4>
-<p>咨询信息在处理完毕后最多保存 24 个月；订阅邮箱在你退订前保留。你可以随时要求删除。</p>
-<h4>你的权利</h4>
-<p>你可以随时查询、更正或删除我们保存的你的个人信息，或退订：发送邮件到 ${CONTACT_INFO.email}，或通过 WhatsApp ${CONTACT_INFO.whatsapp} 联系我们。我们会在 15 个工作日内回复。</p>
-<h4>未成年人</h4>
-<p>本站面向企业用户，不面向未满 18 周岁的个人收集信息。</p>
-<h4>政策更新</h4>
-<p>政策更新时，本页顶部的生效日期会随之变化。重大变更会在本站显著位置提示。</p>`,
+<p>您随时可以输入“转人工”。您留了邮箱、又没有看到回复时，我们会从 ${CONTACT_INFO.email} 把回复发给您。您在表单里填写的内容不会发给 AI。觉得回答有误或者侵害了您的权益，请按第 1 节的方式告诉我们，我们在 15 个工作日内答复。</p>
+<h4>4. Cookie 和浏览器里保存的东西</h4>
+<p><strong>访问统计默认关闭，您同意以后才开始。</strong>我们用 Google Analytics 4 看哪些页面有用。您点“同意”以前，网页不会向 Google 请求任何内容。同意以后，Google 会写入 Cookie，您的 IP 地址、浏览的页面、来源网站、设备信息和大致位置（例如城市）会传输给美国的 Google LLC。它还会记录滚动、点击外部链接、站内搜索、播放视频、下载文件和是否提交了咨询，不记录您填写的内容。账号由我们管理，只有我们的员工能看到统计结果。我们把 Google Analytics 设成 14 个月后删除用户级数据，并关闭了 Google 信号和广告个性化。拒绝不影响浏览和咨询。您可以随时改主意：<a id="cookie-settings" href="#cookie-settings">Cookie 设置</a>。撤回以后，已经写入的统计 Cookie 会删除，不再发送新的记录；以前的记录我们已经认不出是谁的，会留到 14 个月期满。</p>
+<p>浏览器发出 Global Privacy Control 或 Do Not Track 信号的，我们当作您不同意，也不再弹出来问；您在通知里点了“同意”的，以您点的为准。</p>
+${policyTable('Cookie 和浏览器里保存的东西', ['名称', '谁写的', '做什么', '多久'], [
+    ['_ga、_ga_ 开头的 Cookie', 'Google，您同意统计以后', '分辨是不是同一个浏览器，统计访问', '最长 400 天'],
+    ['cw_conversation（Cookie）', '我们的客服系统，您开始聊天以后', '下次打开时接着原来的聊天', '365 天'],
+    ['cf_clearance（Cookie）', 'Cloudflare，需要检查访问是否来自程序时', '记住检查结果，防止网站被滥用', '由 Cloudflare 设定'],
+    ['gos-consent（本地存储）', '本网站，您在统计通知里作出选择以后', '记住您的选择，免得每一页都问', '直到您清除浏览器数据'],
+    ['gos-chat-notice（本地存储）', '本网站，您点“开始咨询”以后', '记住您看过聊天说明和当时的选择', '直到您清除浏览器数据'],
+    ['stargo-intro（会话存储）', '本网站首页', '记住开场动画已经放过', '关掉标签页为止'],
+  ])}
+<h4>5. 谁会接触到您的信息</h4>
+<p>我们在中国的员工查看和处理您的信息。下面这些公司为我们提供服务，或者在您主动使用时接触到您的信息：</p>
+${policyTable('谁会接触到您的信息', ['公司', '国家', '做什么', '哪些信息', '联系方式'], [
+    ['Cloudflare, Inc.', '美国', '传送网页，接收表单，防攻击，保存加密备份', '您的 IP 地址和浏览器信息、表单内容、备份里的咨询和聊天', `${mail('dpo@cloudflare.com')}；行使权利 ${mail('sar@cloudflare.com')}；101 Townsend St., San Francisco, CA 94107, USA`],
+    ['Plus Five Five, Inc.（Resend）', '美国', '发送表单的通知邮件', '表单内容、订阅的邮箱', `${mail('privacy@resend.com')}；2261 Market Street #5039, San Francisco, CA 94114, USA`],
+    ['GNAME.COM PTE. LTD.', '新加坡', `提供 ${CONTACT_INFO.email} 这个邮箱`, '新咨询的通知、订阅的邮箱、您和我们之间的邮件', `${mail('legal@gname.com')}；+65 6518 9986`],
+    ['深圳市腾讯计算机系统有限公司（企业微信）', '中国', '把新咨询通知到我们的员工', '姓名、联系方式、留言或聊天内容、来源页面', out('https://kf.qq.com/')],
+    ['杭州深度求索人工智能基础技术研究有限公司（DeepSeek）', '中国', '写 AI 客服的回答', '您在聊天里输入的问题，以及同一段聊天里最多三组以前的问答（见第 3 节）', mail('privacy@deepseek.com')],
+    ['OpenAI OpCo, LLC', '美国', '为 AI 客服查找资料', '您在聊天里当前的问题', `${mail('privacy@openai.com')}；1455 3rd Street, San Francisco, CA 94158, USA`],
+    ['Google LLC', '美国', '访问统计，您同意以后', 'Cookie 编号、IP 地址、浏览的页面、设备信息', `${out(GOOGLE_FORM, 'Google 隐私请求表单')}；1600 Amphitheatre Parkway, Mountain View, CA 94043, USA`],
+    ['GitHub, Inc.', '美国', '提供 Windows 和 macOS 安装包，您点下载时', '您的 IP 地址和浏览器信息', `${mail('privacy@github.com')}；88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA`],
+    ['微信（深圳市腾讯计算机系统有限公司）、WhatsApp LLC', '中国、美国', '传送消息，您选择用它们联系我们时', '您的账号和消息，按它们自己的隐私政策处理', `${out('https://kf.qq.com/')}；${out('https://www.whatsapp.com/contact/forms/696255948470523/', 'WhatsApp 隐私请求表单')}`],
+  ])}
+<p>除上面写明的以外，我们不会把您的信息提供给其他公司，也不会公开或出售。法律要求提供的除外。</p>
+<h4 id="transfer">6. 存放在哪里，传到哪些国家</h4>
+<p><strong>咨询、聊天和客户记录存放在美国的一台服务器上，由我们自己管理。我们的员工在中国查看和处理。</strong>信息传到境外的情况是：</p>
+<ul>
+<li><strong>美国：</strong>我们自己的服务器保存咨询、聊天和客户记录；Cloudflare 传送网页、接收表单、保存加密备份；Resend 发送通知邮件；OpenAI 为 AI 客服查找资料；您同意统计以后，Google 处理访问数据。</li>
+<li><strong>新加坡公司 GNAME：</strong>我们的邮箱。GNAME 没有公布邮件存放在哪个国家。订阅的邮箱只经过 Cloudflare、Resend 和这个邮箱。</li>
+</ul>
+<p><strong>如果您在中国大陆，提交表单或开始聊天前，我们会请您单独同意信息出境。不同意也可以咨询，请打电话或加微信。</strong>直接给我们发邮件的，邮件会进入 GNAME 的邮箱；您在中国大陆的，请不要直接发邮件询价：请用网站表单（提交前会请您单独同意），或者打电话、加微信。<strong>电话和微信由我们在中国的员工答复；需要把您的信息录入境外系统的，我们会先请您单独同意。</strong></p>
+<p>您可以用第 5 节表格里的联系方式，直接向境外接收方提出查阅、复制、更正或者删除，写明您在哪个网站、什么时间、用哪个邮箱或电话提交的。您也可以告诉我们，由我们转达并把结果告诉您。</p>
+<p>您撤回同意后，我们停止基于这项同意的处理和传输，并依法删除相关信息。法律规定的保存期限没到，或者技术上很难单独删除的（例如加密备份），只存着并做必要的安全保护，不作其他使用。撤回以前已经做的处理不受影响。</p>
+<h4>7. 保存多久</h4>
+<p>咨询、聊天和客户记录只保存到答复和必要跟进完成为止，<strong>最长不超过最后一次联系后 24 个月</strong>，由我们的员工定期检查并删除。AI 客服系统里的那份聊天记录，180 天后自动清除。订阅的邮箱在您退订后删除。订单、合同和发票按税务、会计法律规定的期限保存。</p>
+<p>加密备份轮换保存：每日备份留 30 份，每周备份留 8 份，每月备份留 6 份，一般约 6 个月后清除。</p>
+<h4>8. 怎样保护</h4>
+<p>您浏览网站、提交表单和聊天时，内容都用 HTTPS 加密传输。咨询系统和客户记录要用员工账号登录才能打开。备份加密以后才离开服务器。万一发生信息泄露，我们会依法通知您和主管部门。</p>
+<h4>9. 您的权利和投诉</h4>
+<p>您可以要求查阅、复制、转移、更正、补充、删除您的信息，要求限制或者拒绝我们处理，随时撤回同意，也可以要求我们解释这份政策。发邮件到 ${MAIL_LINK} 或打电话 ${PHONE_LINK}，写明您的要求和联系我们时用的邮箱、电话或微信号。我们优先用您原来的联系方式核对是不是您本人，必要时才用其他合理、最少的办法核对。不收费。我们及时受理和处理，最迟 30 日内答复。不能满足的，我们说明理由。</p>
+<p>您的请求涵盖网站、客服系统、客户记录、通知和邮箱里的副本；加密备份里的那一份没法单独挑出来删，会随备份轮换清除，在那之前只存着并做必要的安全保护（包括测试备份能不能恢复）；万一要用备份恢复系统，我们在重新启用以前先删掉您要求删除的信息。亲属去世的，近亲属可以依法提出查阅、复制、更正、删除。对处理结果不满意，您可以向网信部门投诉、举报，也可以依法向人民法院起诉。</p>
+<h4>10. 未成年人和政策更新</h4>
+<p>这个网站面向企业，不面向未成年人。发现误收了不满十四周岁未成年人的信息，我们会删除。</p>
+<p>我们的做法有变化时，会更新这一页和页首的日期，并在页首写明改了什么。依法应当告知您的事项有变化时，我们会告诉受影响的人。<strong>处理目的、处理方式或者信息种类有变化的，我们会先重新征得您的同意。继续浏览网站不代表同意。</strong></p>`,
     `
-<p>This policy explains what the STARGO WORK website (“this site”) collects, why, for how long, and the rights you have. The site is operated by ${LEGAL_ENTITY}, Liuzhou, Guangxi, China.</p>
-<h4>What we collect</h4>
+<p>This policy explains how the STARGO WORK website, stargowork.com, handles your personal data. It covers this website only, not the STARGO WORK software and apps; for questions about those, use the contact details in section 1. If you are in mainland China, please read the <a href="/privacy" hreflang="zh-CN">Chinese version</a>.</p>
+<p><strong>What changed in this version:</strong> it now says that the data is stored in the United States, who receives it and in which countries; forms and the chat ask for consent before data is passed on where the law requires it; Google Analytics loads only after you accept it; and the storage period now runs from our last contact.</p>
+<h4>1. Who is responsible for your data</h4>
+<p><strong>${LEGAL_ENTITY_EN}</strong> (${LEGAL_ENTITY}, unified social credit code ${CREDIT_CODE}), Liuzhou, Guangxi, China, runs this website and is the controller of your data. STARGO WORK is its product. We maintain the website, the inquiry inbox and the chat ourselves.</p>
+<p>Contact: ${CONTACT_INFO.person}. Phone and WhatsApp: ${PHONE_LINK}. WeChat: ${CONTACT_INFO.wechat}. E-mail: ${MAIL_LINK}. Use any of these for questions, requests and complaints about your data.</p>
+<h4>2. What we collect and why</h4>
+${policyTable('What we collect and why', ['When', 'Which data', 'What for', 'Legal basis', 'How long'], [
+    ['You send a demo request or a contact form', 'Required: name and e-mail. Optional: company, WhatsApp, industry, target markets, team size, current systems, what you want AI to improve first, and your message. Sent with it: the plan you chose on the pricing page, the page language, the full address of the page you are on (it can contain advertising or campaign parameters), the time, and the consent you gave', 'To answer you, arrange a demo, prepare a quote and follow up', 'Our legitimate interest in answering business inquiries (GDPR Art. 6(1)(f)), or steps you ask us to take before a contract (Art. 6(1)(b))', 'At most 24 months after our last contact'],
+    ['You subscribe to product updates', 'E-mail (required), page language, page address, the time, and the consent you gave', 'To send you STARGO WORK product updates', 'Your consent (Art. 6(1)(a))', 'Deleted when you unsubscribe, at the latest 24 months after the last update we sent you'],
+    ['You use the website chat', 'What you type, files you upload, and the name, e-mail or phone number you choose to give; browser and version, operating system, device, language, the page you wrote from and where you came from; your answer to the notice before the chat', 'To answer your question, pass it to our staff when needed, and e-mail you a reply you have not seen', 'Our legitimate interest in answering business inquiries (Art. 6(1)(f)), or steps before a contract (Art. 6(1)(b))', 'At most 24 months after our last contact; the copy in the AI system 180 days'],
+    ['You call, or write by WeChat, WhatsApp or e-mail', 'Your number, account or e-mail address, and what you tell us', 'To answer you and follow up', 'The same as for forms', 'At most 24 months after our last contact'],
+    ['You open a page', 'IP address, browser details, time and page address. If you come from an AI assistant such as ChatGPT or DeepSeek, we also count the visit: which assistant, which page, which country. That count contains no IP address', 'To deliver the page, stop attacks, find faults, and see which AI assistants bring people here', 'Our legitimate interest in running and protecting the website (Art. 6(1)(f))', 'Technical logs at most 7 days; the counts about three months; Cloudflare’s own security records as Cloudflare sets'],
+    ['After you accept visit statistics', 'An ID in a cookie, IP address, pages viewed, the site you came from, browser and device, approximate location', 'To see which pages are useful (section 4)', 'Your consent (Art. 6(1)(a))', 'Records tied to the cookie ID are deleted after 14 months'],
+    ['You download an app', 'The Windows and macOS installers come from GitHub, which receives your IP address and browser details. The Android file comes from this website', 'To deliver the file', 'Our legitimate interest in offering the download you ask for (Art. 6(1)(f))', 'As GitHub’s privacy policy says'],
+  ])}
+<p>Without a name and an e-mail address we cannot answer you. Everything else is optional. <strong>Please do not send ID numbers, bank details or health information</strong> in a form, the chat or an e-mail.</p>
+<p>We also put inquiries in order by fixed rules (country, product, completeness, company website) and keep them in our customer records; the basis is our legitimate interest in handling inquiries in good order. <strong>A person decides whether and how we answer. There is no automated decision-making.</strong> You can ask how we weighed our interests against yours.</p>
+<h4>3. The AI assistant in the chat</h4>
+<p>The chat software loads only after you have opened the chat, seen a short notice and pressed “Start chat”. <strong>An AI assistant answers first, not a person, and its answers are AI-generated.</strong> Answers written by the AI end with “(AI-generated)”. What you type is sent, exactly as typed, to two companies:</p>
 <ul>
-<li><strong>What you submit.</strong> Name, email, company, WhatsApp, industry, target markets, team size, current systems and your message, sent through the contact or newsletter forms, and anything you send in the live chat window. They are used only to answer your inquiry, arrange a demo and send the product updates you subscribed to.</li>
-<li><strong>Technical logs.</strong> The site is hosted on Cloudflare Pages. Your IP address, browser type and request time appear in the host’s standard access logs for security and troubleshooting; we do not build visitor profiles from them.</li>
-<li><strong>Cookies and local storage.</strong> The site loads the Google tag (Google Tag Manager, container GTM-NJL2ZDR8) for Google Analytics and other visit measurement: it sends the pages you view, referrer, device and approximate location to Google and sets cookies in your browser. If you visit from the EEA, the UK or Switzerland, the site first shows a cookie notice and sets these cookies only after you choose “Accept”; elsewhere they are set when the page loads. Until you accept, Google receives only cookieless measurement signals without identifiers, and “Reject” removes any Google Analytics cookies already set. Your choice is kept in your browser’s local storage as gos-consent, and you can <a id="cookie-settings" href="#cookie-settings">change your cookie choice</a> at any time. The site runs no ads, and the advertising signals stay off. Google processes this data in the United States and other countries under <a href="https://policies.google.com/privacy" rel="noopener">its privacy policy</a>. You can block or clear these cookies in your browser, or install the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a>. The site sets no advertising cookies; apart from the Google tag, fonts, images and scripts are served from this site’s own domain. The other exception is the live chat window: only when you open it does it load from our customer-service system at chat.stargogrowth.com (built on Chatwoot), which stores a cookie and local data in your browser to keep the conversation going. If you do not open it, nothing is loaded or set.</li>
+<li><strong>DeepSeek (China)</strong> writes the answer. It receives your question, matching passages from our own website information, and up to three earlier questions and answers from the same chat.</li>
+<li><strong>OpenAI (United States)</strong> helps to find that information. It receives only your current question.</li>
 </ul>
-<h4>How it is used and shared</h4>
-<p>When you submit a form, its contents first reach this site’s Cloudflare-hosted endpoint for validation, and Resend then delivers them to ${CONTACT_INFO.email} so we can handle your request. We do not sell your information. We share it only with the service providers needed for hosting and delivery, with the AI model service that drafts live-chat replies as described below, with Google for visit measurement as described above, or when the law requires it. A contact-form submission also opens a conversation in our customer-service system so we can reply; newsletter sign-ups do not. Chat messages and those conversations are kept in that system. What you send in the live chat window goes to an AI model service (DeepSeek) to draft a reply, and a colleague takes over when needed. Beyond that, this endpoint does not write form contents to a database.</p>
-<p>If delivery fails temporarily or cannot be confirmed, the page retains your entries, offers a retry and provides an email link. Your own mail client opens only when you choose that link; this does not mean the online submission succeeded.</p>
-<h4>Retention</h4>
-<p>Inquiries are kept for at most 24 months after they are handled; a newsletter address is kept until you unsubscribe. You can ask for deletion at any time.</p>
-<h4>Your rights</h4>
-<p>You can access, correct or delete the information we hold about you, or unsubscribe, at any time: write to ${CONTACT_INFO.email} or reach us on WhatsApp ${CONTACT_INFO.whatsapp}. We reply within 15 business days.</p>
-<h4>Minors</h4>
-<p>The site is intended for business users and does not knowingly collect information from anyone under 18.</p>
-<h4>Changes</h4>
-<p>When this policy changes, the effective date at the top of this page changes with it. Material changes are announced prominently on the site.</p>`),
+<p>You can type “talk to a human” at any time. If you left an e-mail address and have not seen our reply, we send it to you from ${CONTACT_INFO.email}. What you enter in a form is not sent to the AI. If an answer is wrong or harms your rights, tell us (section 1); we reply within 15 working days.</p>
+<h4>4. Cookies and storage in your browser</h4>
+<p><strong>Visit statistics are off until you accept them, in every country.</strong> We use Google Analytics 4 to see which pages are useful. Before you press “Accept”, the pages request nothing from Google. If you accept, Google sets cookies, and your IP address, the pages you view, the site you came from, your device details and your approximate location (such as city) go to Google LLC in the United States. It also records scrolling, clicks on links to other sites, site search, video plays, file downloads and whether an inquiry was sent, never what you type. We run the account ourselves, and only our staff can see the statistics. We have set Google Analytics to delete user-level data after 14 months, with Google signals and ad personalisation switched off. The site works the same if you reject. You can change your mind at any time: <a id="cookie-settings" href="#cookie-settings">Cookie settings</a>. If you withdraw, the statistics cookies already set are deleted and nothing new is sent; older records stay until the 14 months end, because we can no longer tell whose they are.</p>
+<p>If your browser sends a Global Privacy Control or Do Not Track signal, we treat it as a “no” and do not ask, unless you accept in the notice.</p>
+${policyTable('Cookies and storage in your browser', ['Name', 'Set by', 'What it does', 'How long'], [
+    ['_ga and cookies starting with _ga_', 'Google, after you accept statistics', 'Tells one browser from another and counts visits', 'Up to 400 days'],
+    ['cw_conversation (cookie)', 'Our customer-service system, after you start a chat', 'Lets you go on with the same chat next time', '365 days'],
+    ['cf_clearance (cookie)', 'Cloudflare, when it checks whether a visit comes from a program', 'Remembers the result and protects the website against abuse', 'Set by Cloudflare'],
+    ['gos-consent (local storage)', 'This website, after you answer the statistics notice', 'Remembers your choice, so that we do not ask on every page', 'Until you clear your browser data'],
+    ['gos-chat-notice (local storage)', 'This website, after you press “Start chat”', 'Remembers that you saw the chat notice and what you chose', 'Until you clear your browser data'],
+    ['stargo-intro (session storage)', 'The home page', 'Remembers that the opening animation has played', 'Until you close the tab'],
+  ])}
+<h4>5. Who receives your data</h4>
+<p>Our staff in China read and handle your data. These companies work for us, or receive data when you choose to use them:</p>
+${policyTable('Who receives your data', ['Company', 'Country', 'What it does', 'Which data', 'Contact', 'Safeguard'], [
+    ['Cloudflare, Inc.', 'United States', 'Delivers the pages, receives the forms, stops attacks, keeps the encrypted backups', 'IP address and browser details, form contents, inquiries and chats in the backups', `${mail('dpo@cloudflare.com')}, requests ${mail('sar@cloudflare.com')}, 101 Townsend St., San Francisco, CA 94107, USA`, 'EU standard contractual clauses in its standard terms; states that it takes part in the EU-US Data Privacy Framework'],
+    ['Plus Five Five, Inc. (Resend)', 'United States', 'Sends the notification e-mail of a form', 'Form contents, newsletter address', `${mail('privacy@resend.com')}, 2261 Market Street #5039, San Francisco, CA 94114, USA`, 'EU standard contractual clauses and the EU-US Data Privacy Framework, as its data processing terms state'],
+    ['GNAME.COM PTE. LTD.', 'Singapore', `Runs our mailbox ${CONTACT_INFO.email}`, 'Notices of new inquiries, newsletter addresses, e-mails between you and us', `${mail('legal@gname.com')}, +65 6518 9986`, 'None we can point to: we ask for explicit consent'],
+    ['Shenzhen Tencent Computer Systems Company Limited (WeCom)', 'China', 'Notifies our staff of a new inquiry', 'Name, contact details, message or chat text, the page you came from', out('https://kf.qq.com/'), 'None we can point to: we ask for explicit consent'],
+    ['Hangzhou DeepSeek Artificial Intelligence Co., Ltd.', 'China', 'Writes the answers of the AI assistant', 'Your current question and up to three earlier questions and answers of the same chat (section 3)', mail('privacy@deepseek.com'), 'None we can point to: we ask for explicit consent'],
+    ['OpenAI OpCo, LLC', 'United States', 'Finds information for the AI assistant', 'Your current question in the chat', `${mail('privacy@openai.com')}, 1455 3rd Street, San Francisco, CA 94158, USA`, 'None we can point to: we ask for explicit consent'],
+    ['Google LLC (EEA and Switzerland: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4)', 'United States', 'Visit statistics, after you accept them', 'Cookie ID, IP address, pages viewed, device details', `${out(GOOGLE_FORM, 'Google privacy request form')}, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA`, `Described by Google: ${out('https://policies.google.com/privacy/frameworks')}`],
+    ['GitHub, Inc.', 'United States', 'Provides the Windows and macOS installers when you download them', 'IP address and browser details', `${mail('privacy@github.com')}, 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA`, 'You contact GitHub directly; its own privacy policy applies'],
+    ['WhatsApp LLC (Europe: WhatsApp Ireland Limited); WeChat (Tencent; outside mainland China: WeChat International Pte. Ltd.)', 'United States; China', 'Carry your messages when you choose to write to us there', 'Your account and your messages', `${out('https://www.whatsapp.com/contact/forms/696255948470523/', 'WhatsApp request form')}; ${out('https://kf.qq.com/')}`, 'You contact them directly; their own privacy policies apply'],
+  ])}
+<p>Apart from what is written here, we do not give your data to other companies, publish it or sell it, unless the law requires us to hand it over.</p>
+<h4 id="transfer">6. Where your data is stored and sent</h4>
+<p>We are based in China. You give your information directly to us. <strong>We store it on a server in the United States that we manage ourselves, and our staff open it from China.</strong> The table in section 5 shows each service provider, its country and the safeguard that applies. GNAME does not publish in which country it stores our e-mail. A newsletter address passes only through Cloudflare and Resend to that mailbox.</p>
+<p>The standard data processing terms of Cloudflare and Resend include the EU standard contractual clauses, and both companies state that they take part in the EU-US Data Privacy Framework. For Tencent, GNAME, DeepSeek and OpenAI we cannot point to such a safeguard today. <strong>For these transfers we ask visitors in the EEA, the UK and Switzerland for explicit consent before a form or a chat is sent</strong> (Article 49(1)(a)). You can withdraw it at any time; this does not affect transfers already made. If you do not want these transfers, please call us. Authorities in these countries may be able to demand access under their own law. You can ask us for a copy of the safeguards.</p>
+<p>If you are in mainland China, we ask for your separate consent before a form or a chat is sent abroad. If you do not agree, please call us or add us on WeChat. Please do not send an inquiry by e-mail from mainland China, because our mailbox is run by a company in Singapore.</p>
+<h4>7. How long we keep it</h4>
+<p>We keep inquiries, chats and customer records only as long as we need them to answer you and follow up, and <strong>never longer than 24 months after our last contact</strong>. Our staff check and delete them. The copy of a chat in the AI system is deleted automatically after 180 days. A newsletter address is deleted when you unsubscribe. Orders, contracts and invoices are kept as long as tax and accounting law requires.</p>
+<p>Encrypted backups are kept in rotation (30 daily, 8 weekly and 6 monthly copies) and are normally overwritten about six months after deletion from our active systems.</p>
+<h4>8. How we protect it</h4>
+<p>Pages, forms and the chat are sent over HTTPS. The inquiry inbox and the customer records open only with a staff account. Backups are encrypted before they leave the server. If a breach puts you at risk, we tell you and the authorities as the law requires.</p>
+<h4>9. Your rights and complaints</h4>
+<p><strong>Your right to object. You can object at any time to any use that we base on our legitimate interests, for reasons that relate to your situation. We then stop, unless we can show compelling legitimate grounds that override your interests, rights and freedoms, or we need the data to establish, exercise or defend legal claims. If you object to marketing, we always stop. An e-mail to ${MAIL_LINK} is enough.</strong></p>
+<p>You can ask for access, a copy, correction, completion, deletion, restriction or export of your data, and withdraw consent at any time. We normally answer free of charge and without undue delay, within one month. Where the law allows it, we may need up to two more months because a request is complex or there are many of them; we then tell you why within the first month. We cannot take one person’s data out of an encrypted backup; it goes when the backup is overwritten, and if we ever restore a backup, we delete your data again before the system is used.</p>
+<p>If you think we have handled your data wrongly, write to ${MAIL_LINK}; no special form or subject line is needed. We confirm receipt within 30 days, look into it, keep you informed and tell you the outcome without undue delay. In the EU or EEA you can complain to the data protection authority where you live or work, or where the problem happened (${out('https://www.edpb.europa.eu/about-edpb/about-edpb/members_en', 'list of authorities')}). In the UK you have the right to complain to us (section 164A of the Data Protection Act 2018) and to the Information Commission, known as the ICO (section 165), at ${out('https://ico.org.uk/make-a-complaint')}.</p>
+<h4>10. California, other countries and children</h4>
+<p><strong>California.</strong> We do not sell personal information or share it for cross-context behavioral advertising. If you accept visit statistics, Google may collect data about your visits over time and across websites. Section 4 says how we treat Global Privacy Control and Do Not Track signals. You can review or change what you sent us by writing to ${MAIL_LINK}.</p>
+<p><strong>Other countries.</strong> Data protection laws differ. If the law of your country gives you further rights, write to us and we will respect them. Your data is processed outside your country, in China and the United States, where courts and authorities may have access under local law.</p>
+<p><strong>Children.</strong> This website is for businesses, not for children. If we find that we received data of a child by mistake, we delete it.</p>
+<h4>11. Changes to this policy</h4>
+<p>If our practices change, we update this page and the date at the top and say there what changed. We tell the people concerned when the law requires it. Where our use rests on consent, we ask again before we change the purpose, the way we use the data or the kinds of data.</p>`),
   },
   terms: {
     /* 2026-12-08: 「价格与方案」 still spoke of listed reference prices in yuan;

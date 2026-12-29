@@ -12,8 +12,10 @@ const MAIL_OK = () => Response.json({ id: 'fixture-mail' });
 const WIDGET_OK = () => new Response(`<script>window.chatwootPubsubToken = 'x'; window.authToken = '${AUTH}';</script>`, { status: 200, headers: { 'content-type': 'text/html' } });
 const CONV_OK = () => Response.json({ id: 1 });
 
+const BOXES = { privacy_consent: 'yes', transfer_consent: 'yes', consent_region: 'cn', consent_version: '2026-12-24' };
+const RECORD = /^2026-12-24;region=cn;use=yes;transfer=yes;at=(\d{4}-\d{2}-\d{2}T[\d:.]+Z)$/;
 const zhForm = (message = '想把询盘和报价接起来\n第二行') => ({
-  form: 'contact', lang: 'zh-CN', page: 'https://stargowork.com/contact?plan=growth', website: '',
+  form: 'contact', lang: 'zh-CN', page: 'https://stargowork.com/contact?plan=growth', website: '', ...BOXES,
   fields: [
     { key: 'plan', label: 'Plan', value: '增长版' },
     { key: 'name', label: '姓名*', value: '王小明' },
@@ -83,11 +85,26 @@ test('payload', async t => {
     const { call, body } = conv(r);
     assert.equal(call.method, 'POST'); assert.equal(call.headers['X-Auth-Token'], AUTH);
     const expected = { lead_type: 'contact_form', plan: '增长版', company: '柳州测试机械', whatsapp: '+86 138-0013-8000', industry: '摩托车 配件 出口', markets: '东南亚', team_size: '11-50', systems: '金蝶', improve_first: '报价与 PI' };
-    assert.deepEqual(body.custom_attributes, expected);
+    const { privacy_consent: proof, ...rest } = body.custom_attributes;
+    assert.deepEqual(rest, expected);
+    assert.match(proof, RECORD); assert.ok(Math.abs(Date.parse(RECORD.exec(proof)[1]) - Date.now()) < 60000, 'the server states the time');
     assert.deepEqual(body.contact, { name: '王小明', email: 'wang@example.invalid', phone_number: '+8613800138000', custom_attributes: expected });
     assert.equal(body.message.referer_url, 'https://stargowork.com/contact?plan=growth');
     assert.ok(!Number.isNaN(Date.parse(body.message.timestamp)));
     assert.equal(body.message.content, ['想把询盘和报价接起来', '第二行', '', '— 来自官网联系表单', 'Plan: 增长版', '姓名: 王小明', '邮箱: wang@example.invalid', '公司: 柳州测试机械', 'WhatsApp: +86 138-0013-8000', '行业: 摩托车 配件 出口', '目标市场: 东南亚', '团队规模: 11-50', '现有系统: 金蝶', '希望 AI 先改善什么？: 报价与 PI'].join('\n'));
+  });
+  await t.test('the proof of consent is one attribute of the conversation, for each region', async () => {
+    for (const [boxes, want] of [
+      [{ consent_region: 'other', consent_version: '2026-12-24' }, '2026-12-24;region=other'],
+      [{ consent_region: 'eu', consent_version: '2026-12-24', transfer_consent: 'yes' }, '2026-12-24;region=eu;transfer=yes'],
+      [BOXES, '2026-12-24;region=cn;use=yes;transfer=yes'],
+      [{}, 'unknown;region=unknown'],   // a page from before the change, or a script: no box was shown
+    ]) {
+      const { body } = conv(await run({ ...enHome(), ...boxes }));
+      assert.equal(body.custom_attributes.privacy_consent.replace(/;at=[^;]+$/, ''), want);
+      assert.equal(body.contact.custom_attributes.privacy_consent, undefined);
+      assert.doesNotMatch(body.message.content, /consent|region/i);
+    }
   });
   await t.test('browser-style User-Agent on both Chatwoot requests', async () => {
     const r = await run(zhForm());
@@ -190,6 +207,13 @@ test('no push when it must not push', async t => {
     const d = enHome(); d.fields[2].value = 'not-an-email';
     const r = await run(d);
     assert.equal(r.status, 422); assert.equal(r.calls.length, 0); assert.equal(r.tasks.length, 0);
+  });
+  await t.test('a missing box', async () => {
+    for (const key of ['privacy_consent', 'transfer_consent']) {
+      const d = zhForm(); delete d[key];
+      const r = await run(d);
+      assert.equal(r.status, 400); assert.equal(r.body.error, 'consent'); assert.deepEqual(r.body.missing, [key]); assert.equal(r.calls.length, 0); assert.equal(r.tasks.length, 0);
+    }
   });
   await t.test('mail refused: the visitor is told so, and no conversation opens', async () => {
     const r = await run(zhForm(), { resend: () => Response.json({ name: 'x', message: 'y' }, { status: 500 }) });

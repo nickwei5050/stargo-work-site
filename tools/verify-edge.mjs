@@ -1,11 +1,12 @@
 /** Installed Edge smoke check; not a substitute for Safari/Firefox testing. */
 import assert from 'node:assert/strict';import{writeFileSync,mkdirSync}from'node:fs';
 import { SITE, req } from './paths.mjs';
+import { noticeAnswered } from './browser-options.mjs';
 const{chromium}=req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4200';
-const b=await chromium.launch({channel:'msedge'});const results=[];
+const b=noticeAnswered(await chromium.launch({channel:'msedge'}));const results=[];
 try{for(const lang of['','en/'])for(const width of[390,1440]){
  const p=await b.newPage({viewport:{width,height:900}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
  for(const name of['index','intelligence','workforce','pricing','contact']){

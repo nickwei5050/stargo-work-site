@@ -12,3 +12,20 @@ function sharedMemoryHasRoom() {
 
 export const launchOptions = (options = {}) =>
   sharedMemoryHasRoom() ? { ...options, ignoreDefaultArgs: ['--disable-dev-shm-usage'] } : options;
+
+/**
+ * The browser as somebody who has already answered the statistics notice with "Reject" sees the site. js/consent-banner.js
+ * shows that notice at the foot of every first visit, over the page: without this it would take the clicks and stand in
+ * the screenshots of checks that are about something else. tools/verify-privacy.mjs is the one that tests the notice.
+ */
+export function noticeAnswered(browser) {
+  const reject = () => { try { localStorage.setItem('gos-consent', 'denied'); } catch { /* no storage: the notice shows */ } };
+  for (const open of ['newContext', 'newPage']) {
+    const original = browser[open].bind(browser);
+    browser[open] = async (options) => { const target = await original(options); await target.addInitScript(reject); return target; };
+  }
+  return browser;
+}
+
+/** Tick the consent boxes a form shows here (which ones depends on the page language and the time zone of the machine). */
+export const tickConsent = (form) => form.evaluate((f) => { for (const box of f.querySelectorAll('[data-gos-consent] input[type="checkbox"]')) if (!box.disabled && !box.checked) box.click(); });
