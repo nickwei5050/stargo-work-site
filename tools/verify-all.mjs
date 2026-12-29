@@ -1,6 +1,6 @@
 /**
  * One command a runner can call: serve the repository, wait for it, run the
- * three verifiers that gate a release, shut the server down again.
+ * four verifiers that gate a release, shut the server down again.
  *
  *   node tools/verify-all.mjs
  *   BASE_URL=https://stargo.pages.dev node tools/verify-all.mjs   # verify something already served
@@ -18,7 +18,7 @@ import { spawn } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { SITE } from './paths.mjs';
 
-const DEFAULT = ['verify-site.mjs', 'verify-integrity.mjs', 'verify-interactions.mjs'];
+const DEFAULT = ['verify-site.mjs', 'verify-integrity.mjs', 'verify-interactions.mjs', 'verify-privacy.mjs'];
 const steps = process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT;
 
 const external = Boolean(process.env.BASE_URL);

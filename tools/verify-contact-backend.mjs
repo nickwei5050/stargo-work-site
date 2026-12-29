@@ -94,6 +94,7 @@ test('contact handler regression', async t => {
       ['the answers about consent are no lines of the message; a sign-up mail records them, without a time', async () => {
         const boxes = { privacy_consent: 'yes', transfer_consent: 'yes', consent_region: 'cn', consent_version: '2026-12-24' };
         await send({ ...valid(), lang: 'zh-CN', ...boxes }); assert.doesNotMatch(JSON.parse(calls.at(-1).body).text, /consent/i);
+        assert.equal(JSON.parse(calls.at(-1).body).headers['X-Consent'], '2026-12-24;region=cn;use=yes;transfer=yes', 'the proof does not depend on the inbox');
         await send({ ...valid(), form: 'newsletter', lang: 'zh-CN', ...boxes }); assert.match(JSON.parse(calls.at(-1).body).text, /^Consent: 2026-12-24;region=cn;use=yes;transfer=yes$/m);
       }],
       ['newsletter needs email but not name', async () => { const d = valid(); d.form = 'newsletter'; d.fields.shift(); assert.equal((await send(d)).status, 200); }],

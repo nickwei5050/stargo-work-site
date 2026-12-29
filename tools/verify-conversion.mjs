@@ -36,7 +36,9 @@ try {
     assert.equal(await form.getAttribute('data-stargo-busy'), null, 'busy state cleared');
     assert(await form.isVisible(), 'unavailable service cannot show fake success');
     assert.match(await form.locator('.stargo-form-note').innerText(), /无法确认|couldn’t confirm/);
-    assert.equal(await form.locator('.stargo-form-note a[href^="mailto:"]').count(), 1, 'explicit fallback link, never automatic app launch');
+    /* A Chinese page points to the phone and WeChat: an e-mail would leave China without the consent asked for above. */
+    assert.equal(await form.locator('.stargo-form-note a[href^="mailto:"]').count(), lang ? 1 : 0, 'explicit fallback link, never automatic app launch');
+    if (!lang) assert.match(await form.locator('.stargo-form-note').innerText(), /打电话.*微信/);
     const legal = await p.locator('a').evaluateAll(as => as.filter(a => /Privacy|隐私|Terms|条款/.test(a.innerText)).map(a => a.getAttribute('href')));
     assert(legal.length > 0 && legal.every(h => /(?:privacy|terms)(?:\.html)?(?:#transfer)?$/.test(h)));
     await p.goto(`${BASE}/${lang}pricing.html`, { waitUntil: 'load' });

@@ -27,9 +27,8 @@
      words (WCAG 2.5.3), so a visitor who says "AI chat" to voice control finds
      it (axe label-content-name-mismatch, 2026-12-08 AI audit). */
   var T = zh
-    ? { open: 'AI 客服', aria: '打开 AI 客服', busy: '正在连接…', retry: '暂时连不上，点击重试', locale: 'zh_CN' }
-    : { open: 'AI chat', aria: 'Open AI chat', busy: 'Connecting…', retry: 'Could not connect. Try again', locale: 'en' };
-  var CONTACT = zh ? '/contact' : '/en/contact';
+    ? { open: 'AI 客服', aria: '打开 AI 客服', busy: '正在连接…', retry: '暂时连不上，点击重试', none: '聊天暂时打不开，请打电话', locale: 'zh_CN' }
+    : { open: 'AI chat', aria: 'Open AI chat', busy: 'Connecting…', retry: 'Could not connect. Try again', none: 'Chat is not available now, please call us', locale: 'en' };
   var SECTION = zh ? '<a href="/privacy#transfer">隐私政策第 6 节</a>' : '<a href="/en/privacy#transfer">section 6 of the privacy policy</a>';
   /* `use` is shown only where a mainland China visitor is asked (region "cn"): the button is the agreement to the use,
      the box the separate one to sending the chat abroad. */
@@ -38,7 +37,7 @@
     title: '先由 AI 客服回答',
     lines: [
       '回答由人工智能生成，可能有错。价格、交付时间和功能以工作人员书面确认为准。',
-      '聊天记录存放在美国的服务器上，加密备份由美国公司 Cloudflare 保存。您输入的原文会发给 DeepSeek（中国）生成回答，发给 OpenAI（美国）查找资料。您在表单里填写的内容不会发给 AI。请不要输入身份证号、银行账户等敏感信息。',
+      '聊天记录存放在美国的服务器上，加密备份由美国公司 Cloudflare 保存。您输入的原文会发给 DeepSeek（中国）生成回答，发给 OpenAI（美国）查找资料。您在表单里填写的内容不会发给 AI。咨询通知会经企业微信（腾讯）和新加坡公司 GNAME 的邮箱发给我们的员工。请不要输入密码、身份证号、银行账户等敏感信息。',
       { html: '想找工作人员，请输入“转人工”，或打电话 <a href="tel:+8618775127878">+86 187 7512 7878</a>。' }
     ],
     use: '点“开始咨询”，表示您同意广西博韦尔传媒科技有限公司用聊天内容和随聊天发出的信息（见政策第 2 节）答复您。',
@@ -49,18 +48,18 @@
     title: 'Our AI assistant answers first',
     lines: [
       'You are chatting with an AI assistant, not a person. Its answers are AI-generated and can be wrong. Please get written confirmation from our staff before you rely on prices, delivery times or features.',
-      'The chat is saved on a server in the United States. What you type is sent to DeepSeek in China and OpenAI in the United States to find information and write the answer. Our staff are notified through Tencent (WeCom) in China and a mailbox that GNAME, a company in Singapore, runs for us. Please do not enter passwords, ID numbers or bank details.',
+      'The chat is saved on a server in the United States; Cloudflare, a US company, keeps the encrypted backups. What you type is sent to DeepSeek in China and OpenAI in the United States to find information and write the answer. Our staff are notified through Tencent (WeCom) in China and a mailbox that GNAME, a company in Singapore, runs for us. Please do not enter passwords, ID numbers or bank details.',
       { html: 'To reach a person, type “talk to a human” or call <a href="tel:+8618775127878">+86 187 7512 7878</a>. <a href="/en/privacy">Privacy policy</a>' }
     ],
     use: 'By pressing “Start chat” you agree that Guangxi Bowell Media Technology Co., Ltd. uses the chat and the details sent with it (section 2 of the privacy policy) to answer you.',
     box: {
       cn: 'I separately agree that the chat is sent abroad: it is stored on a server in the United States that Guangxi Bowell Media Technology Co., Ltd. manages itself, Cloudflare, Inc. (United States) keeps the encrypted backups, what I type is sent to OpenAI (United States) to search for information, and notifications and e-mail replies pass through a mailbox of GNAME.COM PTE. LTD. (Singapore). See ' + SECTION + '.',
-      eu: 'I explicitly consent to the transfer of my chat messages to DeepSeek in China to write the answers, to OpenAI in the United States to search our documents, to Tencent (WeCom) in China to notify our staff and to GNAME, a company in Singapore, for e-mail. No EU or UK adequacy decision and no other safeguard under data protection law covers these transfers. Public authorities may access my messages, and I may have limited legal remedies. I can withdraw my consent at any time by writing to <a href="mailto:sales@stargogrowth.com">sales@stargogrowth.com</a>; this does not affect transfers already made. I can use the inquiry form or call instead. See ' + SECTION + '.'
+      eu: 'I explicitly consent to the transfer of my chat messages to DeepSeek in China to write the answers, to OpenAI in the United States to search our documents, to Tencent (WeCom) in China to notify our staff and to GNAME, a company in Singapore, for e-mail. No EU or UK adequacy decision and no other safeguard under data protection law covers these transfers. Public authorities may access my messages, and I may have limited legal remedies. I can withdraw my consent at any time by writing to <a href="mailto:sales@stargogrowth.com">sales@stargogrowth.com</a>; this does not affect transfers already made. If I do not agree, I can call instead. See ' + SECTION + '.'
     },
     start: 'Start chat', cancel: 'Not now', error: 'Please tick the box first.'
   };
   var TIMEOUT_MS = 15000;
-  var btn = null, text = null, script = null, ran = false, timer = 0, record = '';
+  var btn = null, text = null, script = null, ran = false, waiting = false, timer = 0, record = '';
 
   function setLabel(s, busy) {
     if (!btn) return;
@@ -70,6 +69,7 @@
   }
   function fail() {
     clearTimeout(timer);
+    waiting = false;
     /* A script that never ran is dropped so the next press fetches it again. A
        widget that did start is left alone: starting it twice would draw it twice. */
     if (script && !ran) { script.remove(); script = null; }
@@ -98,13 +98,14 @@
   /* Runs only after the notice was accepted (now, or on an earlier visit with the same VERSION). */
   function start(consent) {
     record = consent;
+    waiting = true;
     setLabel(T.busy, true);
     arm();
     load();
   }
   function open() {
-    /* Without the notice there is no chat: the contact page answers instead. */
-    if (!window.gosPrivacy) { location.href = CONTACT; return; }
+    /* Without the notice there is no chat. The page stays: the visitor may be writing in a form. */
+    if (!window.gosPrivacy) { setLabel(T.none, false); return; }
     var cn = window.gosPrivacy.region() === 'cn';
     window.gosPrivacy.chat({
       version: VERSION, title: NOTICE.title, lines: cn ? NOTICE.lines.concat(NOTICE.use) : NOTICE.lines,
@@ -117,7 +118,8 @@
     if (!window.$chatwoot) return;
     /* What was shown and accepted, kept with the chat contact. */
     if (record && typeof window.$chatwoot.setCustomAttributes === 'function') window.$chatwoot.setCustomAttributes({ privacy_consent: record });
-    window.$chatwoot.toggle('open');
+    /* Not when it comes after "could not connect": the visitor is doing something else by now. */
+    if (waiting) window.$chatwoot.toggle('open');
   });
 
   function init() {

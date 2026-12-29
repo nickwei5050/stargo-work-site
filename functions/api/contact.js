@@ -209,6 +209,8 @@ export async function onRequestPost(context) {
       method: 'POST', signal: ctrl.signal,
       headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json', 'Idempotency-Key': id },
       body: JSON.stringify({ from: env.CONTACT_FROM || DEFAULT_FROM, to: [env.CONTACT_TO || DEFAULT_TO], reply_to: email,
+        // The consent also travels as a mail header, so that its proof does not depend on the inbox push below.
+        headers: { 'X-Consent': consent.record },
         subject: isNews ? '[STARGO WORK] Newsletter request · ' + email : '[STARGO WORK] Inquiry · ' + name.replace(/[\r\n]/g, ' '), text: lines.join('\n') }),
     });
     if (!res.ok) {

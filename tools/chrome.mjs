@@ -802,7 +802,15 @@ function uniqueLayoutIds(html) {
 
 /** Region "none" names nobody, so js/gos-privacy.js hides this sentence as soon as it runs. Without the script nobody knows
  *  where the visitor is, and the two boxes have to cover a European visitor as well. */
-const EUROPE_WITHOUT_SCRIPT = '<span data-gos-region="none"> If I am in the EEA, the UK or Switzerland, I also explicitly consent to the transfer to Tencent (WeCom) in China for notifications and to GNAME in Singapore for email. China and Singapore have no EU or UK adequacy decision, and no other safeguard under data protection law covers these transfers. Public authorities may access my information, and I may have limited rights and legal remedies.</span>';
+const EUROPE_WITHOUT_SCRIPT = {
+  contact: '<span data-gos-region="none"> If I am in the EEA, the UK or Switzerland, I also explicitly consent to the transfer to Tencent (WeCom) in China for notifications and to GNAME in Singapore for email. China and Singapore have no EU or UK adequacy decision, and no other safeguard under data protection law covers these transfers. Public authorities may access my information, and I may have limited rights and legal remedies.</span>',
+  newsletter: '<span data-gos-region="none"> If I am in the EEA, the UK or Switzerland, I also explicitly consent to the transfer to GNAME in Singapore. Singapore has no EU or UK adequacy decision, and no other safeguard under data protection law covers this transfer. Public authorities may access my information, and I may have limited rights and legal remedies.</span>',
+};
+/** The form is sent by js/stargo-forms.js; without it the server cannot read what the browser sends on its own. */
+const NEEDS_SCRIPT = {
+  zh: `<noscript><p class="stargo-form-note">发送表单需要开启 JavaScript。现在请打电话 ${CONTACT_INFO.phone} 或加微信 ${CONTACT_INFO.wechat} 联系我们。</p></noscript>`,
+  en: `<noscript><p class="stargo-form-note">This form needs JavaScript to be sent. For now, please call us at ${CONTACT_INFO.phone} or add us on WeChat (${CONTACT_INFO.wechat}).</p></noscript>`,
+};
 
 /**
  * What a visitor agrees to before a form is sent (copy.mjs PRIVACY_FORMS). Every page shows two boxes in the
@@ -815,7 +823,7 @@ function consentBlock(kind, lang) {
   const box = (name, text, on) => `<label class="stargo-consent-box"><input type="checkbox" name="${name}" value="yes" ${on ? 'required=""' : 'disabled=""'}/><span>${text}</span></label>`;
   const part = (region, on) => {
     const t = texts[region];
-    return `<div data-gos-region="${region}" data-stargo-missing="${escapeHtml(t.missing)}"${on ? '' : ' hidden=""'}>${t.use ? box('privacy_consent', t.use, on) : ''}${box('transfer_consent', t.transfer + (region === 'cn' && lang !== 'zh' ? EUROPE_WITHOUT_SCRIPT : ''), on)}<p>${t.note}</p></div>`;
+    return `<div data-gos-region="${region}" data-stargo-missing="${escapeHtml(t.missing)}"${on ? '' : ' hidden=""'}>${t.use ? box('privacy_consent', t.use, on) : ''}${box('transfer_consent', t.transfer + (region === 'cn' && lang !== 'zh' ? EUROPE_WITHOUT_SCRIPT[kind] : ''), on)}<p>${t.note}</p></div>`;
   };
   const inner = lang === 'zh' ? part('cn', true) : `${part('cn', true)}${part('eu', false)}<p data-gos-region="other" hidden="">${texts.other}</p>`;
   return `<div class="stargo-form-consent" data-gos-consent="" data-gos-version="${PRIVACY_VERSION}">${inner}</div>`;
@@ -824,10 +832,10 @@ function consentBlock(kind, lang) {
 function formMarkup(html, lang) {
   return html.replace(/<form\b[^>]*>[\s\S]*?<\/form>/g, form => {
     const isNews = /id="Subscribe"/.test(form);
-    /* data-stargo-to / -wa / -tel: the e-mail, WhatsApp and phone the script's
+    /* data-stargo-to / -wa / -tel / -wx: the e-mail, WhatsApp, phone and WeChat the script's
        fallback notice names when a submission cannot be confirmed (copy.mjs
        CONTACT_INFO), so the script itself carries no address. */
-    form = form.replace(/<form\b/, `<form data-stargo-form="${isNews ? 'newsletter' : 'contact'}" data-stargo-to="${CONTACT_INFO.email}" data-stargo-wa="${CONTACT_INFO.whatsapp}" data-stargo-tel="${CONTACT_INFO.phone}"`).replace(/method="get"/, 'method="post" action="/api/contact"');
+    form = form.replace(/<form\b/, `<form data-stargo-form="${isNews ? 'newsletter' : 'contact'}" data-stargo-to="${CONTACT_INFO.email}" data-stargo-wa="${CONTACT_INFO.whatsapp}" data-stargo-tel="${CONTACT_INFO.phone}" data-stargo-wx="${CONTACT_INFO.wechat}"`).replace(/method="get"/, 'method="post" action="/api/contact"');
     if (!form.includes('name="website"')) form = form.replace(/(<form[^>]*>)/, '$1<div class="stargo-hp" aria-hidden="true"><input aria-label="Website" name="website" type="text" tabindex="-1" autocomplete="off"/></div>');
     form = form.replace(/<input\b[^>]*>/g, tag => {
       if (/type="email"/.test(tag)) return tag.replace('<input ', `<input autocomplete="email" aria-label="${lang === 'zh' ? '邮箱' : 'Email'}" `);
@@ -838,7 +846,7 @@ function formMarkup(html, lang) {
     /* The consent boxes stand before the button, so a keyboard and a screen reader meet them before sending. */
     const submit = form.match(/<input\b[^>]*type="submit"[^>]*>/);
     if (!submit) throw new Error('chrome: a form has no submit button to put the consent boxes before');
-    return form.replace(submit[0], () => consentBlock(isNews ? 'newsletter' : 'contact', lang) + submit[0]);
+    return form.replace(submit[0], () => consentBlock(isNews ? 'newsletter' : 'contact', lang) + NEEDS_SCRIPT[lang] + submit[0]);
   }).replace(/(<div class="stargo-hp" aria-hidden="true"><input )aria-label="Website"( name="website")/g, `$1aria-label="${HONEYPOT_LABEL[lang]}"$2`);
 }
 

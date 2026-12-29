@@ -132,8 +132,9 @@ try {
     await page.route('**/js/gos-privacy.js*', (route) => route.abort());
     await page.goto(`${BASE}/en/index.html`, { waitUntil: 'load' });
     await page.waitForSelector(LAUNCHER);
-    await Promise.all([page.waitForURL(/\/en\/contact$/), page.click(LAUNCHER)]);
-    ok(() => assert.deepEqual(chatRequests, []), 'without the notice script the button leads to the contact page, not to a chat');
+    await page.click(LAUNCHER);
+    const says = await page.textContent(LAUNCHER), at = page.url();
+    ok(() => { assert.deepEqual(chatRequests, []); assert.match(says, /please call us/); assert.match(at, /\/en\/index\.html$/); }, 'without the notice script the button says so; no chat, and the page stays');
     await ctx.close();
   }
 

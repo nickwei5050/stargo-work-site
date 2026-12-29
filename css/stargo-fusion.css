@@ -6554,11 +6554,9 @@ img[src*="_three-dots.svg"] { width: 30px; height: auto; }
    otherwise a first press on "Accept" or "Reject" would do nothing. */
 html.og-intro-play .gos-cookie-notice { visibility: hidden; }
 /* While the statistics notice is open (js/consent-banner.js puts it first in <body>): below 980px it lies over the
-   chat button, which waits; above, the two cards would touch, so the chat's moves up. */
+   chat button, which waits. While the visitor reads the chat's own notice, the statistics one steps aside. */
 @media (max-width: 979px) { .gos-cookie-notice ~ .stargo-chat-launcher { visibility: hidden; } }
-@media (min-width: 980px) and (max-width: 1499px) {
-  .gos-cookie-notice ~ .gos-chat-notice { bottom: 200px; max-height: calc(100vh - 220px); }
-}
+body:has(> .gos-chat-notice) > .gos-cookie-notice { visibility: hidden; }
 
 /* The policy's tables: a plain table where there is room, one card per row where there is not. The text column is
    600px wide, too narrow for five or six columns, so from 1200px a table reaches out on both sides of it. */

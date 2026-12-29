@@ -4,9 +4,10 @@
    e-mail service is not configured, an explicit pre-filled email link is offered
    without launching another app — nothing ever shows "thank you"
    for a message that went nowhere. Double submits are blocked while a
-   request is in flight.
-   The address and WhatsApp number that fallback names are the form's own
-   data-stargo-to / data-stargo-wa, written by tools/chrome.mjs from
+   request is in flight. In mainland China and on Chinese pages the phone and
+   WeChat stand in place of the e-mail link.
+   The address and the numbers those notices name are the form's own
+   data-stargo-to / -wa / -tel / -wx, written by tools/chrome.mjs from
    tools/copy.mjs CONTACT_INFO: this file carries no contact details.
    Consent (2026-12-24): the boxes in [data-gos-consent] are shown by region by
    js/gos-privacy.js. A form is not sent while one that is shown is not ticked;
@@ -21,14 +22,16 @@
   var T = zh ? {
     sent: '演示申请已收到，我们会按你留下的方式和你联系。',   // V5 P07: no response time is promised
     sentNews: '订阅申请已收到。',
-    fallback: function (to, wa, tel) { return '暂时无法确认提交结果。请重试，或点击下方链接发邮件到 ' + to + '，也可以打电话 ' + tel + ' 联系我们。'; },
-    emailLink: '通过邮件发送',
+    call: function (tel, wx) { return '暂时无法确认提交结果，您填的内容还在。请重试，或打电话 ' + tel + '、加微信 ' + wx + ' 联系我们。'; },
+    old: '页面已经更新，这次没有提交。请先复制您填的内容，刷新页面后再提交。',
     invalid: '请填写姓名和有效的邮箱地址。',
     busy: '发送中……',
   } : {
     sent: 'We have received your demo request and will follow up using the contact details you provided.',
     sentNews: 'Your subscription request has been received.',
     fallback: function (to, wa) { return 'We couldn’t confirm your submission. Please try again, or use the email link below to write to ' + to + '. You can also reach us on WhatsApp at ' + wa + '.'; },
+    call: function (tel, wx) { return 'We couldn’t confirm your submission. What you entered is still here. Please try again, call us at ' + tel + ' or add us on WeChat (' + wx + ').'; },
+    old: 'This page has been updated and your message was not sent. Please copy what you wrote, reload the page and send it again.',
     emailLink: 'Send by email',
     invalid: 'Please enter your name and a valid email address.',
     busy: 'Sending…',
@@ -155,11 +158,18 @@
     p.focus({ preventScroll: true });
     if (p.scrollIntoView) p.scrollIntoView({ block: 'center' });
   }
-  function mailto(form, fields, isNews) {
-    var subject = zh ? (isNews ? 'STARGO WORK 订阅' : 'STARGO WORK 咨询') : (isNews ? 'STARGO WORK newsletter' : 'STARGO WORK inquiry');
+  /* Not sent, or not known. Visitors in mainland China are pointed to the phone and WeChat, not to an e-mail: it would go
+     abroad without the consent the form asks for (privacy policy, section 6). */
+  function failed(form, fields, isNews) {
+    if (zh || !window.gosPrivacy || window.gosPrivacy.region() === 'cn') {
+      note(form, T.call(form.getAttribute('data-stargo-tel') || '', form.getAttribute('data-stargo-wx') || ''), false);
+      focusNote(form);
+      return;
+    }
+    var subject = isNews ? 'STARGO WORK newsletter' : 'STARGO WORK inquiry';
     var body = fields.map(function (f) { return f.label + ': ' + f.value; }).join('\n');
     var to = form.getAttribute('data-stargo-to') || '';
-    note(form, T.fallback(to, form.getAttribute('data-stargo-wa') || '', form.getAttribute('data-stargo-tel') || ''), false);
+    note(form, T.fallback(to, form.getAttribute('data-stargo-wa') || ''), false);
     var link = document.createElement('a');
     link.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     link.textContent = T.emailLink;
@@ -221,7 +231,7 @@
       if (!form.checkValidity()) { form.reportValidity(); return; }
       var hp = form.querySelector('input[name="website"]');
       if (hp && hp.value) { note(form, isNews ? T.sentNews : T.sent, true); return; }   // bots see success, nothing is sent
-      if (!endpoint) { mailto(form, fields, isNews); return; }
+      if (!endpoint) { failed(form, fields, isNews); return; }
       form.setAttribute('data-stargo-busy', '1');
       form.setAttribute('aria-busy', 'true');
       var submit = form.querySelector('[type=submit]');
@@ -243,11 +253,11 @@
         .then(function (r) { return r.json().then(function (j) { return { status: r.status, ok: r.ok && j && j.ok, json: j }; }); })
         .then(function (res) {
           if (res.ok) { note(form, isNews ? T.sentNews : T.sent, true); return; }
-          if (res.json && res.json.error === 'consent' && res.json.message) { note(form, res.json.message, false); focusNote(form); return; }
+          if (res.json && res.json.error === 'consent' && res.json.message) { note(form, form.querySelector('[data-gos-consent]') ? res.json.message : T.old, false); focusNote(form); return; }   // T.old: a page kept from before the boxes
           if (res.status === 422) { note(form, T.invalid, false); focusNote(form); return; }
-          mailto(form, fields, isNews);
+          failed(form, fields, isNews);
         })
-        .catch(function () { mailto(form, fields, isNews); })
+        .catch(function () { failed(form, fields, isNews); })
         .finally(function () { if (timer) clearTimeout(timer); form.removeAttribute('data-stargo-busy'); form.setAttribute('aria-busy', 'false'); if (submit) { submit.disabled = false; if (idle !== null) submit.value = idle; } });
     }, true);
   }
