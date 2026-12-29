@@ -149,9 +149,9 @@ else {
           assert.equal(await page.locator(NOTICE).count(), 0, 'a refusal is remembered'); assert.deepEqual(google, []);
           await page.locator('footer a[href$="#cookie-settings"], a[href$="#cookie-settings"]').last().click();
           await page.waitForSelector(NOTICE); assert.deepEqual(google, []);
-          /* Visitors in China (Chinese pages, or the time zone) tick two boxes first; nobody else sees any. */
+          /* Visitors in China (Chinese pages, or the time zone) tick three boxes first, visitors in Europe the one about Google's own purposes; nobody else sees any. */
           const ticks = page.locator(`${NOTICE} input[type="checkbox"]`);
-          assert.equal(await ticks.count(), path.startsWith('en') && timezoneId !== 'Asia/Shanghai' ? 0 : 2);
+          assert.equal(await ticks.count(), !path.startsWith('en') || timezoneId === 'Asia/Shanghai' ? 3 : timezoneId === 'Europe/Berlin' ? 1 : 0);
           for (const tick of await ticks.all()) {
             assert.equal(await tick.isChecked(), false);
             await page.click(`${NOTICE} [data-gos-choice="granted"]`); await page.waitForTimeout(150); assert.deepEqual(google, []);

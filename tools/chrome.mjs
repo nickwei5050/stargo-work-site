@@ -800,6 +800,10 @@ function uniqueLayoutIds(html) {
   });
 }
 
+/** Region "none" names nobody, so js/gos-privacy.js hides this sentence as soon as it runs. Without the script nobody knows
+ *  where the visitor is, and the two boxes have to cover a European visitor as well. */
+const EUROPE_WITHOUT_SCRIPT = '<span data-gos-region="none"> If I am in the EEA, the UK or Switzerland, I also explicitly consent to the transfer to Tencent (WeCom) in China for notifications and to GNAME in Singapore for email. China and Singapore have no EU or UK adequacy decision, and no other safeguard under data protection law covers these transfers. Public authorities may access my information, and I may have limited rights and legal remedies.</span>';
+
 /**
  * What a visitor agrees to before a form is sent (copy.mjs PRIVACY_FORMS). Every page shows two boxes in the
  * HTML, required and not ticked, so they work without a script too. A page that is not Chinese carries three versions, and
@@ -811,7 +815,7 @@ function consentBlock(kind, lang) {
   const box = (name, text, on) => `<label class="stargo-consent-box"><input type="checkbox" name="${name}" value="yes" ${on ? 'required=""' : 'disabled=""'}/><span>${text}</span></label>`;
   const part = (region, on) => {
     const t = texts[region];
-    return `<div data-gos-region="${region}" data-stargo-missing="${escapeHtml(t.missing)}"${on ? '' : ' hidden=""'}>${t.use ? box('privacy_consent', t.use, on) : ''}${box('transfer_consent', t.transfer, on)}<p>${t.note}</p></div>`;
+    return `<div data-gos-region="${region}" data-stargo-missing="${escapeHtml(t.missing)}"${on ? '' : ' hidden=""'}>${t.use ? box('privacy_consent', t.use, on) : ''}${box('transfer_consent', t.transfer + (region === 'cn' && lang !== 'zh' ? EUROPE_WITHOUT_SCRIPT : ''), on)}<p>${t.note}</p></div>`;
   };
   const inner = lang === 'zh' ? part('cn', true) : `${part('cn', true)}${part('eu', false)}<p data-gos-region="other" hidden="">${texts.other}</p>`;
   return `<div class="stargo-form-consent" data-gos-consent="" data-gos-version="${PRIVACY_VERSION}">${inner}</div>`;
