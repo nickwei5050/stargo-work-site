@@ -22,7 +22,7 @@
   window.__stargoChat = true;
 
   var zh = (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('zh') === 0;
-  var VERSION = '2026-12-24';
+  var VERSION = '2026-12-29';
   /* The button says that an AI answers. Its spoken name contains its printed
      words (WCAG 2.5.3), so a visitor who says "AI chat" to voice control finds
      it (axe label-content-name-mismatch, 2026-12-08 AI audit). */

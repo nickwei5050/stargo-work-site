@@ -71,10 +71,10 @@ try {
 
   /* The way to the chat: button, notice (js/gos-privacy.js), a tick where the region needs one, start. */
   for (const [path, timezoneId, label, locale, record, asks] of [
-    ['contact.html', 'America/New_York', 'AI 客服', 'zh_CN', '2026-12-24;region=cn;chat=yes', '我单独同意'],
-    ['en/contact.html', 'Asia/Shanghai', 'AI chat', 'en', '2026-12-24;region=cn;chat=yes', 'I separately agree'],
-    ['en/contact.html', 'Europe/Berlin', 'AI chat', 'en', '2026-12-24;region=eu;chat=yes', 'I explicitly consent'],
-    ['en/contact.html', 'America/New_York', 'AI chat', 'en', '2026-12-24;region=other;chat=yes', ''],
+    ['contact.html', 'America/New_York', 'AI 客服', 'zh_CN', '2026-12-29;region=cn;chat=yes', '我单独同意'],
+    ['en/contact.html', 'Asia/Shanghai', 'AI chat', 'en', '2026-12-29;region=cn;chat=yes', 'I separately agree'],
+    ['en/contact.html', 'Europe/Berlin', 'AI chat', 'en', '2026-12-29;region=eu;chat=yes', 'I explicitly consent'],
+    ['en/contact.html', 'America/New_York', 'AI chat', 'en', '2026-12-29;region=other;chat=yes', ''],
   ]) {
     const { ctx, page, chatRequests } = await scenario(path, { script: configured, timezoneId });
     const where = `${path} in ${timezoneId}`;

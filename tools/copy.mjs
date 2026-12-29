@@ -1434,8 +1434,8 @@ export const NOT_FOUND = {
  * in the consent record of each inquiry. js/stargo-chat.js cannot import it and repeats it as VERSION;
  * tools/verify-privacy.mjs checks that the two are the same. Change it when a consent text says something new.
  */
-export const PRIVACY_VERSION = '2026-12-24';
-const PRIVACY_DATE = B('更新日期：2026 年 12 月 24 日', 'Last updated: 2026-12-24');
+export const PRIVACY_VERSION = '2026-12-29';
+const PRIVACY_DATE = B('更新日期：2026 年 12 月 29 日', 'Last updated: 2026-12-29');
 
 /**
  * The consent texts of the two kinds of form (tools/chrome.mjs formMarkup). js/gos-privacy.js shows one part per
