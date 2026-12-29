@@ -1536,7 +1536,7 @@ ${policyTable('收集什么，用来做什么', ['什么时候', '哪些信息',
     ['您下载客户端', 'Windows 和 macOS 安装包由 GitHub 提供，GitHub 会收到您的 IP 地址和浏览器信息。安卓安装包从本网站下载', '把安装包传给您', '您主动下载', '按 GitHub 的隐私政策'],
   ])}
 <p>没有姓名和邮箱，我们没法答复您；其他内容可以不填。<strong>请不要在表单、聊天或邮件里写身份证号、银行账户、健康状况等敏感信息。</strong></p>
-<p>咨询按固定规则排先后：国家、产品、资料是否完整、有没有公司网站。<strong>回不回、怎么回，由人决定，没有自动决定。</strong></p>
+<p>咨询按固定规则排先后：国家、产品、资料是否完整、有没有公司网站。<strong>回不回、怎么回，由人决定，软件不单独作决定。</strong></p>
 <h4>3. AI 客服</h4>
 <p>您点开聊天、看过说明并点“开始咨询”以后，聊天程序才会加载。<strong>先回答您的是 AI 客服，不是真人，回答由人工智能生成。</strong>AI 写的回答，末尾标有“（AI 生成）”。您输入的文字会原样发给下面两家公司：</p>
 <ul>
@@ -1606,7 +1606,7 @@ ${policyTable('What we collect and why', ['When', 'Which data', 'What for', 'Leg
     ['You download an app', 'The Windows and macOS installers come from GitHub, which receives your IP address and browser details. The Android file comes from this website', 'To deliver the file', 'Our legitimate interest in offering the download you ask for (Art. 6(1)(f))', 'As GitHub’s privacy policy says'],
   ])}
 <p>Without a name and an e-mail address we cannot answer you. Everything else is optional. <strong>Please do not send ID numbers, bank details or health information</strong> in a form, the chat or an e-mail.</p>
-<p>We also put inquiries in order by fixed rules (country, product, completeness, company website) and keep them in our customer records; the basis is our legitimate interest in handling inquiries in good order. <strong>A person decides whether and how we answer. There is no automated decision-making.</strong> You can ask how we weighed our interests against yours.</p>
+<p>We also put inquiries in order by fixed rules (country, product, completeness, company website) and keep them in our customer records; the basis is our legitimate interest in handling inquiries in good order. <strong>A person decides whether and how we answer. No decision is made by software alone.</strong> You can ask how we weighed our interests against yours.</p>
 <h4>3. The AI assistant in the chat</h4>
 <p>The chat software loads only after you have opened the chat, seen a short notice and pressed “Start chat”. <strong>An AI assistant answers first, not a person, and its answers are AI-generated.</strong> Answers written by the AI end with “(AI-generated)”. What you type is sent, exactly as typed, to two companies:</p>
 <ul>

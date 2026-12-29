@@ -41,7 +41,7 @@
       '聊天记录存放在美国的服务器上，加密备份由美国公司 Cloudflare 保存。您输入的原文会发给 DeepSeek（中国）生成回答，发给 OpenAI（美国）查找资料。您在表单里填写的内容不会发给 AI。请不要输入身份证号、银行账户等敏感信息。',
       { html: '想找工作人员，请输入“转人工”，或打电话 <a href="tel:+8618775127878">+86 187 7512 7878</a>。' }
     ],
-    use: '点“开始咨询”，表示您同意广西博韦尔传媒科技有限公司用聊天内容答复您。',
+    use: '点“开始咨询”，表示您同意广西博韦尔传媒科技有限公司用聊天内容和随聊天发出的信息（见政策第 2 节）答复您。',
     box: { cn: '我单独同意把聊天记录传输到境外：存放在广西博韦尔传媒科技有限公司自己管理的美国服务器上，由美国公司 Cloudflare, Inc. 保存加密备份；我输入的原文发给美国公司 OpenAI 查找资料；咨询通知和给我的回信经过新加坡公司 GNAME.COM PTE. LTD. 的邮箱。详见' + SECTION + '。' },
     start: '开始咨询', cancel: '先不聊', error: '请先勾选同意，再开始咨询。'
   } : {
@@ -52,7 +52,7 @@
       'The chat is saved on a server in the United States. What you type is sent to DeepSeek in China and OpenAI in the United States to find information and write the answer. Our staff are notified through Tencent (WeCom) in China and a mailbox that GNAME, a company in Singapore, runs for us. Please do not enter passwords, ID numbers or bank details.',
       { html: 'To reach a person, type “talk to a human” or call <a href="tel:+8618775127878">+86 187 7512 7878</a>. <a href="/en/privacy">Privacy policy</a>' }
     ],
-    use: 'By pressing “Start chat” you agree that Guangxi Bowell Media Technology Co., Ltd. uses the chat to answer you.',
+    use: 'By pressing “Start chat” you agree that Guangxi Bowell Media Technology Co., Ltd. uses the chat and the details sent with it (section 2 of the privacy policy) to answer you.',
     box: {
       cn: 'I separately agree that the chat is sent abroad: it is stored on a server in the United States that Guangxi Bowell Media Technology Co., Ltd. manages itself, Cloudflare, Inc. (United States) keeps the encrypted backups, what I type is sent to OpenAI (United States) to search for information, and notifications and e-mail replies pass through a mailbox of GNAME.COM PTE. LTD. (Singapore). See ' + SECTION + '.',
       eu: 'I explicitly consent to the transfer of my chat messages to DeepSeek in China to write the answers, to OpenAI in the United States to search our documents, to Tencent (WeCom) in China to notify our staff and to GNAME, a company in Singapore, for e-mail. No EU or UK adequacy decision and no other safeguard under data protection law covers these transfers. Public authorities may access my messages, and I may have limited legal remedies. I can withdraw my consent at any time by writing to <a href="mailto:sales@stargogrowth.com">sales@stargogrowth.com</a>; this does not affect transfers already made. I can use the inquiry form or call instead. See ' + SECTION + '.'
