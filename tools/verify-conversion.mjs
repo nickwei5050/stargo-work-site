@@ -1,14 +1,16 @@
 /** Client-only fixtures: NEVER evidence of real email delivery. */
 import assert from 'node:assert/strict';
 import { req } from './paths.mjs';
-import { launchOptions } from './browser-options.mjs';
+import { launchOptions, noticeAnswered, tickConsent } from './browser-options.mjs';
 const { chromium } = req('@playwright/test');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4200';
-const browser = await chromium.launch(launchOptions());
+const browser = noticeAnswered(await chromium.launch(launchOptions()));
 let count = 0;
 try {
-  for (const lang of ['', 'en/']) for (const width of [390, 1440]) {
-    const p = await browser.newPage({ viewport: { width, height: 900 } });
+  /* The time zone decides who is asked and offered what, so it is set here and not taken from the machine. */
+  for (const [lang, timezoneId] of [['', 'America/New_York'], ['en/', 'America/New_York'], ['en/', 'Asia/Shanghai']]) for (const width of [390, 1440]) {
+    const byPhone = !lang || timezoneId === 'Asia/Shanghai';
+    const p = await browser.newPage({ viewport: { width, height: 900 }, timezoneId });
     let requests = 0;
     await p.route('**/api/contact', async route => {
       requests++;
@@ -22,15 +24,25 @@ try {
     assert(await form.locator('.stargo-form-note').isVisible());
     await form.locator('[name="name"]').fill('STARGO browser QA — not delivered');
     await form.locator('[type="email"]').fill('qa@example.invalid');
+    if (!lang) {
+      /* The Chinese form always asks for two consents; without them nothing is sent and nothing typed is lost. */
+      await form.evaluate(f => f.requestSubmit());
+      assert.equal(requests, 0, 'a form without its consent boxes sends nothing');
+      assert.match(await form.locator('.stargo-form-note').innerText(), /请先勾选/);
+      assert.equal(await form.locator('[type="email"]').inputValue(), 'qa@example.invalid');
+    }
+    await tickConsent(form);
     await form.evaluate(f => { f.requestSubmit(); f.requestSubmit(); });
     await p.waitForTimeout(800);
     assert.equal(requests, 1, 'duplicate submission blocked');
     assert.equal(await form.getAttribute('data-stargo-busy'), null, 'busy state cleared');
     assert(await form.isVisible(), 'unavailable service cannot show fake success');
-    assert.match(await form.locator('.stargo-form-note').innerText(), /无法确认|unavailable/);
-    assert.equal(await form.locator('.stargo-form-note a[href^="mailto:"]').count(), 1, 'explicit fallback link, never automatic app launch');
+    assert.match(await form.locator('.stargo-form-note').innerText(), /无法确认|couldn’t confirm/);
+    /* A Chinese page, and a browser set to mainland China, points to the phone and WeChat: an e-mail would leave China without the consent asked for above. */
+    assert.equal(await form.locator('.stargo-form-note a[href^="mailto:"]').count(), byPhone ? 0 : 1, 'explicit fallback link, never automatic app launch');
+    if (byPhone) assert.match(await form.locator('.stargo-form-note').innerText(), lang ? /call.*WeChat/i : /打电话.*微信/);
     const legal = await p.locator('a').evaluateAll(as => as.filter(a => /Privacy|隐私|Terms|条款/.test(a.innerText)).map(a => a.getAttribute('href')));
-    assert(legal.length > 0 && legal.every(h => /(?:privacy|terms)(?:\.html)?$/.test(h)));
+    assert(legal.length > 0 && legal.every(h => /(?:privacy|terms)(?:\.html)?(?:#transfer)?$/.test(h)));
     await p.goto(`${BASE}/${lang}pricing.html`, { waitUntil: 'load' });
     /* The pricing page was rebuilt on renok's tier grid (2026-09-15), so the
        first-year/renewal switch is no longer Webflow tabs. renok draws one

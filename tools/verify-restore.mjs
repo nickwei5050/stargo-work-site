@@ -21,8 +21,8 @@ import { ABOUT } from './copy.mjs';
 
 import { SITE, req } from './paths.mjs';
 import { OWNER_LABELS } from './owner-labels.mjs';
-import { GTM_HOST } from './google-tag.mjs';
-import { launchOptions } from './browser-options.mjs';
+import { GOOGLE_HOST } from './google-tag.mjs';
+import { launchOptions, noticeAnswered } from './browser-options.mjs';
 const pw = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
@@ -34,7 +34,7 @@ const WIDTHS = (process.env.WIDTHS || '320,390,768,1024,1280,1440,1920').split('
 const OUT = `${process.env.QA_OUT || '.wrangler/restore-qa'}/${ENGINE}`;
 mkdirSync(OUT, { recursive: true });
 const proxy = process.env.BROWSER_PROXY ? { server: process.env.BROWSER_PROXY, bypass: 'localhost,127.0.0.1' } : undefined;
-const browser = await pw[ENGINE].launch(ENGINE === 'chromium' ? launchOptions({ proxy }) : { proxy });
+const browser = noticeAnswered(await pw[ENGINE].launch(ENGINE === 'chromium' ? launchOptions({ proxy }) : { proxy }));
 const results = [];
 // Navigation budget. 30s is generous on the local server; a production run through a
 // slow proxy sets NAV_TIMEOUT (ms) so a stalled fetch is reported as such, not as a defect.
@@ -52,8 +52,8 @@ function watch(page) {
   page.on('pageerror', (e) => log.errors.push(String(e).split('\n')[0]));
   page.on('console', (m) => { if (m.type() === 'error' && !NOISE.test(m.text())) log.errors.push('console: ' + m.text().slice(0, 160)); });
   page.on('response', (r) => { if (r.status() >= 400) log.failed.push(`${r.status()} ${r.url().slice(0, 140)}`); });
-  page.on('requestfailed', (r) => { if (!/\.(mp4|webm)(?:\?|$)/.test(r.url()) && new URL(r.url()).host !== GTM_HOST && !NOISE.test(r.failure()?.errorText || '')) log.failed.push('failed ' + r.url().slice(0, 140)); });
-  page.on('request', (r) => { const u = new URL(r.url()); if (u.origin !== origin && !u.protocol.startsWith('data') && !u.protocol.startsWith('blob') && u.host !== GTM_HOST) log.external.add(u.host); });
+  page.on('requestfailed', (r) => { if (!/\.(mp4|webm)(?:\?|$)/.test(r.url()) && new URL(r.url()).host !== GOOGLE_HOST && !NOISE.test(r.failure()?.errorText || '')) log.failed.push('failed ' + r.url().slice(0, 140)); });
+  page.on('request', (r) => { const u = new URL(r.url()); if (u.origin !== origin && !u.protocol.startsWith('data') && !u.protocol.startsWith('blob') && u.host !== GOOGLE_HOST) log.external.add(u.host); });
   return log;
 }
 const scrollTo = (page, y) => page.evaluate((y) => { if (typeof lenis !== 'undefined') lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); }, y);

@@ -7,7 +7,7 @@ import { CONTACT_INFO } from './copy.mjs';
    default recipient. That copy must be the address the site prints. */
 const OWNER = CONTACT_INFO.email;
 const RESEND_TEST_SENDER = 'Stargo Work <onboarding@resend.dev>';
-const valid = () => ({ form: 'contact', lang: 'en', page: 'https://stargo.pages.dev/contact', fields: [
+const valid = () => ({ form: 'contact', lang: 'en', page: 'https://stargo.pages.dev/contact', consent_region: 'other', fields: [
   { key: 'name', label: 'Name', value: 'QA' }, { key: 'email', label: 'Email', value: 'qa@example.invalid' },
 ] });
 const calls = [];
@@ -57,6 +57,46 @@ test('contact handler regression', async t => {
       ['raw field count is bounded including empty fields', async () => { const d = valid(); d.fields.push(...Array.from({ length: 40 }, () => ({ label: 'x', value: '' }))); assert.equal((await send(d)).status, 422); }],
       ['object field values are rejected', async () => { const d = valid(); d.fields.push({ label: 'Message', value: { arbitrary: 'object' } }); assert.equal((await send(d)).status, 422); }],
       ['legacy Chinese labels still work', async () => { const d = valid(); d.fields = [{ label: '姓名*', value: '测试' }, { label: '邮箱*', value: 'qa@example.invalid' }]; assert.equal((await send(d)).status, 200); }],
+      ['a Chinese form without its boxes is refused, says which one is missing, and sends nothing', async () => {
+        const n = calls.length;
+        for (const [boxes, missing, words] of [
+          [{}, ['privacy_consent', 'transfer_consent'], ['同意处理您填写的信息', '单独同意信息出境']],
+          [{ privacy_consent: 'yes' }, ['transfer_consent'], ['单独同意信息出境']],
+          [{ transfer_consent: 'yes' }, ['privacy_consent'], ['同意处理您填写的信息']],
+          [{ privacy_consent: 'no', transfer_consent: '' }, ['privacy_consent', 'transfer_consent'], []],
+        ]) for (const form of ['contact', 'newsletter']) {
+          const r = await send({ ...valid(), form, lang: 'zh-CN', ...boxes }); assert.equal(r.status, 400);
+          const body = await r.json(); assert.equal(body.ok, false); assert.equal(body.error, 'consent'); assert.deepEqual(body.missing, missing);
+          for (const w of words) assert(body.message.includes(w), body.message);
+          assert.equal(body.message.includes('+86 187 7512 7878'), form === 'contact', 'the way without a transfer is the telephone');
+          assert(!body.message.includes('@'), 'an e-mail address would be a transfer too');
+        }
+        assert.equal(calls.length, n);
+      }],
+      ['a Chinese form cannot be sent as another region', async () => { const n = calls.length; const r = await send({ ...valid(), lang: 'zh-CN', consent_region: 'other', consent_version: '2026-12-24' }); assert.equal(r.status, 400); assert.equal((await r.json()).error, 'consent'); assert.equal(calls.length, n); }],
+      ['an English form from mainland China needs both boxes, from Europe the one for the transfers', async () => {
+        const n = calls.length, at = consent_region => ({ ...valid(), consent_region, consent_version: '2026-12-24' });
+        let body = await (await send({ ...at('cn'), privacy_consent: 'yes' })).json(); assert.deepEqual(body.missing, ['transfer_consent']); assert.match(body.message, /sending your details abroad/);
+        body = await (await send(at('eu'))).json(); assert.deepEqual(body.missing, ['transfer_consent']); assert.match(body.message, /transfer of your details to China and Singapore/);
+        assert.equal(calls.length, n);
+        assert.equal((await send({ ...at('cn'), privacy_consent: 'yes', transfer_consent: 'yes' })).status, 200);
+        assert.equal((await send({ ...at('eu'), transfer_consent: 'yes' })).status, 200);
+        assert.equal((await send(at('other'))).status, 200);
+        /* No region: a page without its script, which shows both boxes. The newsletter in Europe asks for the e-mails too. */
+        const m = calls.length;
+        body = await (await send(at(''))).json(); assert.deepEqual(body.missing, ['privacy_consent', 'transfer_consent']);
+        body = await (await send({ ...at('eu'), form: 'newsletter', transfer_consent: 'yes' })).json(); assert.deepEqual(body.missing, ['privacy_consent']);
+        assert.equal(calls.length, m);
+      }],
+      ['consent values the form cannot send are refused', async () => {
+        for (const d of [{ consent_region: 'mars' }, { consent_region: 'other', consent_version: 'x;use=yes' }]) assert.equal((await send({ ...valid(), ...d })).status, 422);
+      }],
+      ['the answers about consent are no lines of the message; a sign-up mail records them, without a time', async () => {
+        const boxes = { privacy_consent: 'yes', transfer_consent: 'yes', consent_region: 'cn', consent_version: '2026-12-24' };
+        await send({ ...valid(), lang: 'zh-CN', ...boxes }); assert.doesNotMatch(JSON.parse(calls.at(-1).body).text, /consent/i);
+        assert.equal(JSON.parse(calls.at(-1).body).headers['X-Consent'], '2026-12-24;region=cn;use=yes;transfer=yes', 'the proof does not depend on the inbox');
+        await send({ ...valid(), form: 'newsletter', lang: 'zh-CN', ...boxes }); assert.match(JSON.parse(calls.at(-1).body).text, /^Consent: 2026-12-24;region=cn;use=yes;transfer=yes$/m);
+      }],
       ['newsletter needs email but not name', async () => { const d = valid(); d.form = 'newsletter'; d.fields.shift(); assert.equal((await send(d)).status, 200); }],
       ['transport failure is controlled', async () => { const err = console.error; console.error = () => {}; globalThis.fetch = async () => { throw new TypeError('network failure'); }; try { assert.equal((await send(valid())).status, 502); } finally { console.error = err; globalThis.fetch = transport; } }],
       ['provider rejection is not success', async () => { const err = console.error; console.error = () => {}; globalThis.fetch = async () => Response.json({ message: 'unavailable' }, { status: 500 }); try { assert.equal((await send(valid())).status, 502); } finally { console.error = err; globalThis.fetch = transport; } }],

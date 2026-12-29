@@ -63,7 +63,11 @@ export function datedPages() {
  * inline styles, scripts, comments and the ?v=<hash> cache keys do not count:
  * retagging a heading, a contrast fix or a stylesheet edit is not a change of
  * the page, and the sitemap must not say it was. Nor does the footer's design
- * credit (DESIGN_CREDIT in copy.mjs), one line that is the same on every page.
+ * credit (DESIGN_CREDIT in copy.mjs), one line that is the same on every page,
+ * nor what every form on the site carries alike (2026-12-24): the consent texts
+ * (chrome.mjs consentBlock, and the one-line notice that stood there before)
+ * and the footer's cookie settings link. The privacy page itself, where the
+ * same facts are explained, does count.
  */
 export function contentHash(html) {
   const cut = html.search(/<body[\s>]/);
@@ -77,6 +81,9 @@ export function contentHash(html) {
   const body = (cut === -1 ? '' : html.slice(cut))
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<a\b[^>]*\sdata-design-credit\b[^>]*>[\s\S]*?<\/a>/g, '')
+    .replace(/<div class="stargo-form-consent"[\s\S]*?(?=<input\b[^>]*type="submit")/g, '')
+    .replace(/<p class="stargo-form-consent">[\s\S]*?<\/p>/g, '')
+    .replace(/<a\b[^>]*\shref="\/(?:en\/)?privacy#cookie-settings"[^>]*>[\s\S]*?<\/a>/g, '')
     .replace(/<script\b[\s\S]*?<\/script>/gi, '')
     .replace(/<style\b[\s\S]*?<\/style>/gi, '');
   parts.push(`text ${body.replace(/<[^>]+>/g, '\n').split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n')}`);

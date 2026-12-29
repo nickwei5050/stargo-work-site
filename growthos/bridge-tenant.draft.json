@@ -78,24 +78,24 @@
         "refund"
       ],
       "handoffNotice": {
-        "zh": "这个问题我先转给同事，会尽快在这里回复您。着急的话可以发邮件到 sales@stargogrowth.com，或通过电话、微信、WhatsApp 联系 +86 187 7512 7878，也可以在这里留下邮箱，方便我们联系您。",
+        "zh": "这个问题我先转给同事，会尽快在这里回复您。着急的话请打电话或加微信：+86 187 7512 7878，也可以在这里留下邮箱，方便我们联系您。",
         "en": "I've passed this to a colleague, who will reply here as soon as possible. If it is urgent, email sales@stargogrowth.com or reach us by phone, WeChat or WhatsApp at +86 187 7512 7878. You can also leave your email here so we can contact you."
       },
       "holdNotice": {
-        "zh": "同事还没来得及回复，让您久等了，我们会尽快在这里回复您。着急的话可以发邮件到 sales@stargogrowth.com，或通过电话、微信、WhatsApp 联系 +86 187 7512 7878。",
+        "zh": "同事还没来得及回复，让您久等了，我们会尽快在这里回复您。着急的话请打电话或加微信：+86 187 7512 7878。",
         "en": "Sorry for the wait. A colleague has not replied yet and will do so here as soon as possible. If it is urgent, email sales@stargogrowth.com or reach us by phone, WeChat or WhatsApp at +86 187 7512 7878."
       },
       "holdNoticeMinutes": 30,
       "formReceipt": {
-        "zh": "您的表单已收到，同事会尽快在这里回复您。着急的话可以发邮件到 sales@stargogrowth.com，或通过电话、微信、WhatsApp 联系 +86 187 7512 7878。",
+        "zh": "您的表单已收到，同事会尽快在这里回复您。着急的话请打电话或加微信：+86 187 7512 7878。",
         "en": "We have received your form, and a colleague will reply here as soon as possible. If it is urgent, email sales@stargogrowth.com or reach us by phone, WeChat or WhatsApp at +86 187 7512 7878."
       },
       "formLeadTypes": [
         "contact_form"
       ],
       "greetingReply": {
-        "zh": "您好！我是 STARGO WORK 在线助手，可以回答产品功能、部署方式和落地流程方面的问题，直接打字提问就行。价格和付款由同事答复，需要真人请回复「转人工」。着急的话可以发邮件到 sales@stargogrowth.com，或通过电话、微信、WhatsApp 联系 +86 187 7512 7878。",
-        "en": "Hi! I'm the STARGO WORK assistant. Ask me about product features, deployment or how rollout works. A colleague handles pricing and payment; type \"talk to a human\" any time to reach a person. If it is urgent, email sales@stargogrowth.com or reach us by phone, WeChat or WhatsApp at +86 187 7512 7878."
+        "zh": "您好！我是 STARGO WORK 的 AI 客服，回答由人工智能生成，可能有错。可以问我产品功能、部署方式和落地流程方面的问题，直接打字就行。价格和付款由同事答复，需要真人请回复「转人工」。着急的话请打电话或加微信：+86 187 7512 7878。",
+        "en": "Hi! I'm the AI assistant of STARGO WORK, not a person; my answers are AI-generated and can be wrong. Ask me about product features, deployment or how rollout works. A colleague handles pricing and payment; type \"talk to a human\" any time to reach a person. If it is urgent, email sales@stargogrowth.com or reach us by phone, WeChat or WhatsApp at +86 187 7512 7878."
       },
       "maxMessagesPerDay": 200,
       "maxMessagesPerConversation": 20,

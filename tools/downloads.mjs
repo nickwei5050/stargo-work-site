@@ -82,7 +82,7 @@ const COPY = {
   h1: B('下载 STARGO WORK', 'Download STARGO WORK'),
   bandEyebrow: B('(为你推荐)', '(Recommended for you)'),
   bandTitle: B(['电脑、手机，', '同一个工作台。'], ['One workspace,', ' on every screen.']),
-  bandLead: B('客户端打开后连接你企业自己的 STARGO WORK 工作区，用公司账号登录。电脑上不装服务端，数据留在企业的服务器上。', 'The apps connect to your company’s own STARGO WORK workspace and sign in with your company account. Nothing server-side is installed on your computer; your data stays on your company’s server.'),
+  bandLead: B('客户端打开后连接你企业自己的 STARGO WORK 工作区，用公司账号登录。电脑上不装服务端，数据放在这家企业专用的服务器上：由我们运维，签了私有化部署的由企业自己管理。', 'The apps connect to your company’s own STARGO WORK workspace and sign in with your company account. Nothing server-side is installed on your computer; your data stays on a server used only for your company. We run it, unless your company has contracted private deployment on its own.'),
   forYou: B('适用于', 'For'),
   other: B('全部平台', 'All platforms'),
   qrTitle: B('用手机扫码', 'Scan with your phone'),

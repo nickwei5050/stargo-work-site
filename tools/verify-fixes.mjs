@@ -4,15 +4,15 @@ import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { onRequestPost } from '../functions/api/contact.js';
 import { SITE, req } from './paths.mjs';
-import { launchOptions } from './browser-options.mjs';
+import { launchOptions, noticeAnswered, tickConsent } from './browser-options.mjs';
 const { chromium } = req('@playwright/test');
 /* Repo-relative paths below; run from anywhere. */
 process.chdir(SITE);
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:4200';
 const OUT = process.env.QA_OUT || '.wrangler/fix-qa-20260905';
 mkdirSync(OUT, { recursive: true });
-const browser = await chromium.launch(launchOptions({ proxy: process.env.BROWSER_PROXY ? { server: process.env.BROWSER_PROXY } : undefined }));
-const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const browser = noticeAnswered(await chromium.launch(launchOptions({ proxy: process.env.BROWSER_PROXY ? { server: process.env.BROWSER_PROXY } : undefined })));
+const p = await browser.newPage({ viewport: { width: 390, height: 844 }, timezoneId: 'America/New_York' });
 const results = [];
 async function check(name, fn) { try { await fn(); results.push({ name, pass: true }); console.log('PASS', name); } catch (e) { results.push({ name, pass: false, error: e.message }); console.log('FAIL', name, e.message); } }
 async function open(name, width = 390) { await p.setViewportSize({ width, height: width > 1000 ? 900 : 844 }); await p.goto(`${BASE}/${name}.html`, { waitUntil: 'load' }); await p.waitForTimeout(1600); }
@@ -140,7 +140,7 @@ try {
             form: box(form).width,
             card: box(form.closest('.cn-contact-form-wrapper')),
             photo: box(document.querySelector('.testimonials-card')),
-            fields: [...form.querySelectorAll('input:not([type=submit]):not([type=hidden]):not([name=website]), select, textarea')].map((e) => ({ name: e.name, width: box(e).width })),
+            fields: [...form.querySelectorAll('input:not([type=submit]):not([type=hidden]):not([type=checkbox]):not([name=website]), select, textarea')].map((e) => ({ name: e.name, width: box(e).width })),
           };
         });
         assert.equal(m.fields.length, 10, 'ten fields');
@@ -151,7 +151,8 @@ try {
         } else {
           assert(m.fields.every((r) => r.width >= 200), JSON.stringify(m.fields));
         }
-        assert.equal(await p.locator('form[data-stargo-form="contact"] a[href$="/privacy"]').count(), 1);
+        assert.equal(await p.locator('form[data-stargo-form="contact"] [data-gos-consent]').count(), 1, 'one consent block');
+        assert.equal(await p.locator('form[data-stargo-form="contact"] a[href$="/privacy"]:visible').count(), 1, 'the shown consent text links to the policy once');
       });
       await p.locator('form[data-stargo-form="contact"]').scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
       await p.screenshot({ path: `${OUT}/${lang ? 'en' : 'zh'}-contact-${width}.png` });
@@ -170,10 +171,10 @@ try {
       try {
         const form = p.locator('form[data-stargo-form="contact"]');
         await form.evaluate(f => f.requestSubmit()); assert.equal(requests.length, 0);
-        await form.locator('[name=name]').fill('QA not delivered'); await form.locator('[type=email]').fill('qa@example.invalid');
+        await form.locator('[name=name]').fill('QA not delivered'); await form.locator('[type=email]').fill('qa@example.invalid'); await tickConsent(form);
         await form.evaluate(f => { f.requestSubmit(); f.requestSubmit(); }); await p.waitForTimeout(500);
         assert.equal(requests.length, 1); assert(await form.isVisible());
-        assert.equal(await form.locator('.stargo-form-note a[href^="mailto:"]').count(), 1);
+        assert.equal(await form.locator('.stargo-form-note a[href^="mailto:"]').count(), lang ? 1 : 0); // a Chinese page names the phone and WeChat
         available = true; await form.evaluate(f => f.requestSubmit()); await p.waitForTimeout(500);
         assert.equal(mails.length, 1); assert.equal(await form.isVisible(), false);
         assert.equal(requests[0].headers['idempotency-key'], requests[1].headers['idempotency-key']);

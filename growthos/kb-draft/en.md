@@ -96,7 +96,15 @@ Source: https://stargowork.com/en/pricing https://stargowork.com/en/enterprise
 
 ## 11. Privacy
 
-The site collects what you submit through its forms and send in live chat, to answer your inquiry, arrange a demo and send product updates you subscribed to. The site sets no analytics or advertising cookies. Inquiries are kept for at most 24 months after they are handled; a newsletter address is kept until you unsubscribe; you can ask for deletion at any time. See the privacy policy for details.
+The STARGO WORK website is run by Guangxi Bowell Media Technology Co., Ltd. in Liuzhou, China. Forms, website chats and customer records are stored on a server in the United States that the company manages itself, and are read by its staff in China. Before a form is sent or a chat starts, visitors in mainland China, the EEA, the UK and Switzerland are asked for consent to the transfers of their data. Anyone who does not agree can call +86 187 7512 7878 instead.
+
+An AI assistant answers first in the website chat, and its answers are AI-generated. What you type is sent to DeepSeek (China), which writes the answer, and to OpenAI (United States), which helps to find information. What you enter in a form is not sent to the AI.
+
+Visit statistics use Google Analytics. They are off until you press "Accept"; then Google sets cookies and data goes to Google LLC in the United States. The site works the same if you reject, and "Cookie settings" in the footer lets you change your mind.
+
+Inquiries, chats and customer records are kept for at most 24 months after the last contact and are deleted by staff; the copy of a chat in the AI system is deleted automatically after 180 days; encrypted backups are normally gone after about 6 months. A newsletter address is deleted when you unsubscribe. You can ask to see, correct or delete your data, or withdraw your consent, at any time. Please do not send ID numbers or bank details in the chat.
+
+This covers the website only, not the STARGO WORK software. Hand questions about data and privacy in the software to a person.
 
 Source: https://stargowork.com/en/privacy
 

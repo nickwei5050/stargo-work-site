@@ -1,24 +1,31 @@
 /**
- * Google tag for GA4 Measurement ID G-DCWXTW90X2 (2026-12-24). Google asks for it right after <head>, once per page.
- * This writes it into every published page (root *.html, en/, blog/), replacing any earlier copy so it is never
- * doubled; `--check` only reports pages that lack it or carry it more than once. It runs at the end of `npm run build`
- * and as a check in make-dist, so a rebuilt page cannot ship without it.
+ * The two privacy scripts in the <head> of every published page (root *.html, en/, blog/), replacing any earlier copy
+ * so that they are never doubled; `--check` only reports pages that lack them or carry them more than once. It runs at
+ * the end of `npm run build` and as a check in make-dist, so a rebuilt page cannot ship without them.
  *
- * The block goes right after <head> (after the <meta charset> when that comes first, so the encoding stays the first
- * thing in <head>). It opens with Consent Mode v2: ad_* signals denied everywhere (no ads here), analytics_storage
- * denied by default for EEA/UK/CH visitors, a choice saved by js/consent-banner.js (Reject/Accept, shown in those
- * countries' time zones; a "#cookie-settings" link reopens it) replayed. The banner script is versioned by content
- * because /js/* is cached for a year.
+ *   js/gos-privacy.js      which consent texts a form and the chat show, by page language and browser time zone.
+ *   js/consent-banner.js   visit statistics. It is given GA4_ID and asks Google for it only after the visitor has
+ *                          pressed Accept, in every country (2026-12-24, privacy review).
+ *
+ * GA4_ID is the one place that holds the Google Analytics 4 measurement id of this site; run `npm run build` after a
+ * change. While it is a placeholder (not of the form G-XXXXXXXXXX) the shared script asks nothing, loads nothing and
+ * hides the "Cookie settings" links. Until 2026-12-24 this block held Google's own Tag Manager snippet, which loaded on
+ * every page before any choice. There must be no other Google code on a page: a second copy would count every visit
+ * twice, and it would run without consent.
+ *
+ * Both files are byte-identical copies of a file that several of the company's sites share: change them there, never
+ * here. They are versioned by content because /js/* is cached for a year, and `defer` keeps their order: gos-privacy.js
+ * first, because consent-banner.js asks it for the visitor's region.
  */
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { SITE } from './paths.mjs';
 
-export const GTM_ID = 'G-DCWXTW90X2';
-const CONSENT_DEFAULT = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('consent','default',{analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});try{var c=localStorage.getItem('gos-consent');if(c==='granted'||c==='denied')gtag('consent','update',{analytics_storage:c});}catch(e){}</script>`;
-const BANNER_V = createHash('sha256').update(readFileSync(`${SITE}/js/consent-banner.js`)).digest('hex').slice(0, 10);
-export const GOOGLE_TAG = `<!-- Google tag (${GTM_ID}) -->${CONSENT_DEFAULT}<script async src="https://www.googletagmanager.com/gtag/js?id=${GTM_ID}"></script><script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${GTM_ID}', { allow_google_signals: false, allow_ad_personalization_signals: false });</script><script src="/js/consent-banner.js?v=${BANNER_V}" defer></script><!-- /Google tag -->`;
-const BLOCK = /<!-- Google tag \((?:GTM|G)-[A-Z0-9]+\) -->[\s\S]*?<!-- \/Google tag -->/g;
+export const GA4_ID = 'G-DCWXTW90X2';
+const version = (rel) => createHash('sha256').update(readFileSync(`${SITE}/${rel}`)).digest('hex').slice(0, 10);
+export const GOOGLE_TAG = `<!-- Google tag --><script defer src="/js/gos-privacy.js?v=${version('js/gos-privacy.js')}"></script><script defer src="/js/consent-banner.js?v=${version('js/consent-banner.js')}" data-ga4="${GA4_ID}"></script><!-- /Google tag -->`;
+/* The opening comment carried the container's name until 2026-12-24. */
+const BLOCK = /<!-- Google tag(?: \([A-Z0-9-]+\))? -->[\s\S]*?<!-- \/Google tag -->/g;
 const HEAD_START = /<head>(<meta charset="[^"]*"\/?>)?/;
 
 export function pages() {
@@ -41,11 +48,13 @@ export function withTag(html) {
 }
 
 export function problems(rel, html) {
-  const n = html.split(`gtag/js?id=${GTM_ID}`).length - 1;
-  if (n !== 1) return `${rel}: Google tag appears ${n} times`;
+  for (const [what, needle] of [['js/gos-privacy.js', '/js/gos-privacy.js'], ['js/consent-banner.js', '/js/consent-banner.js'], ['the Google id', 'data-ga4="']]) {
+    const n = html.split(needle).length - 1;
+    if (n !== 1) return `${rel}: ${what} appears ${n} times, expected once`;
+  }
   const at = html.match(HEAD_START);
-  if (!at || !html.startsWith(GOOGLE_TAG, at.index + at[0].length)) return `${rel}: Google tag (with consent default) is not right after <head>`;
-  if (/googletagmanager\.com\/gtm\.js/.test(html)) return `${rel}: a separate gtm.js tag is present`;
+  if (!at || !html.startsWith(GOOGLE_TAG, at.index + at[0].length)) return `${rel}: the privacy scripts are not right after <head>`;
+  if (/googletagmanager\.com|google-analytics\.com|gtm\.start|gtag\(|\bGTM-[A-Z0-9]{4,}|data-gtm=/.test(html)) return `${rel}: Google code stands in the page itself; only js/consent-banner.js may load it, after Accept`;
   return null;
 }
 
@@ -61,13 +70,20 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
   }
   if (check) {
     if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
-    console.log(`google-tag: ${pages().length} pages carry ${GTM_ID} once, right after <head>`);
+    console.log(`google-tag: ${pages().length} pages carry the privacy scripts and the Google id (${GA4_ID}) once, right after <head>, and no Google code of their own`);
   } else console.log(`google-tag: ${changed} pages updated`);
 }
 
-export const GTM_HOST = 'www.googletagmanager.com';
+/**
+ * For the browser checks: answer the request for Google's script with an empty one, so that a run neither depends on
+ * reaching Google (blocked in mainland China, where these checks also run) nor sends test visits. Returns the list of
+ * addresses the page asked for: a check requires none before Accept (tools/verify-site.mjs) and exactly one after it
+ * (tools/verify-privacy.mjs). The host is then not an off-origin request the page made on its own: callers leave
+ * GOOGLE_HOST out of their "external" list.
+ */
+export const GOOGLE_HOST = 'www.googletagmanager.com';
 export async function stubGoogleTag(page) {
   const seen = [];
-  await page.route(`https://${GTM_HOST}/**`, (route) => { seen.push(route.request().url()); return route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }); });
+  await page.route(`https://${GOOGLE_HOST}/**`, (route) => { seen.push(route.request().url()); return route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }); });
   return seen;
 }

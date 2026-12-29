@@ -14,8 +14,8 @@ The AI must hand these to a person. They can be added only after the owner suppl
 | 产品界面和 AI 回复支持哪些语言 | Languages of the product interface and AI replies |
 | 真实客户案例和效果数据（页面上的都是示例场景或演示数据） | Real customer cases and results (the site shows illustrative scenarios and demo data only) |
 | 资质认证、等保、ISO、GDPR 等合规承诺 | Certifications and compliance commitments (ISO, GDPR and similar) |
-| 服务器所在地区、数据存放地点 | Server regions and data location |
-| 用的是哪家 AI 模型（隐私政策仅说明在线客服接入后使用 DeepSeek） | Which AI models the product uses (the privacy policy names DeepSeek for live chat only) |
+| 产品的服务器所在地区、数据存放地点（网站的表单和聊天存放在美国，见第 11 节） | Server regions and data location of the product (website forms and chats are stored in the United States, see section 11) |
+| 用的是哪家 AI 模型（隐私政策只说明网站聊天用 DeepSeek 写回答、用 OpenAI 查找资料） | Which AI models the product uses (the privacy policy covers the website chat only: DeepSeek writes the answers, OpenAI helps to find information) |
 | 上门培训覆盖的地区和费用 | On-site training regions and costs |
 | 与竞品的对比 | Comparisons with competitors |
 | 具体对接了哪些 ERP、CRM、贸易平台品牌 | Which named ERP, CRM and trade platforms are supported |

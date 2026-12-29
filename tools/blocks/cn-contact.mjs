@@ -167,8 +167,8 @@
  *      meeting time. Static text, not a live region, and not a field — nothing
  *      in js/stargo-forms.js or functions/api/contact.js reads a <p>. Its small
  *      print size and spacing are the V6 G rule in css/stargo-fusion.css, set
- *      to match the consent line tools/chrome.mjs appends right after it. The
- *      privacy half of P07's note is that consent line already.
+ *      to match the consent texts tools/chrome.mjs puts into every form. The
+ *      privacy half of P07's note is those consent texts already.
  *
  *   And one attribute is filled rather than added: the message box's
  *   `placeholder` (the donor ships it empty) carries V5 P07's example of what
@@ -288,8 +288,9 @@
  *   chrome.mjs's `formMarkup` adds those three, keyed on `type="email"`,
  *   `name="[Nn]ame"` and `name="(Subject|Last-Name)"` — all of which this form
  *   matches. Writing them here would duplicate them.
- *   `.stargo-form-consent`. chrome.mjs appends that paragraph before `</form>`
- *   on every form on the site. Same reason.
+ *   `.stargo-form-consent`. chrome.mjs puts that block (its checkboxes are not
+ *   among the inputs counted below) before the submit button of every form on
+ *   the site. Same reason.
  *
  * THE WORDS
  *   Every string is resolved against tools/copy.mjs; none is written here.
@@ -747,9 +748,8 @@ export function render(frag, ctx) {
 
   html = html.replace(`value="${DONOR_SUBMIT}"`, `value="${escapeHtml(t(K.submit))}"`);
   /* The status line first, so js/stargo-forms.js's messages land right under
-     the button; then V5 P07's before-submission sentence. tools/chrome.mjs
-     appends the consent line after both, so the two sentences of small print
-     read together. */
+     the button; then V5 P07's before-submission sentence. The consent texts
+     stand above the button (tools/chrome.mjs consentBlock). */
   html = html.replace('</form>', `${NOTE}${BEFORE_OPEN}${escapeHtml(t(K.beforeSubmit))}</p></form>`);
 
   /* --------------------------------------------------- the two notices -- */

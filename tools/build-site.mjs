@@ -2590,7 +2590,7 @@ PAGES['contact.html'] = (lang) => {
       row(L.wechat, `<span class="stargo-direct-id">${I.wechat}</span><button type="button" class="stargo-copy" data-stargo-copy="${I.wechat}" data-stargo-copied="${t(U.wechatCopied)}" data-stargo-copied-short="${t(U.copied)}" aria-label="${t(U.copyWechat)} ${I.wechat}" hidden="">${t(U.copy)}</button>`),
       row(L.whatsapp, `<a href="${I.whatsappHref}" target="_blank" rel="noopener noreferrer">${I.whatsapp}</a>`),
       row(L.email, `<a href="mailto:${I.email}">${I.email}</a>`),
-    ].join('')}</dl></div>`;
+    ].join('')}</dl><p class="stargo-direct-note">${t(U.emailNote)}</p></div>`;
     const card = findByClass(h, 'div', 'testimonials-card');
     if (!card || findByClass(h, 'div', 'testimonials-card', 1)) throw new Error('contact: expected one quote card to set the direct details under');
     if (!h.slice(card.end).startsWith('<div class="spacer-s"></div>')) throw new Error('contact: the quote card is no longer followed by its spacer');
