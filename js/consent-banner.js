@@ -73,7 +73,7 @@
   };
   var t = /^zh/i.test(doc.documentElement.lang || '') ? ZH : EN, words = win.GOS_CONSENT_TEXT || {};
   for (var k in t) if (words[k]) t[k] = words[k];
-  var box = null, back = null, started = false, granted = false, google = false, script = null, tags = [], counting = false, asks = false, kept = false, answer = '', muted = false, writing = false, guarded = false, sends = [];
+  var box = null, back = null, started = false, granted = false, google = false, script = null, tags = [], counting = false, asks = false, kept = false, answer = '', muted = false, blocked = false, writing = false, guarded = false, sends = [];
 
   /** true: the browser keeps it. */
   function store(key, value) {
@@ -103,19 +103,23 @@
   function allowed() { var now = read(), v = kept || now ? now : answer; return google && worth(v) === 'granted' && covers(v); }
   /** May the site's own statistics send something right now? The same rules; where nobody is asked first, all but the visitor's
    * own switch and the browser's privacy signal let them. */
-  function counts() { var now = read(); return !off() && (FREE && !signal() || worth(kept || now ? now : answer) === 'granted'); }
+  function counts() { return !off() && !held(); }
+  /** Nobody has allowed them here, or the privacy signal holds them back: the off switch then changes nothing. */
+  function held() { var now = read(); return !(FREE && !signal()) && worth(kept || now ? now : answer) !== 'granted'; }
   /** The site's own statistics: the inert tag is replaced by a copy that the browser runs, with all its other attributes. */
   function count() {
     if (counting) return;
     counting = true;
     guard();
     tags.forEach(function (tag) {
-      sends.push(address((tag.getAttribute('data-host-url') || tag.getAttribute('src') || '').replace(tag.getAttribute('data-host-url') ? /\/$/ : /\/[^/]*$/, '') + '/api/send').href);
+      var host = tag.getAttribute('data-host-url'); // else the folder of the script; made complete first: "stats.js" alone has no folder in it
+      sends.push(address((host ? address(host).href.replace(/\/$/, '') : address(tag.getAttribute('src') || '').href.replace(/[?#].*$/, '').replace(/\/[^/]*$/, '')) + '/api/send').href);
       var copy = doc.createElement('script');
       for (var i = 0; i < tag.attributes.length; i++) {
         var a = tag.attributes[i];
         if (a.name !== 'type' && a.name !== 'data-gos-stats') copy.setAttribute(a.name, a.value);
       }
+      copy.addEventListener('error', function () { blocked = true; draw(); }); // by a content blocker, for example: nothing is counted
       tag.parentNode.replaceChild(copy, tag);
     });
   }
@@ -189,12 +193,11 @@
   function accepted(withGoogle) {
     granted = true;
     google = withGoogle;
-    if (tags.length) { if (!FREE) { store(OFF, null); muted = false; } count(); draw(); } // also where the browser's privacy signal had held them back
+    if (tags.length) { count(); draw(); } // also where the browser's privacy signal had held them back
     if (google) start(); else quiet();
   }
   function stop() {
     granted = google = false;
-    if (!FREE && tags.length) store(OFF, '1');
     draw();
     quiet();
   }
@@ -219,6 +222,10 @@
     // Answered: without this the reload below, or any later one, would ask again although the choice is saved.
     if (location.hash === '#cookie-settings') try { win.history.replaceState(win.history.state, '', location.pathname + location.search); } catch (e) {}
     close();
+    // The off switch of the site's own statistics moves only with an answer given here and now: a page that merely finds an older
+    // Accept must not undo a later "do not count my visits".
+    if (!FREE && tags.length) muted = v !== 'granted';
+    if (!FREE && tags.length || muted) store(OFF, muted ? '1' : null); // again where it did not fit earlier: a Reject makes room
     if (v === 'granted') accepted(withGoogle); else stop();
     if ((started && !google || counting && !granted && !FREE) && !typed()) location.reload();
   }
@@ -233,8 +240,10 @@
       return Array.prototype.some.call(list.options, function (o) { return o.defaultSelected; }) ?
         Array.prototype.some.call(list.options, function (o) { return o.selected !== o.defaultSelected; }) : list.selectedIndex > 0;
     });
-    return picked || Array.prototype.some.call(doc.querySelectorAll('input, textarea'), function (field) {
-      return !/^(hidden|submit|button|checkbox|radio)$/.test(field.type) && field.value !== field.defaultValue;
+    // Also what was entered before this file had loaded. A text that came with the page counts too: it cannot be told from one typed into a React field.
+    return picked || Array.prototype.some.call(doc.querySelectorAll('input, textarea, [contenteditable]'), function (field) {
+      if (field.isContentEditable) return Boolean(field.textContent.trim());
+      return /^(checkbox|radio)$/.test(field.type) ? field.checked !== field.defaultChecked : !/^(hidden|submit|button)$/.test(field.type) && Boolean(field.value);
     });
   }
   function privacyLink() {
@@ -260,7 +269,7 @@
     box.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:640px;margin:0 auto;padding:14px 16px;box-sizing:border-box;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;border-radius:12px;background:#111;color:#f5f5f5;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px';
     // The words scroll in at most half of the window; the two buttons below them always stay in sight.
     var text = doc.createElement('div'), row = doc.createElement('div');
-    text.style.cssText = 'flex:0 1 auto;min-height:60px;max-height:50vh;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;' +
+    text.style.cssText = 'flex:0 1 auto;min-height:24px;max-height:50vh;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;' +
       'background:linear-gradient(#111,#111) bottom/100% 3px no-repeat local,linear-gradient(#bbb,#bbb) bottom/100% 2px no-repeat scroll'; // a light line while there is more below
     row.style.cssText = 'flex:none;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center';
     box.appendChild(text);
@@ -289,6 +298,7 @@
         ticks.push(tick);
       });
       if (GOOGLE) last = ticks[ticks.length - 1];
+      text.addEventListener('change', function () { hint.textContent = ''; });
       hint.setAttribute('role', 'alert');
       hint.style.cssText = 'margin:0;flex:1 1 100%;color:#ffd27a;font:inherit;text-align:start';
       row.appendChild(hint);
@@ -326,12 +336,19 @@
   });
   // A choice made in another tab counts here too. No reload here: the visitor may be typing in a form.
   win.addEventListener('storage', function (e) {
+    // Cleared site data (key null) is no wish to be counted: a page that was switched off stays so.
+    if (e.key === OFF) muted = Boolean(e.newValue);
     if (e.key === OFF || e.key === null) draw();
     if (e.key === KEY && e.newValue) kept = true; // another answer was saved, even if it is gone again by now
     if (e.key === KEY || e.key === null) follow();
   });
   // Back button: the browser shows the page as it was left, without telling it what was chosen meanwhile.
   win.addEventListener('pageshow', function (e) { if (e.persisted) { follow(back); draw(); } });
+  // The privacy signal can be switched on in the settings meanwhile: the status shown must be right when the visitor comes back.
+  doc.addEventListener('visibilitychange', function () {
+    draw();
+    if (box && !back && signal() && location.hash !== '#cookie-settings') close(); // nobody opened it, and the signal has answered it
+  });
   /** open: the visitor asked for the notice on this page, so it stays. */
   function follow(open) {
     var raw = read(), v = worth(raw);
@@ -347,18 +364,18 @@
     element.hidden = yes;
     if (yes) element.style.setProperty('display', 'none', 'important'); else element.style.removeProperty('display');
   }
-  /** muted: switched off on this page, and the browser could not save it. */
+  /** muted: switched off, remembered by this page: the browser may be unable to save it, or lose it. */
   function off() { try { return muted || Boolean(win.localStorage.getItem(OFF)); } catch (e) { return muted; } }
   /** The switch for visitors whose visit is counted without asking. Never a button without effect, never a wrong status. */
   function draw() {
-    var works = false, now = counting && counts(); // now: is this visit counted at this moment
+    var works = false, now = counting && !blocked && counts(); // now: is this visit counted at this moment
     try { works = !!win.localStorage && FREE && tags.length > 0; } catch (e) {}
     Array.prototype.forEach.call(doc.querySelectorAll('[data-gos-stats-off]'), function (button) {
-      hide(button, !works || !counting);
+      hide(button, !works || !counting || blocked || held());
       button.textContent = button.getAttribute(now ? 'data-gos-text-off' : 'data-gos-text-on');
       if (button.gosReady) return;
       button.gosReady = true;
-      button.addEventListener('click', function () { var yes = !off(); muted = !store(OFF, yes ? '1' : null) && yes; draw(); });
+      button.addEventListener('click', function () { muted = !off(); store(OFF, muted ? '1' : null); draw(); });
     });
     Array.prototype.forEach.call(doc.querySelectorAll('[data-gos-stats-status]'), function (status) {
       hide(status, !works);
@@ -369,6 +386,7 @@
 
   function init() {
     tags = Array.prototype.slice.call(doc.querySelectorAll('script[type="text/plain"][data-gos-stats]')); // first: saved() asks for them
+    muted = off();
     var v = saved();
     if (FREE && (v === 'granted' || !signal())) count();
     kept = v === 'granted';
