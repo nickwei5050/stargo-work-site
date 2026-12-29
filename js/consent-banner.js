@@ -22,12 +22,13 @@
  * earlier notice still counts. An earlier "granted" does not: that notice did not say that data goes to the United States,
  * so the visitor is asked again. Change VERSION when the notice names a new recipient, purpose or kind of data.
  * Reject and withdrawal remove Google's _ga cookies and stop both. Withdrawing after something has started also reloads the
- * page, because a running tag cannot be unloaded, unless the visitor is writing in a form; other open tabs stop sending without a reload. ad_* signals stay denied.
+ * page, because a running tag cannot be unloaded, unless the visitor is writing in a form; other open tabs stop sending without a reload.
+ * What Google's script had already queued is dropped then, too: its opt-out flag does not hold that back. ad_* signals stay denied.
  * Any link to "#cookie-settings" (privacy page, footer) shows the notice again; the old choice stays until a new one is made.
  * Where there is nothing to ask, these links are hidden.
  * Escape closes the notice without a choice: nothing is loaded, and the next page asks again.
  * Optional: window.GOS_CONSENT_TEXT = { google, own, both, more, accept, reject, label, use, transfer, missing } for other languages (google, own, both:
- * the question for Google alone, own statistics alone, both; use, transfer, missing: the two boxes and the reminder), window.GOS_PRIVACY_URL. */
+ * the question for Google alone, own statistics alone, both; use, transfer, missing: the two boxes and the reminder; with Google, "use" has to name it), window.GOS_PRIVACY_URL. */
 (function (win, doc) {
   'use strict';
   var me = doc.currentScript, GTM = me && me.getAttribute('data-gtm') || '', GA4 = me && me.getAttribute('data-ga4') || '';
@@ -37,40 +38,43 @@
   var GOOGLE = GTM ? /^GTM-[A-Z0-9]+$/.test(GTM) && !GA4 : /^G-[A-Z0-9]+(,G-[A-Z0-9]+)*$/.test(GA4), IDS = GA4 ? GA4.split(',') : [];
   // Our own tests and previews: the notice works as usual, Google is never loaded, so they are not counted as visits.
   var TEST = /^(localhost|127\.0\.0\.1|\[::1\])$|\.(pages|workers)\.dev$/.test(location.hostname);
-  var KEY = 'gos-consent', VERSION = '2026-12-24', GRANTED = 'granted;' + VERSION, OFF = 'umami.disabled'; // Umami's own off switch
+  var KEY = 'gos-consent', VERSION = '2026-12-29', GRANTED = 'granted;' + VERSION, OFF = 'umami.disabled'; // Umami's own off switch
   // Without gos-privacy.js nobody knows the region: ask everybody the strictest way, with the two boxes.
   var REGION = win.gosPrivacy ? win.gosPrivacy.region() : 'cn', FREE = REGION === 'other';
   var SIGNAL = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || win.doNotTrack === '1';
   var EN = {
-    google: 'May we use Google Analytics to see which pages are useful? If you accept, it sets cookies and sends your IP address, the pages you view, the site you came from, what you do on the pages, your device and browser details and your approximate location to Google LLC in the United States. The site works the same if you reject.',
+    google: 'May we use Google Analytics to see which pages are useful? If you accept, it sets cookies with a visitor number and sends that number, your IP address, from which Google works out your approximate location, the pages you view, the site you came from, what you do on the pages, including words you search for and whether you send an inquiry, and your device and browser details to Google LLC in the United States. The site works the same if you reject.',
     own: 'May we count your visit to see which pages are useful? If you accept, our own tool records the pages you view, where you came from, your browser, device, screen size, language and country. It works out a visitor number from your IP address and browser that changes every month, and does not store the address. The records are kept on a server in the United States. The site works the same if you reject.',
-    both: 'May we count your visit to see which pages are useful? If you accept, our own tool records the pages you view, where you came from, your browser, device and country on a server in the United States, and Google Analytics sets cookies and sends your IP address, the same records, what you do on the pages and your approximate location to Google LLC in the United States. The site works the same if you reject.',
+    both: 'May we count your visit to see which pages are useful? If you accept, our own tool records the pages you view, where you came from, your browser, device and country on a server in the United States, and Google Analytics sets cookies with a visitor number and sends that number, your IP address, from which Google works out your approximate location, the same records and what you do on the pages, including words you search for and whether you send an inquiry, to Google LLC in the United States. The site works the same if you reject.',
     more: 'Privacy policy', accept: 'Accept', reject: 'Reject', label: 'Statistics and cookies',
-    use: 'I agree that my visit is counted.', transfer: 'I separately agree that these records, including my IP address, are transferred to the United States, to Google LLC.', transferOwn: 'I separately agree that these records are transferred to the United States.', missing: 'To accept, please tick both boxes first.'
+    use: 'I agree that my visit is counted, including by Google Analytics with its cookies.', useOwn: 'I agree that my visit is counted.', transfer: 'I separately agree that these records, including my IP address, are transferred to the United States, to Google LLC.', transferOwn: 'I separately agree that these records are transferred to the United States.', missing: 'To accept, please tick both boxes first.'
   };
   var ZH = {
-    google: '我们想用 Google Analytics 了解哪些页面有用。您同意后，它会写入 Cookie，并把您的 IP 地址、浏览的页面、来源网站、在页面上的操作、设备和浏览器信息、大致位置传输给美国的 Google LLC。拒绝不影响浏览和询价。',
+    google: '我们想用 Google Analytics 了解哪些页面有用。您同意后，它会写入带访客编号的 Cookie，并把这个编号、您的 IP 地址（Google 用它推算您的大致位置）、浏览的页面、来源网站、在页面上的操作（包括搜索的词、是否提交了询价）、设备和浏览器信息传输给美国的 Google LLC。拒绝不影响浏览和询价。',
     own: '我们想统计访问，了解哪些页面有用。您同意后，我们自己的统计工具会记录您看过的页面、来源网站、浏览器、设备、屏幕大小、语言和国家，并用您的 IP 地址和浏览器信息算出每月更换的访客编号，不保存 IP 地址。记录存放在美国的服务器上。拒绝不影响浏览和询价。',
-    both: '我们想统计访问，了解哪些页面有用。您同意后，我们自己的统计工具会记录您看过的页面、来源网站、浏览器、设备和国家，存放在美国的服务器上；Google Analytics 会写入 Cookie，并把您的 IP 地址、上述记录、在页面上的操作和大致位置传输给美国的 Google LLC。拒绝不影响浏览和询价。',
+    both: '我们想统计访问，了解哪些页面有用。您同意后，我们自己的统计工具会记录您看过的页面、来源网站、浏览器、设备和国家，存放在美国的服务器上；Google Analytics 会写入带访客编号的 Cookie，并把这个编号、您的 IP 地址（Google 用它推算您的大致位置）、上述记录、在页面上的操作（包括搜索的词、是否提交了询价）传输给美国的 Google LLC。拒绝不影响浏览和询价。',
     more: '隐私政策', accept: '同意', reject: '拒绝', label: '统计和 Cookie',
-    use: '我同意统计我的访问。', transfer: '我单独同意把上述记录（包括我的 IP 地址）传输到美国，提供给 Google LLC。', transferOwn: '我单独同意把上述访问记录传输到美国。', missing: '要同意，请先勾选上面两项。'
+    use: '我同意统计我的访问，包括使用 Google Analytics 和它的 Cookie。', useOwn: '我同意统计我的访问。', transfer: '我单独同意把上述记录（包括我的 IP 地址）传输到美国，提供给 Google LLC。', transferOwn: '我单独同意把上述访问记录传输到美国。', missing: '要同意，请先勾选上面两项。'
   };
   var t = /^zh/i.test(doc.documentElement.lang || '') ? ZH : EN, words = win.GOS_CONSENT_TEXT || {};
   for (var k in t) if (words[k]) t[k] = words[k];
+  if (!GOOGLE && !words.use) t.use = t.useOwn;
   if (!GOOGLE && !words.transfer) t.transfer = t.transferOwn;
-  var box = null, back = null, started = false, granted = false, script = null, tags = [], counting = false, asks = false;
+  var box = null, back = null, started = false, granted = false, script = null, tags = [], counting = false, asks = false, kept = false;
 
+  /** true: the browser keeps it. */
   function store(key, value) {
-    try { if (value === null) win.localStorage.removeItem(key); else win.localStorage.setItem(key, value); return; } catch (e) {}
+    try { if (value === null) win.localStorage.removeItem(key); else win.localStorage.setItem(key, value); return true; } catch (e) {}
     // The browser refuses to save it (storage full): an older answer must not stand in its place.
     try { win.localStorage.removeItem(key); } catch (e) {}
+    return false;
   }
+  function read() { try { return win.localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  /** An Accept of today's notice, also one that is not enough on this page. */
+  function current(v) { return (v + ';').indexOf(GRANTED + ';') === 0; }
   function saved() {
-    var v = null;
-    try { v = win.localStorage.getItem(KEY); } catch (e) {}
-    if (v === 'denied' || !v) return v || null;
-    var has = v.split(';');
-    if (has[0] + ';' + has[1] !== GRANTED) return null;
+    var v = read(), has = v.split(';');
+    if (!current(v)) return v === 'denied' ? v : null;
     return (REGION !== 'cn' || has.indexOf('boxes') > 1) && (!SIGNAL || has.indexOf('signal') > 1) ? 'granted' : null;
   }
   /** The site's own statistics: the inert tag is replaced by a copy that the browser runs, with all its other attributes. */
@@ -93,6 +97,18 @@
     var ids = IDS.concat(Object.keys(win.google_tag_manager || {}));
     for (var i = 0; i < ids.length; i++) if (/^G-/.test(ids[i])) win['ga-disable-' + ids[i]] = !on;
   }
+  function ours(url) {
+    var a = doc.createElement('a');
+    a.href = url && url.url || url;
+    return !/(^|\.)(google-analytics\.com|analytics\.google\.com|doubleclick\.net)$/.test(a.hostname);
+  }
+  /** Google's script sends a few seconds late, and its opt-out flag does not stop what is already queued: without a valid
+   * Accept nothing goes to its counting addresses. Everything else passes through unchanged. */
+  function guard() {
+    var get = win.fetch, beacon = navigator.sendBeacon;
+    if (get) win.fetch = function (url) { return granted || ours(url) ? get.apply(win, arguments) : Promise.resolve(new Response(null, { status: 204 })); };
+    if (beacon) navigator.sendBeacon = function (url) { return granted || ours(url) ? beacon.apply(navigator, arguments) : true; };
+  }
   function start() {
     if (!GOOGLE || TEST) return;
     if (started) { allow(true); if (doc.readyState === 'complete') load(); return; }
@@ -110,12 +126,13 @@
   }
   /** Asks Google for the tag, once, and only if the Accept still stands: it may have been withdrawn while the page loaded. */
   function load() {
-    if (!granted || !script || saved() === 'denied') return;
+    if (!granted || !script || saved() === 'denied' || kept && saved() !== 'granted') return;
+    guard();
     doc.head.appendChild(script);
     script = null;
   }
   /** Google writes _ga on the highest domain it can (work.example.com -> example.com), so every parent domain is tried. */
-  function clearGaCookies() {
+  function clearGaCookies() { // not while an Accept stands that only lacks the boxes of a Chinese page: it holds on the other pages
     var parts = location.hostname.split('.'), domains = [''];
     for (var i = 0; i < parts.length - 1; i++) domains.push('; domain=' + parts.slice(i).join('.'));
     doc.cookie.split(';').forEach(function (c) {
@@ -133,7 +150,7 @@
     granted = false;
     if (!FREE && tags.length) store(OFF, '1');
     if (started) allow(false);
-    clearGaCookies();
+    if (SIGNAL || !current(read())) clearGaCookies();
   }
 
   function close() {
@@ -144,7 +161,9 @@
     if (to) to.focus();
   }
   function choose(v) {
-    store(KEY, v === 'granted' ? GRANTED + (REGION === 'cn' ? ';boxes' : '') + (SIGNAL ? ';signal' : '') : v);
+    // The boxes ticked on a Chinese page stay on record when the same Accept is repeated on an English one.
+    var boxes = REGION === 'cn' || current(read()) && read().split(';').indexOf('boxes') > 1;
+    kept = store(KEY, v === 'granted' ? GRANTED + (boxes ? ';boxes' : '') + (SIGNAL ? ';signal' : '') : v);
     // Answered: without this the reload below, or any later one, would ask again although the choice is saved.
     if (location.hash === '#cookie-settings') try { win.history.replaceState(win.history.state, '', location.pathname + location.search); } catch (e) {}
     close();
@@ -154,7 +173,11 @@
   }
   /** An inquiry the visitor is writing must not be lost to the reload. The tags are switched off without it, too. */
   function typed() {
-    return Array.prototype.some.call(doc.querySelectorAll('input, textarea'), function (field) {
+    var picked = Array.prototype.some.call(doc.querySelectorAll('select'), function (list) {
+      return Array.prototype.some.call(list.options, function (o) { return o.defaultSelected; }) ?
+        Array.prototype.some.call(list.options, function (o) { return o.selected !== o.defaultSelected; }) : list.selectedIndex > 0;
+    });
+    return picked || Array.prototype.some.call(doc.querySelectorAll('input, textarea'), function (field) {
       return !/^(hidden|submit|button|checkbox|radio)$/.test(field.type) && field.value !== field.defaultValue;
     });
   }
@@ -177,7 +200,7 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', t.label);
     box.tabIndex = -1;
-    box.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:640px;margin:0 auto;padding:14px 16px;box-sizing:border-box;max-height:calc(100vh - 32px);overflow:auto;border-radius:12px;background:#111;color:#f5f5f5;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center';
+    box.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:640px;margin:0 auto;padding:14px 16px;box-sizing:border-box;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;border-radius:12px;background:#111;color:#f5f5f5;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center';
     var p = doc.createElement('p');
     p.style.cssText = 'margin:0;flex:1 1 300px;color:#f5f5f5;font:inherit;letter-spacing:normal;text-align:start';
     p.textContent = t[!GOOGLE ? 'own' : FREE || !tags.length ? 'google' : 'both'] + ' ';
@@ -236,12 +259,13 @@
     if (e.key === KEY || e.key === null) follow();
   });
   // Back button: the browser shows the page as it was left, without telling it what was chosen meanwhile.
-  win.addEventListener('pageshow', function (e) { if (e.persisted) follow(); });
-  function follow() {
+  win.addEventListener('pageshow', function (e) { if (e.persisted) follow(back); });
+  /** open: the visitor asked for the notice on this page, so it stays. */
+  function follow(open) {
     var v = saved();
-    if (v) close();
+    if (v && !open) close();
     // No valid answer any more (site data cleared, or an Accept that does not count here): what runs on consent stops.
-    if (v === 'granted') accepted(); else if (v || granted) stop();
+    if (v === 'granted') { kept = true; accepted(); } else if (v || granted) stop();
   }
 
   /** The hidden attribute alone loses against site CSS such as `a { display: flex }`. */
@@ -272,7 +296,8 @@
     var v = saved();
     tags = Array.prototype.slice.call(doc.querySelectorAll('script[type="text/plain"][data-gos-stats]'));
     if (FREE && (v === 'granted' || !SIGNAL)) count();
-    if (v === 'granted') accepted(); else clearGaCookies(); // left over from before the notice, or from an older one
+    kept = v === 'granted';
+    if (kept) accepted(); else if (SIGNAL || !current(read())) clearGaCookies(); // left over from before the notice, or from an older one
     asks = GOOGLE || !FREE && tags.length > 0;
     apply();
     if (asks && (v === null && !SIGNAL || location.hash === '#cookie-settings')) show();
