@@ -7,7 +7,7 @@ import { CONTACT_INFO } from './copy.mjs';
    default recipient. That copy must be the address the site prints. */
 const OWNER = CONTACT_INFO.email;
 const RESEND_TEST_SENDER = 'Stargo Work <onboarding@resend.dev>';
-const valid = () => ({ form: 'contact', lang: 'en', page: 'https://stargo.pages.dev/contact', fields: [
+const valid = () => ({ form: 'contact', lang: 'en', page: 'https://stargo.pages.dev/contact', consent_region: 'other', fields: [
   { key: 'name', label: 'Name', value: 'QA' }, { key: 'email', label: 'Email', value: 'qa@example.invalid' },
 ] });
 const calls = [];
@@ -82,6 +82,11 @@ test('contact handler regression', async t => {
         assert.equal((await send({ ...at('cn'), privacy_consent: 'yes', transfer_consent: 'yes' })).status, 200);
         assert.equal((await send({ ...at('eu'), transfer_consent: 'yes' })).status, 200);
         assert.equal((await send(at('other'))).status, 200);
+        /* No region: a page without its script, which shows both boxes. The newsletter in Europe asks for the e-mails too. */
+        const m = calls.length;
+        body = await (await send(at(''))).json(); assert.deepEqual(body.missing, ['privacy_consent', 'transfer_consent']);
+        body = await (await send({ ...at('eu'), form: 'newsletter', transfer_consent: 'yes' })).json(); assert.deepEqual(body.missing, ['privacy_consent']);
+        assert.equal(calls.length, m);
       }],
       ['consent values the form cannot send are refused', async () => {
         for (const d of [{ consent_region: 'mars' }, { consent_region: 'other', consent_version: 'x;use=yes' }]) assert.equal((await send({ ...valid(), ...d })).status, 422);

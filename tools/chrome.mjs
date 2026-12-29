@@ -801,9 +801,9 @@ function uniqueLayoutIds(html) {
 }
 
 /**
- * What a visitor agrees to before a form is sent (copy.mjs PRIVACY_FORMS). A Chinese page shows its two boxes in the
- * HTML, required and not ticked, so they work without a script too. Any other page carries the three versions; only the
- * notice of `other` is visible until js/gos-privacy.js has looked at the browser's time zone. js/stargo-forms.js
+ * What a visitor agrees to before a form is sent (copy.mjs PRIVACY_FORMS). Every page shows two boxes in the
+ * HTML, required and not ticked, so they work without a script too. A page that is not Chinese carries three versions, and
+ * js/gos-privacy.js opens the right one after a look at the browser's time zone. js/stargo-forms.js
  * refuses to send while a shown box is empty and reads the sentence for it from data-stargo-missing.
  */
 function consentBlock(kind, lang) {
@@ -813,7 +813,7 @@ function consentBlock(kind, lang) {
     const t = texts[region];
     return `<div data-gos-region="${region}" data-stargo-missing="${escapeHtml(t.missing)}"${on ? '' : ' hidden=""'}>${t.use ? box('privacy_consent', t.use, on) : ''}${box('transfer_consent', t.transfer, on)}<p>${t.note}</p></div>`;
   };
-  const inner = lang === 'zh' ? part('cn', true) : `${part('cn', false)}${part('eu', false)}<p data-gos-region="other">${texts.other}</p>`;
+  const inner = lang === 'zh' ? part('cn', true) : `${part('cn', true)}${part('eu', false)}<p data-gos-region="other" hidden="">${texts.other}</p>`;
   return `<div class="stargo-form-consent" data-gos-consent="" data-gos-version="${PRIVACY_VERSION}">${inner}</div>`;
 }
 

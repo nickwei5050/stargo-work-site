@@ -13,7 +13,8 @@
  *    pressed the start button (and ticked the box where one is shown). The answer is remembered per notice version and
  *    region: a new version asks again.
  * Visit statistics (the notice, the switch, Google) are in consent-banner.js, which asks region() here.
- * If this file does not load, Chinese pages still show their boxes (they are in the HTML, visible and required). */
+ * If this file does not load, the two boxes of region "cn" stay as they are in the HTML of every page, visible and required;
+ * the server asks for both when a form comes without a region. */
 (function (win, doc) {
   'use strict';
   if (win.gosPrivacy) return;

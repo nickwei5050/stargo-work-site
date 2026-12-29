@@ -1489,9 +1489,10 @@ export const PRIVACY_FORMS = {
         missing: 'Please tick both boxes above before you subscribe.',
       },
       eu: {
+        use: 'I agree to receive STARGO WORK product updates by e-mail. I can unsubscribe at any time.',
         transfer: 'I explicitly consent to the transfer of my e-mail address to GNAME, a company in Singapore that runs our mailbox. Singapore has no EU or UK adequacy decision, and no other safeguard under data protection law covers this transfer. Public authorities may access my information, and I may have limited rights and legal remedies. See <a href="privacy.html#transfer">section 6 of the privacy policy</a>.',
         note: `We use your address to send STARGO WORK product updates, without a fixed schedule. To unsubscribe or withdraw your consent, write to ${MAIL_LINK} at any time; this does not affect transfers already made. <a href="privacy.html">Privacy policy</a>`,
-        missing: 'Please tick the box above before you subscribe.',
+        missing: 'Please tick both boxes above before you subscribe.',
       },
       other: `We use your address to send STARGO WORK product updates, without a fixed schedule. It is kept in a mailbox that a company in Singapore runs for us and is read by our team in China. To unsubscribe, write to ${MAIL_LINK} at any time. <a href="privacy.html">Privacy policy</a>`,
     },
@@ -1529,7 +1530,7 @@ ${policyTable('收集什么，用来做什么', ['什么时候', '哪些信息',
     ['您提交演示申请或联系表单', '必填：姓名、邮箱。选填：公司、WhatsApp、行业、目标市场、团队规模、现有系统、希望 AI 先改善什么、留言。随表单一起发出：您从定价页选的方案、页面语言、您所在页面的完整网址（可能带有广告或活动参数）、提交时间、您勾选的同意', '答复您、安排演示、报价和后续沟通', '您的同意', '最后一次联系后最长 24 个月'],
     ['您订阅产品更新', '邮箱（必填）、页面语言、页面网址、提交时间、您勾选的同意', '给您发送 STARGO WORK 产品更新', '您的同意', '退订后删除，最长不超过最后一次给您发送后 24 个月'],
     ['您使用网站聊天', '您输入的文字、上传的文件，以及您主动留下的姓名、邮箱、电话；浏览器和版本、操作系统、设备、语言、您写信时所在的页面和您从哪里来；您对聊天说明的同意', '回答您的问题，需要时转给工作人员，把您没有看到的回复发到您留的邮箱', '您的同意', '最后一次联系后最长 24 个月；AI 客服系统里的那一份 180 天'],
-    ['您打电话、加微信、用 WhatsApp 或发邮件', '您的号码、账号或邮箱，以及您告诉我们的内容', '答复您和后续沟通', '您主动联系我们时的同意', '最后一次联系后最长 24 个月'],
+    ['您打电话、加微信、用 WhatsApp 或发邮件', '您的号码、账号或邮箱，以及您告诉我们的内容', '答复您和后续沟通', '您告诉我们这些信息时的同意，或者订立、履行您本人是一方的合同所必需', '最后一次联系后最长 24 个月'],
     ['您打开网页', 'IP 地址、浏览器信息、访问时间和网址。您从 ChatGPT、DeepSeek 这类 AI 助手点进来时，还会记一次数：是哪个助手、哪个页面、哪个国家，这一项不含 IP 地址', '把网页传给您，防止攻击，排查故障，了解哪些 AI 助手把人带到这里', '打开网页所必需；保障网络安全的法定义务', '技术日志最多 7 天；计数约三个月；Cloudflare 自己的安全记录按它的规定'],
     ['您同意访问统计以后', 'Cookie 里的编号、IP 地址、浏览的页面、来源网站、浏览器和设备、大致位置', '了解哪些页面有用（见第 4 节）', '您的同意', '和 Cookie 编号关联的记录 14 个月后删除'],
     ['您下载客户端', 'Windows 和 macOS 安装包由 GitHub 提供，GitHub 会收到您的 IP 地址和浏览器信息。安卓安装包从本网站下载', '把安装包传给您', '您主动下载', '按 GitHub 的隐私政策'],
@@ -1542,9 +1543,9 @@ ${policyTable('收集什么，用来做什么', ['什么时候', '哪些信息',
 <li><strong>DeepSeek（中国）</strong>写回答。它收到您的问题、网站资料里相关的段落，以及同一段聊天里最多三组以前的问答。使用的模型是 DeepSeek，备案号 Beijing-DeepseekChat-202404280016。</li>
 <li><strong>OpenAI（美国）</strong>帮助查找资料。它只收到您当前的问题。</li>
 </ul>
-<p>您随时可以输入“转人工”。您留了邮箱、又没有看到回复时，我们会从 ${CONTACT_INFO.email} 把回复发给您。您在表单里填写的内容不会发给 AI。觉得回答有误或者侵害了您的权益，请按第 1 节的方式告诉我们，我们在 15 个工作日内答复。</p>
+<p>您随时可以输入“转人工”。您留了邮箱、又没有看到回复时，我们会从 ${CONTACT_INFO.email} 把回复发给您。您在表单里填写的内容不会发给 AI。觉得回答有误或者侵害了您的权益，请按第 1 节的方式告诉我们，我们在 15 日内答复。</p>
 <h4>4. Cookie 和浏览器里保存的东西</h4>
-<p><strong>访问统计默认关闭，您同意以后才开始。</strong>我们用 Google Analytics 4 看哪些页面有用。您点“同意”以前，网页不会向 Google 请求任何内容。同意以后，Google 会写入 Cookie，您的 IP 地址、浏览的页面、来源网站、设备信息和大致位置（例如城市）会传输给美国的 Google LLC。它还会记录滚动、点击外部链接、站内搜索、播放视频、下载文件和是否提交了咨询，不记录您填写的内容。账号由我们管理，只有我们的员工能看到统计结果。我们把 Google Analytics 设成 14 个月后删除用户级数据，并关闭了 Google 信号和广告个性化。拒绝不影响浏览和咨询。您可以随时改主意：<a id="cookie-settings" href="#cookie-settings">Cookie 设置</a>。撤回以后，已经写入的统计 Cookie 会删除，不再发送新的记录；以前的记录我们已经认不出是谁的，会留到 14 个月期满。</p>
+<p><strong>Google Analytics 默认关闭，您同意以后才开始。</strong>我们用 Google Analytics 4 看哪些页面有用。您点“同意”以前，网页不会向 Google 请求任何内容。同意以后，Google 会写入 Cookie，您的 IP 地址、浏览的页面、来源网站、设备信息和大致位置（例如城市）会传输给美国的 Google LLC。它还会记录滚动、点击外部链接、站内搜索、播放视频、下载文件和是否提交了咨询，不记录您填写的内容。账号由我们管理，只有我们的员工能看到统计结果。我们把 Google Analytics 设成 14 个月后删除用户级数据，并关闭了 Google 信号和广告个性化。拒绝不影响浏览和咨询。您可以随时改主意：<a id="cookie-settings" href="#cookie-settings">Cookie 设置</a>。撤回以后，已经写入的统计 Cookie 会删除，不再发送新的记录；以前的记录会留到 14 个月期满。想提前删除的，请在撤回以前把浏览器里 _ga Cookie 的编号发给我们，没有编号我们认不出哪些是您的。</p>
 <p>浏览器发出 Global Privacy Control 或 Do Not Track 信号的，我们当作您不同意，也不再弹出来问；您在通知里点了“同意”的，以您点的为准。</p>
 ${policyTable('Cookie 和浏览器里保存的东西', ['名称', '谁写的', '做什么', '多久'], [
     ['_ga、_ga_ 开头的 Cookie', 'Google，您同意统计以后', '分辨是不是同一个浏览器，统计访问', '最长 400 天'],
@@ -1583,8 +1584,8 @@ ${policyTable('谁会接触到您的信息', ['公司', '国家', '做什么', '
 <h4>8. 怎样保护</h4>
 <p>您浏览网站、提交表单和聊天时，内容都用 HTTPS 加密传输。咨询系统和客户记录要用员工账号登录才能打开。备份加密以后才离开服务器。万一发生信息泄露，我们会依法通知您和主管部门。</p>
 <h4>9. 您的权利和投诉</h4>
-<p>您可以要求查阅、复制、转移、更正、补充、删除您的信息，要求限制或者拒绝我们处理，随时撤回同意，也可以要求我们解释这份政策。发邮件到 ${MAIL_LINK} 或打电话 ${PHONE_LINK}，写明您的要求和联系我们时用的邮箱、电话或微信号。我们优先用您原来的联系方式核对是不是您本人，必要时才用其他合理、最少的办法核对。不收费。我们及时受理和处理，最迟 30 日内答复。不能满足的，我们说明理由。</p>
-<p>您的请求涵盖网站、客服系统、客户记录、通知和邮箱里的副本；加密备份里的那一份没法单独挑出来删，会随备份轮换清除，在那之前只存着并做必要的安全保护（包括测试备份能不能恢复）；万一要用备份恢复系统，我们在重新启用以前先删掉您要求删除的信息。亲属去世的，近亲属可以依法提出查阅、复制、更正、删除。对处理结果不满意，您可以向网信部门投诉、举报，也可以依法向人民法院起诉。</p>
+<p>您可以要求查阅、复制、转移、更正、补充、删除您的信息，要求限制或者拒绝我们处理，随时撤回同意，也可以要求我们解释这份政策。发邮件到 ${MAIL_LINK} 或打电话 ${PHONE_LINK}，写明您的要求和联系我们时用的邮箱、电话或微信号。我们优先用您原来的联系方式核对是不是您本人，必要时才用其他合理、最少的办法核对。不收费。我们及时受理和处理：涉及个人信息保护的投诉 15 日内答复，其他请求最迟 30 日内答复。不能满足的，我们说明理由。</p>
+<p>您的请求涵盖网站、客服系统、客户记录、通知和邮箱里的副本；加密备份里的那一份没法单独挑出来删，会随备份轮换清除，在那之前只存着并做必要的安全保护（包括测试备份能不能恢复）；万一要用备份恢复系统，我们在重新启用以前先删掉您要求删除的信息。亲属去世的，近亲属为了自身的合法、正当利益，可以依法查阅、复制、更正、删除逝者的相关信息，逝者生前另有安排的除外。对处理结果不满意，您可以向网信部门投诉、举报，也可以依法向人民法院起诉。</p>
 <h4>10. 未成年人和政策更新</h4>
 <p>这个网站面向企业，不面向未成年人。发现误收了不满十四周岁未成年人的信息，我们会删除。</p>
 <p>我们的做法有变化时，会更新这一页和页首的日期，并在页首写明改了什么。依法应当告知您的事项有变化时，我们会告诉受影响的人。<strong>处理目的、处理方式或者信息种类有变化的，我们会先重新征得您的同意。继续浏览网站不代表同意。</strong></p>`,
@@ -1612,9 +1613,9 @@ ${policyTable('What we collect and why', ['When', 'Which data', 'What for', 'Leg
 <li><strong>DeepSeek (China)</strong> writes the answer. It receives your question, matching passages from our own website information, and up to three earlier questions and answers from the same chat.</li>
 <li><strong>OpenAI (United States)</strong> helps to find that information. It receives only your current question.</li>
 </ul>
-<p>You can type “talk to a human” at any time. If you left an e-mail address and have not seen our reply, we send it to you from ${CONTACT_INFO.email}. What you enter in a form is not sent to the AI. If an answer is wrong or harms your rights, tell us (section 1); we reply within 15 working days.</p>
+<p>You can type “talk to a human” at any time. If you left an e-mail address and have not seen our reply, we send it to you from ${CONTACT_INFO.email}. What you enter in a form is not sent to the AI. If an answer is wrong or harms your rights, tell us (section 1); we reply within 15 days.</p>
 <h4>4. Cookies and storage in your browser</h4>
-<p><strong>Visit statistics are off until you accept them, in every country.</strong> We use Google Analytics 4 to see which pages are useful. Before you press “Accept”, the pages request nothing from Google. If you accept, Google sets cookies, and your IP address, the pages you view, the site you came from, your device details and your approximate location (such as city) go to Google LLC in the United States. It also records scrolling, clicks on links to other sites, site search, video plays, file downloads and whether an inquiry was sent, never what you type. We run the account ourselves, and only our staff can see the statistics. We have set Google Analytics to delete user-level data after 14 months, with Google signals and ad personalisation switched off. The site works the same if you reject. You can change your mind at any time: <a id="cookie-settings" href="#cookie-settings">Cookie settings</a>. If you withdraw, the statistics cookies already set are deleted and nothing new is sent; older records stay until the 14 months end, because we can no longer tell whose they are.</p>
+<p><strong>Google Analytics is off until you accept it, in every country.</strong> We use Google Analytics 4 to see which pages are useful. Before you press “Accept”, the pages request nothing from Google. If you accept, Google sets cookies, and your IP address, the pages you view, the site you came from, your device details and your approximate location (such as city) go to Google LLC in the United States. It also records scrolling, clicks on links to other sites, site search, video plays, file downloads and whether an inquiry was sent, never what you type. We run the account ourselves, and only our staff can see the statistics. We have set Google Analytics to delete user-level data after 14 months, with Google signals and ad personalisation switched off. The site works the same if you reject. You can change your mind at any time: <a id="cookie-settings" href="#cookie-settings">Cookie settings</a>. If you withdraw, the statistics cookies already set are deleted and nothing new is sent; older records stay until the 14 months end. To have them deleted sooner, send us the number in your _ga cookie before you withdraw; without it we cannot tell which records are yours.</p>
 <p>If your browser sends a Global Privacy Control or Do Not Track signal, we treat it as a “no” and do not ask, unless you accept in the notice.</p>
 ${policyTable('Cookies and storage in your browser', ['Name', 'Set by', 'What it does', 'How long'], [
     ['_ga and cookies starting with _ga_', 'Google, after you accept statistics', 'Tells one browser from another and counts visits', 'Up to 400 days'],
@@ -1640,7 +1641,7 @@ ${policyTable('Who receives your data', ['Company', 'Country', 'What it does', '
 <p>Apart from what is written here, we do not give your data to other companies, publish it or sell it, unless the law requires us to hand it over.</p>
 <h4 id="transfer">6. Where your data is stored and sent</h4>
 <p>We are based in China. You give your information directly to us. <strong>We store it on a server in the United States that we manage ourselves, and our staff open it from China.</strong> The table in section 5 shows each service provider, its country and the safeguard that applies. GNAME does not publish in which country it stores our e-mail. A newsletter address passes only through Cloudflare and Resend to that mailbox.</p>
-<p>The standard data processing terms of Cloudflare and Resend include the EU standard contractual clauses, and both companies state that they take part in the EU-US Data Privacy Framework. For Tencent, GNAME, DeepSeek and OpenAI we cannot point to such a safeguard today. <strong>For these transfers we ask visitors in the EEA, the UK and Switzerland for explicit consent before a form or a chat is sent</strong> (Article 49(1)(a)). You can withdraw it at any time; this does not affect transfers already made. If you do not want these transfers, please call us. Authorities in these countries may be able to demand access under their own law. You can ask us for a copy of the safeguards.</p>
+<p>The standard data processing terms of Cloudflare and Resend include the EU standard contractual clauses, and both companies state that they take part in the EU-US Data Privacy Framework. For Tencent, GNAME, DeepSeek and OpenAI we cannot point to such a safeguard today. <strong>For these transfers we ask visitors in the EEA, the UK and Switzerland for explicit consent before a form or a chat is sent</strong> (Article 49(1)(a) of the EU and UK GDPR; Article 17 of the Swiss Federal Act on Data Protection). You can withdraw it at any time; this does not affect transfers already made. If you do not want these transfers, please call us. Authorities in these countries may be able to demand access under their own law. You can ask us for a copy of the safeguards.</p>
 <p>If you are in mainland China, we ask for your separate consent before a form or a chat is sent abroad. If you do not agree, please call us or add us on WeChat. Please do not send an inquiry by e-mail from mainland China, because our mailbox is run by a company in Singapore.</p>
 <h4>7. How long we keep it</h4>
 <p>We keep inquiries, chats and customer records only as long as we need them to answer you and follow up, and <strong>never longer than 24 months after our last contact</strong>. Our staff check and delete them. The copy of a chat in the AI system is deleted automatically after 180 days. A newsletter address is deleted when you unsubscribe. Orders, contracts and invoices are kept as long as tax and accounting law requires.</p>

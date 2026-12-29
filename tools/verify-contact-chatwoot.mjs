@@ -31,7 +31,7 @@ const zhForm = (message = '想把询盘和报价接起来\n第二行') => ({
   ],
 });
 const enHome = () => ({
-  form: 'contact', lang: 'en', page: 'https://stargowork.com/en/', website: '',
+  form: 'contact', lang: 'en', page: 'https://stargowork.com/en/', website: '', consent_region: 'other',
   fields: [
     { key: 'name', label: 'Name', value: 'Ann Lee' },
     { key: 'Last-Name', label: 'Company', value: 'Acme Ltd' },
@@ -98,7 +98,7 @@ test('payload', async t => {
       [{ consent_region: 'other', consent_version: '2026-12-24' }, '2026-12-24;region=other'],
       [{ consent_region: 'eu', consent_version: '2026-12-24', transfer_consent: 'yes' }, '2026-12-24;region=eu;transfer=yes'],
       [BOXES, '2026-12-24;region=cn;use=yes;transfer=yes'],
-      [{}, 'unknown;region=unknown'],   // a page from before the change, or a script: no box was shown
+      [{ privacy_consent: 'yes', transfer_consent: 'yes', consent_region: '' }, 'unknown;region=unknown;use=yes;transfer=yes'],   // sent without the page script: both boxes are in the page
     ]) {
       const { body } = conv(await run({ ...enHome(), ...boxes }));
       assert.equal(body.custom_attributes.privacy_consent.replace(/;at=[^;]+$/, ''), want);
@@ -194,7 +194,7 @@ test('a Chatwoot failure never touches the form answer', async t => {
 
 test('no push when it must not push', async t => {
   await t.test('newsletter', async () => {
-    const d = { form: 'newsletter', lang: 'en', page: 'https://stargowork.com/', website: '', fields: [{ key: 'email', label: 'Email', value: 'ann@example.invalid' }] };
+    const d = { form: 'newsletter', lang: 'en', page: 'https://stargowork.com/', website: '', consent_region: 'other', fields: [{ key: 'email', label: 'Email', value: 'ann@example.invalid' }] };
     const r = await run(d);
     assert.equal(r.status, 200); assert.equal(chatwootCalls(r).length, 0); assert.equal(r.tasks.length, 0); assert.equal(r.calls.length, 1, 'the mail still goes');
   });

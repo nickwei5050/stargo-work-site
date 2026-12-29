@@ -26,7 +26,8 @@
  *
  * Consent (2026-12-24, the review record in the private control repository): the page shows its boxes by region (js/gos-privacy.js), and
  * the rule is checked again here, because a request can come from anywhere. A Chinese form and a visitor in mainland
- * China need both boxes, a visitor in the EEA, the UK or Switzerland the one for the transfers. Without them nothing is
+ * China need both boxes, a visitor in the EEA, the UK or Switzerland the one for the transfers and, for
+ * the newsletter, the one for the e-mails. A form without a region comes from a page without its script: both boxes. Without them nothing is
  * sent on, and the answer says in the form's language which box is missing.
  */
 const DEFAULT_TO = 'sales@stargogrowth.com';
@@ -44,7 +45,7 @@ function readConsent(data, zh) {
   const sent = text('consent_region'), version = text('consent_version');
   // A Chinese form asks for both boxes wherever the browser is, so it cannot be sent as "other".
   const region = zh ? 'cn' : sent;
-  const needed = region === 'cn' ? ['privacy_consent', 'transfer_consent'] : region === 'eu' ? ['transfer_consent'] : [];
+  const needed = region === 'cn' || region === '' || (region === 'eu' && data.form === 'newsletter') ? ['privacy_consent', 'transfer_consent'] : region === 'eu' ? ['transfer_consent'] : [];
   return {
     valid: ['', 'cn', 'eu', 'other'].includes(sent) && /^(?:\d{4}-\d{2}-\d{2})?$/.test(version),
     missing: needed.filter(k => !said(k)),

@@ -80,9 +80,10 @@ await check('every page: links to the policy and the cookie settings, and the co
       forms++;
       assert.equal(form.split('data-gos-consent=').length, 2, `${rel}: a form without its consent block`);
       assert(form.includes(`data-gos-version="${PRIVACY_VERSION}"`), `${rel}: another version`);
-      const boxes = form.match(/<input type="checkbox"[^>]*>/g) || [];
-      assert.deepEqual(boxes.map((b) => /name="([^"]+)"/.exec(b)[1]), en ? ['privacy_consent', 'transfer_consent', 'transfer_consent'] : ['privacy_consent', 'transfer_consent'], rel);
-      for (const b of boxes) { assert(!/\schecked/.test(b), `${rel}: ticked in advance`); assert(en ? /\sdisabled/.test(b) : /\srequired/.test(b), `${rel}: ${b}`); }
+      const boxes = form.match(/<input type="checkbox"[^>]*>/g) || [], news = form.includes('data-stargo-form="newsletter"');
+      assert.deepEqual(boxes.map((b) => /name="([^"]+)"/.exec(b)[1]), en ? ['privacy_consent', 'transfer_consent', ...(news ? ['privacy_consent'] : []), 'transfer_consent'] : ['privacy_consent', 'transfer_consent'], rel);
+      /* The first two are for a page without its scripts, in every language. */
+      boxes.forEach((b, i) => { assert(!/\schecked/.test(b), `${rel}: ticked in advance`); assert(i > 1 ? /\sdisabled/.test(b) : /\srequired/.test(b), `${rel}: ${b}`); });
     }
   }
   assert(forms >= 42, `only ${forms} forms seen`);
@@ -219,7 +220,7 @@ else {
       ['en/contact.html', 'contact', { name: 'QA', email: 'qa@example.invalid' }, 'Europe/Berlin', 1, { transfer_consent: 'yes', consent_region: 'eu' }],
       ['en/contact.html', 'contact', { name: 'QA', email: 'qa@example.invalid' }, 'America/New_York', 0, { consent_region: 'other' }],
       ['index.html', 'newsletter', { email: 'qa@example.invalid' }, 'Asia/Shanghai', 2, { privacy_consent: 'yes', transfer_consent: 'yes', consent_region: 'cn' }],
-      ['en/index.html', 'newsletter', { email: 'qa@example.invalid' }, 'Europe/London', 1, { transfer_consent: 'yes', consent_region: 'eu' }],
+      ['en/index.html', 'newsletter', { email: 'qa@example.invalid' }, 'Europe/London', 2, { privacy_consent: 'yes', transfer_consent: 'yes', consent_region: 'eu' }],
       ['en/index.html', 'newsletter', { email: 'qa@example.invalid' }, 'America/New_York', 0, { consent_region: 'other' }],
     ]) for (const width of [390, 1440]) {
       await check(`${path} ${form} in ${timezoneId} at ${width}px: ${boxes} box(es), refused without them, sent with them`, async () => {
