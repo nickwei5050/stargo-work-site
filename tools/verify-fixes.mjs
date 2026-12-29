@@ -174,7 +174,7 @@ try {
         await form.locator('[name=name]').fill('QA not delivered'); await form.locator('[type=email]').fill('qa@example.invalid'); await tickConsent(form);
         await form.evaluate(f => { f.requestSubmit(); f.requestSubmit(); }); await p.waitForTimeout(500);
         assert.equal(requests.length, 1); assert(await form.isVisible());
-        assert.equal(await form.locator('.stargo-form-note a[href^="mailto:"]').count(), 1);
+        assert.equal(await form.locator('.stargo-form-note a[href^="mailto:"]').count(), lang ? 1 : 0); // a Chinese page names the phone and WeChat
         available = true; await form.evaluate(f => f.requestSubmit()); await p.waitForTimeout(500);
         assert.equal(mails.length, 1); assert.equal(await form.isVisible(), false);
         assert.equal(requests[0].headers['idempotency-key'], requests[1].headers['idempotency-key']);

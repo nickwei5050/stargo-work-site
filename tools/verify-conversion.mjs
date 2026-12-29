@@ -7,8 +7,10 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:4200';
 const browser = noticeAnswered(await chromium.launch(launchOptions()));
 let count = 0;
 try {
-  for (const lang of ['', 'en/']) for (const width of [390, 1440]) {
-    const p = await browser.newPage({ viewport: { width, height: 900 } });
+  /* The time zone decides who is asked and offered what, so it is set here and not taken from the machine. */
+  for (const [lang, timezoneId] of [['', 'America/New_York'], ['en/', 'America/New_York'], ['en/', 'Asia/Shanghai']]) for (const width of [390, 1440]) {
+    const byPhone = !lang || timezoneId === 'Asia/Shanghai';
+    const p = await browser.newPage({ viewport: { width, height: 900 }, timezoneId });
     let requests = 0;
     await p.route('**/api/contact', async route => {
       requests++;
@@ -36,9 +38,9 @@ try {
     assert.equal(await form.getAttribute('data-stargo-busy'), null, 'busy state cleared');
     assert(await form.isVisible(), 'unavailable service cannot show fake success');
     assert.match(await form.locator('.stargo-form-note').innerText(), /无法确认|couldn’t confirm/);
-    /* A Chinese page points to the phone and WeChat: an e-mail would leave China without the consent asked for above. */
-    assert.equal(await form.locator('.stargo-form-note a[href^="mailto:"]').count(), lang ? 1 : 0, 'explicit fallback link, never automatic app launch');
-    if (!lang) assert.match(await form.locator('.stargo-form-note').innerText(), /打电话.*微信/);
+    /* A Chinese page, and a browser set to mainland China, points to the phone and WeChat: an e-mail would leave China without the consent asked for above. */
+    assert.equal(await form.locator('.stargo-form-note a[href^="mailto:"]').count(), byPhone ? 0 : 1, 'explicit fallback link, never automatic app launch');
+    if (byPhone) assert.match(await form.locator('.stargo-form-note').innerText(), lang ? /call.*WeChat/i : /打电话.*微信/);
     const legal = await p.locator('a').evaluateAll(as => as.filter(a => /Privacy|隐私|Terms|条款/.test(a.innerText)).map(a => a.getAttribute('href')));
     assert(legal.length > 0 && legal.every(h => /(?:privacy|terms)(?:\.html)?(?:#transfer)?$/.test(h)));
     await p.goto(`${BASE}/${lang}pricing.html`, { waitUntil: 'load' });

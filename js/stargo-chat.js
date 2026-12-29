@@ -138,6 +138,12 @@
     text = btn.querySelector('span');
     setLabel(T.open, false);
     btn.addEventListener('click', open);
+    /* "Cookie settings" while the chat's notice is open: that one closes, or it would keep the settings out of sight. */
+    document.addEventListener('click', function (e) {
+      var link = e.target && e.target.closest && e.target.closest('a[href$="#cookie-settings"]');
+      var cancel = link && document.querySelector('.gos-chat-notice-cancel');
+      if (cancel) cancel.click();
+    }, true);
     document.body.appendChild(btn);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
