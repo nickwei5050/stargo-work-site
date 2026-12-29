@@ -12,7 +12,7 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:4200';
 const OUT = process.env.QA_OUT || '.wrangler/fix-qa-20260905';
 mkdirSync(OUT, { recursive: true });
 const browser = noticeAnswered(await chromium.launch(launchOptions({ proxy: process.env.BROWSER_PROXY ? { server: process.env.BROWSER_PROXY } : undefined })));
-const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const p = await browser.newPage({ viewport: { width: 390, height: 844 }, timezoneId: 'America/New_York' });
 const results = [];
 async function check(name, fn) { try { await fn(); results.push({ name, pass: true }); console.log('PASS', name); } catch (e) { results.push({ name, pass: false, error: e.message }); console.log('FAIL', name, e.message); } }
 async function open(name, width = 390) { await p.setViewportSize({ width, height: width > 1000 ? 900 : 844 }); await p.goto(`${BASE}/${name}.html`, { waitUntil: 'load' }); await p.waitForTimeout(1600); }

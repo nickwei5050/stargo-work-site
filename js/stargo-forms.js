@@ -25,6 +25,7 @@
     call: function (tel, wx) { return '暂时无法确认提交结果，您填的内容还在。请重试，或打电话 ' + tel + '、加微信 ' + wx + ' 联系我们。'; },
     old: '页面已经更新，这次没有提交。请先复制您填的内容，刷新页面后再提交。',
     invalid: '请填写姓名和有效的邮箱地址。',
+    invalidNews: '请填写有效的邮箱地址。',
     busy: '发送中……',
   } : {
     sent: 'We have received your demo request and will follow up using the contact details you provided.',
@@ -34,6 +35,7 @@
     old: 'This page has been updated and your message was not sent. Please copy what you wrote, reload the page and send it again.',
     emailLink: 'Send by email',
     invalid: 'Please enter your name and a valid email address.',
+    invalidNews: 'Please enter a valid email address.',
     busy: 'Sending…',
   };
   var endpoint = '/api/contact';
@@ -254,7 +256,7 @@
         .then(function (res) {
           if (res.ok) { note(form, isNews ? T.sentNews : T.sent, true); return; }
           if (res.json && res.json.error === 'consent' && res.json.message) { note(form, form.querySelector('[data-gos-consent]') ? res.json.message : T.old, false); focusNote(form); return; }   // T.old: a page kept from before the boxes
-          if (res.status === 422) { note(form, T.invalid, false); focusNote(form); return; }
+          if (res.status === 422) { note(form, isNews ? T.invalidNews : T.invalid, false); focusNote(form); return; }
           failed(form, fields, isNews);
         })
         .catch(function () { failed(form, fields, isNews); })

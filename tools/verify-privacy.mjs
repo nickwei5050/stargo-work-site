@@ -192,11 +192,15 @@ else {
     await check('the settings link closes the notice of the chat, and the choice is seen', async () => {
       const v = await visit('en/contact.html', { answered: true, timezoneId: 'America/New_York' });
       try {
+        const field = v.page.locator('form input[type="email"]').first(), path = new URL(v.page.url()).pathname;
+        await field.fill('someone@example.com');
         await v.page.locator('.stargo-chat-launcher').click();
         await v.page.waitForSelector('.gos-chat-notice');
         await v.page.locator('a[href$="#cookie-settings"]').last().click();
         await v.page.locator(NOTICE).waitFor({ state: 'visible', timeout: 5000 });
         assert.equal(await v.page.locator('.gos-chat-notice').count(), 0);
+        assert.equal(new URL(v.page.url()).pathname, path, 'the page stays');
+        assert.equal(await field.inputValue(), 'someone@example.com', 'what was typed stays');
       } finally { await v.ctx.close(); }
     });
     await check('without a real measurement id nothing is asked and the settings links are hidden', async () => {
