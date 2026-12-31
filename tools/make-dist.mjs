@@ -49,7 +49,7 @@ for (const f of readdirSync(SITE)) if (f.endsWith('.html')) wanted.add(f);
 // without it the 404 page (28 KB of HTML) answered. 16/32/48 PNGs of the brand mark.
 wanted.add('favicon.ico');
 for (const d of ['en', 'blog', 'assets', 'css', 'js']) if (existsSync(`${SITE}/${d}`)) walk(`${SITE}/${d}`, d, wanted);
-const GENERATED = ['_headers', '_redirects', '_routes.json', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', '7b3d92f1e60448a59c2e1d803f5a6b42.txt'];
+const GENERATED = ['_headers', '_redirects', '_routes.json', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', '.well-known/security.txt', '7b3d92f1e60448a59c2e1d803f5a6b42.txt'];
 for (const g of GENERATED) wanted.add(g);
 
 for (const rel of wanted) {
@@ -278,6 +278,15 @@ writeFileSync(`${DIST}/robots.txt`, [
   ].join('\n\n');
   writeFileSync(`${DIST}/llms-full.txt`, llmsFull);
   writeFileSync(`${DIST}/7b3d92f1e60448a59c2e1d803f5a6b42.txt`, '7b3d92f1e60448a59c2e1d803f5a6b42');
+  mkdirSync(`${DIST}/.well-known`, { recursive: true });
+  writeFileSync(`${DIST}/.well-known/security.txt`, [
+    'Contact: mailto:sales@stargogrowth.com',
+    'Contact: https://stargowork.com/contact.html',
+    'Expires: 2027-12-31T00:00:00.000Z',
+    'Preferred-Languages: zh, en',
+    'Canonical: https://stargowork.com/.well-known/security.txt',
+    '',
+  ].join('\n'));
 }
 
 // Prune what the source tree no longer has.
