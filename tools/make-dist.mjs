@@ -49,7 +49,7 @@ for (const f of readdirSync(SITE)) if (f.endsWith('.html')) wanted.add(f);
 // without it the 404 page (28 KB of HTML) answered. 16/32/48 PNGs of the brand mark.
 wanted.add('favicon.ico');
 for (const d of ['en', 'blog', 'assets', 'css', 'js']) if (existsSync(`${SITE}/${d}`)) walk(`${SITE}/${d}`, d, wanted);
-const GENERATED = ['_headers', '_redirects', '_routes.json', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', '.well-known/security.txt', '7b3d92f1e60448a59c2e1d803f5a6b42.txt'];
+const GENERATED = ['_headers', '_redirects', '_routes.json', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', '.well-known/security.txt', '.well-known/agent.json', '7b3d92f1e60448a59c2e1d803f5a6b42.txt'];
 for (const g of GENERATED) wanted.add(g);
 
 for (const rel of wanted) {
@@ -62,8 +62,25 @@ for (const rel of wanted) {
   /* Stylesheets ship with their fonts and backgrounds versioned
      (tools/asset-version.mjs, Z18): the token each page puts on a stylesheet's
      URL is taken over this text, so it must be the text that is served. */
-  if (/^css\/.*\.css$/.test(rel)) writeFileSync(to, versionCss(readFileSync(`${SITE}/${rel}`, 'latin1')), 'latin1');
-  else copyFileSync(`${SITE}/${rel}`, to);
+  if (/^css\/.*\.css$/.test(rel)) {
+    writeFileSync(to, versionCss(readFileSync(`${SITE}/${rel}`, 'latin1')), 'latin1');
+  } else if (/\.html$/.test(rel) && rel !== '404.html') {
+    let html = readFileSync(`${SITE}/${rel}`, 'utf8');
+    const isEn = rel.startsWith('en/');
+    const discLinks = '<link rel="alternate" type="text/plain" title="LLMs Index" href="/llms.txt"/><link rel="alternate" type="text/plain" title="LLMs Full Corpus" href="/llms-full.txt"/><link rel="alternate" type="application/json" title="Agent Card" href="/.well-known/agent.json"/>';
+    if (!html.includes('href="/.well-known/agent.json"') && html.includes('</head>')) {
+      html = html.replace('</head>', `${discLinks}</head>`);
+    }
+    const knows = isEn
+      ? ',"knowsAbout":["AI export operating system for B2B foreign trade","Overseas distributor discovery and buyer due diligence","Human-in-the-loop quotation and compliance approval workflows"]'
+      : ',"knowsAbout":["B2B AI外贸操作系统","海外经销商主动获客与买家背调","人工审批门禁与合规外贸成交工作流"]';
+    if (!html.includes('"knowsAbout"') && html.includes('"@type":"Organization"')) {
+      html = html.replace('"@type":"Organization"', `"@type":"Organization"${knows}`);
+    }
+    writeFileSync(to, html, 'utf8');
+  } else {
+    copyFileSync(`${SITE}/${rel}`, to);
+  }
 }
 
 writeFileSync(`${DIST}/_headers`, HEADERS);   // tools/headers.mjs
@@ -287,6 +304,35 @@ writeFileSync(`${DIST}/robots.txt`, [
     'Canonical: https://stargowork.com/.well-known/security.txt',
     '',
   ].join('\n'));
+  writeFileSync(`${DIST}/.well-known/agent.json`, JSON.stringify({
+    schemaVersion: '1.0',
+    name: 'Stargo Work (星贸智能AI外贸操作系统)',
+    legalName: '广西博韦尔传媒科技有限公司 (Guangxi Bowell Media Technology Co., Ltd.)',
+    url: 'https://stargowork.com/',
+    description: 'Stargo Work 是面向 B2B 制造与外贸企业的 AI 外贸操作系统：涵盖全球经销商与进口商主动寻源背调、买家跟进工作台及人工审批门禁成交协同。',
+    location: {
+      addressLocality: 'Liuzhou',
+      addressRegion: 'Guangxi',
+      addressCountry: 'CN',
+    },
+    capabilities: [
+      '海外经销商、进口商与批发商主动获客与多源背调',
+      'B2B 外贸商机分级与开发计划生成',
+      '人工审批门禁（报价、承诺、申报与付款由授权人终审）',
+      '多角色外贸团队成交工作台',
+    ],
+    documentation: {
+      llmsTxt: 'https://stargowork.com/llms.txt',
+      llmsFullTxt: 'https://stargowork.com/llms-full.txt',
+      sitemap: 'https://stargowork.com/sitemap.xml',
+      securityTxt: 'https://stargowork.com/.well-known/security.txt',
+    },
+    contact: {
+      email: 'sales@stargogrowth.com',
+      telephone: '+86 187 7512 7878',
+      demoUrl: 'https://stargowork.com/contact',
+    },
+  }, null, 2) + '\n');
 }
 
 // Prune what the source tree no longer has.
