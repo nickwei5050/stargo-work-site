@@ -20,8 +20,8 @@
 import { mkdirSync, copyFileSync, readdirSync, readFileSync, writeFileSync, unlinkSync, rmdirSync, chmodSync, existsSync } from 'node:fs';
 import { versionCss } from './asset-version.mjs';
 import { SITE_URL, META, NAV, MORE, SECONDARY, WORKFORCE_ROLE_GROUPS, CONTACT_INFO, LEGAL_ENTITY, PARENT_LINE, PRICE_RULE } from './copy.mjs';
-import { SITE_PAGES, cleanUrl } from './chrome.mjs';
-import { POSTS, postPath } from './blog.mjs';
+import { SITE_PAGES, cleanUrl, pageFaq } from './chrome.mjs';
+import { POSTS, postPath, faqEntities } from './blog.mjs';
 import { readPageDates, pageDateFor } from './page-dates.mjs';
 import { pages as tagPages, problems as tagProblems } from './google-tag.mjs';
 import { HEADERS } from './headers.mjs';
@@ -49,7 +49,7 @@ for (const f of readdirSync(SITE)) if (f.endsWith('.html')) wanted.add(f);
 // without it the 404 page (28 KB of HTML) answered. 16/32/48 PNGs of the brand mark.
 wanted.add('favicon.ico');
 for (const d of ['en', 'blog', 'assets', 'css', 'js']) if (existsSync(`${SITE}/${d}`)) walk(`${SITE}/${d}`, d, wanted);
-const GENERATED = ['_headers', '_redirects', '_routes.json', 'robots.txt', 'sitemap.xml', 'llms.txt', '7b3d92f1e60448a59c2e1d803f5a6b42.txt'];
+const GENERATED = ['_headers', '_redirects', '_routes.json', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', '7b3d92f1e60448a59c2e1d803f5a6b42.txt'];
 for (const g of GENERATED) wanted.add(g);
 
 for (const rel of wanted) {
@@ -116,7 +116,18 @@ for (const p of pages) {
   }
 }
 writeFileSync(`${DIST}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
-writeFileSync(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+const AI_BOTS = ['Googlebot', 'Bingbot', 'Baiduspider', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'Google-Extended', 'GPTBot', 'DoubaoBot', 'DeepSeekBot', 'Kimi-SearchBot', 'TongyiBot', 'YiyanBot', 'Bytespider'];
+writeFileSync(`${DIST}/robots.txt`, [
+  'User-agent: *',
+  'Allow: /',
+  'Disallow: /api/',
+  'Content-Signal: search=yes, ai-input=yes, ai-train=yes',
+  '',
+  ...AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /api/`),
+  '',
+  `Sitemap: ${SITE_URL}/sitemap.xml`,
+  '',
+].join('\n'));
 
 /* llms.txt (the llmstxt.org layout: a title, a one-line summary, then link
    lists). Everything a reader can check against the site: the product
@@ -237,6 +248,35 @@ writeFileSync(`${DIST}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /api/\nS
   ].join('\n');
   if (total !== 288) throw new Error(`llms.txt: role groups add up to ${total}`);
   writeFileSync(`${DIST}/llms.txt`, llms);
+  const faqBlocks = ['index.html', 'capabilities.html', 'pricing.html'].flatMap((pg) =>
+    ['en', 'zh'].map((lg) => {
+      const pairs = pageFaq(pg, lg);
+      if (!pairs.length) return '';
+      return `### ${pageName(lg, pg)} FAQ (${cleanUrl(lg, pg)})\n\n` + pairs.map(([q, a]) => `Q: ${q}\nA: ${a}`).join('\n\n');
+    }).filter(Boolean)
+  );
+  const postBlocks = POSTS.flatMap((post) =>
+    ['en', 'zh'].map((lg) => {
+      const ents = faqEntities(post, lg) || [];
+      const qas = ents.map((e) => `Q: ${e.name}\nA: ${e.acceptedAnswer?.text || ''}`).join('\n\n');
+      const tk = Array.isArray(post.takeaways?.[lg]) ? post.takeaways[lg].map((x) => `- ${String(x).replace(/<[^>]+>/g, '')}`).join('\n') : '';
+      return [
+        `### ${post.title[lg]} (${cleanUrl(lg, postPath(post))})`,
+        post.description[lg],
+        tk,
+        qas,
+      ].filter(Boolean).join('\n\n');
+    })
+  );
+  const llmsFull = [
+    llms.trim(),
+    '## Product & Governance FAQ (Bilingual Verified Q&A)',
+    ...faqBlocks,
+    '## Deep-Dive Articles & Buyer Q&A',
+    ...postBlocks,
+    '',
+  ].join('\n\n');
+  writeFileSync(`${DIST}/llms-full.txt`, llmsFull);
   writeFileSync(`${DIST}/7b3d92f1e60448a59c2e1d803f5a6b42.txt`, '7b3d92f1e60448a59c2e1d803f5a6b42');
 }
 
